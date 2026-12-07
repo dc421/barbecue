@@ -2450,7 +2450,12 @@
    },
    "photos": [
     "IMG_3295.jpg"
-   ]
+   ],
+   "photoTags": {
+    "IMG_3295.jpg": [
+     "pulled-pork"
+    ]
+   }
   },
   {
    "id": "s-2024-06-01",
@@ -2475,7 +2480,8 @@
      "notes": "Burned on the edges, didn’t fully render"
     }
    },
-   "photos": []
+   "photos": [],
+   "photoTags": {}
   },
   {
    "id": "s-2024-06-22",
@@ -2505,7 +2511,8 @@
      "notes": "Most were just way undercooked, smoky sauce was fine, Arthur Bryant’s was better"
     }
    },
-   "photos": []
+   "photos": [],
+   "photoTags": {}
   },
   {
    "id": "s-2024-07-02",
@@ -2523,7 +2530,15 @@
    "photos": [
     "IMG_3591.jpg",
     "IMG_3592.jpg"
-   ]
+   ],
+   "photoTags": {
+    "IMG_3591.jpg": [
+     "chicken--lemon-pepper"
+    ],
+    "IMG_3592.jpg": [
+     "chicken--lemon-pepper"
+    ]
+   }
   },
   {
    "id": "s-2024-07-06",
@@ -2546,7 +2561,15 @@
    "photos": [
     "IMG_3615.jpg",
     "IMG_3617.jpg"
-   ]
+   ],
+   "photoTags": {
+    "IMG_3615.jpg": [
+     "pork-ribs"
+    ],
+    "IMG_3617.jpg": [
+     "beef-ribs"
+    ]
+   }
   },
   {
    "id": "s-2024-07-20",
@@ -2581,7 +2604,21 @@
     "IMG_3691.jpg",
     "IMG_3692.jpg",
     "IMG_3693.jpg"
-   ]
+   ],
+   "photoTags": {
+    "IMG_3690.jpg": [
+     "pork-ribs"
+    ],
+    "IMG_3691.jpg": [
+     "burnt-ends"
+    ],
+    "IMG_3692.jpg": [
+     "brisket"
+    ],
+    "IMG_3693.jpg": [
+     "pulled-pork"
+    ]
+   }
   },
   {
    "id": "s-2024-07-28",
@@ -2604,7 +2641,13 @@
    },
    "photos": [
     "IMG_3764.jpg"
-   ]
+   ],
+   "photoTags": {
+    "IMG_3764.jpg": [
+     "brisket",
+     "burnt-ends"
+    ]
+   }
   },
   {
    "id": "s-2024-08-25",
@@ -2633,7 +2676,18 @@
     "IMG_4063.jpg",
     "IMG_4064.jpg",
     "IMG_4065.jpg"
-   ]
+   ],
+   "photoTags": {
+    "IMG_4063.jpg": [
+     "beef-ribs"
+    ],
+    "IMG_4064.jpg": [
+     "pulled-pork"
+    ],
+    "IMG_4065.jpg": [
+     "pork-ribs"
+    ]
+   }
   },
   {
    "id": "s-2024-09-14",
@@ -2670,7 +2724,32 @@
     "IMG_4169.jpg",
     "IMG_4170.jpg",
     "IMG_4171.jpg"
-   ]
+   ],
+   "photoTags": {
+    "IMG_4166.jpg": [
+     "pork-belly--asian",
+     "pork-belly--bbq-peanut"
+    ],
+    "IMG_4167.jpg": [
+     "chicken--lemon-pepper"
+    ],
+    "IMG_4168.jpg": [
+     "pork-belly--asian",
+     "pork-belly--bbq-peanut",
+     "chicken--lemon-pepper"
+    ],
+    "IMG_4169.jpg": [
+     "pork-belly--asian",
+     "pork-belly--bbq-peanut",
+     "chicken--lemon-pepper"
+    ],
+    "IMG_4170.jpg": [
+     "sliced-pork-belly"
+    ],
+    "IMG_4171.jpg": [
+     "sliced-pork-belly"
+    ]
+   }
   },
   {
    "id": "s-2024-09-28",
@@ -2701,7 +2780,25 @@
     "IMG_4267.jpg",
     "IMG_4268.jpg",
     "IMG_4269.jpg"
-   ]
+   ],
+   "photoTags": {
+    "IMG_4265.jpg": [
+     "texas-twinkies"
+    ],
+    "IMG_4266.jpg": [
+     "texas-twinkies"
+    ],
+    "IMG_4267.jpg": [
+     "whole-turkey"
+    ],
+    "IMG_4268.jpg": [
+     "whole-turkey",
+     "chicken"
+    ],
+    "IMG_4269.jpg": [
+     "whole-turkey"
+    ]
+   }
   },
   {
    "id": "s-2024-10-06",
@@ -2727,7 +2824,24 @@
     "IMG_4307.jpg",
     "IMG_4308.jpg",
     "IMG_6861.jpg"
-   ]
+   ],
+   "photoTags": {
+    "IMG_4305.jpg": [
+     "brisket"
+    ],
+    "IMG_4306.jpg": [
+     "brisket"
+    ],
+    "IMG_4307.jpg": [
+     "brisket"
+    ],
+    "IMG_4308.jpg": [
+     "brisket"
+    ],
+    "IMG_6861.jpg": [
+     "brisket"
+    ]
+   }
   },
   {
    "id": "s-2024-10-27",
@@ -2747,7 +2861,8 @@
      "notes": "Undercooked just a hair and trimmed mediocre (left on too much fat in places) but some great pieces and A+ bark. First cold and windy day played havoc with my ability to keep fire up later in the day and I didn’t check the meat temps enough places before I called it done"
     }
    },
-   "photos": []
+   "photos": [],
+   "photoTags": {}
   },
   {
    "id": "s-2024-11-16",
@@ -2771,7 +2886,18 @@
     "IMG_4529.jpg",
     "IMG_4534.jpg",
     "IMG_4535.jpg"
-   ]
+   ],
+   "photoTags": {
+    "IMG_4529.jpg": [
+     "pork-ribs"
+    ],
+    "IMG_4534.jpg": [
+     "pork-ribs"
+    ],
+    "IMG_4535.jpg": [
+     "brisket"
+    ]
+   }
   },
   {
    "id": "s-2024-11-20",
@@ -2781,7 +2907,8 @@
    ],
    "note": "",
    "items": {},
-   "photos": []
+   "photos": [],
+   "photoTags": {}
   },
   {
    "id": "s-2024-11-28",
@@ -2798,7 +2925,12 @@
    },
    "photos": [
     "IMG_4581.jpg"
-   ]
+   ],
+   "photoTags": {
+    "IMG_4581.jpg": [
+     "whole-turkey--cajun"
+    ]
+   }
   },
   {
    "id": "s-2024-12-14",
@@ -2820,7 +2952,12 @@
    },
    "photos": [
     "IMG_4631.jpg"
-   ]
+   ],
+   "photoTags": {
+    "IMG_4631.jpg": [
+     "chicken--alabama-white"
+    ]
+   }
   },
   {
    "id": "s-2024-12-25",
@@ -2854,7 +2991,22 @@
     "IMG_4679.jpg",
     "IMG_4680.jpg",
     "IMG_4681.jpg"
-   ]
+   ],
+   "photoTags": {
+    "IMG_4679.jpg": [
+     "chicken--lemon-pepper"
+    ],
+    "IMG_4680.jpg": [
+     "pork-belly--szechuan",
+     "pork-belly--classic-bbq",
+     "pork-belly--sweet-bbq"
+    ],
+    "IMG_4681.jpg": [
+     "pork-belly--szechuan",
+     "pork-belly--classic-bbq",
+     "pork-belly--sweet-bbq"
+    ]
+   }
   },
   {
    "id": "s-2025-02-08",
@@ -2901,7 +3053,29 @@
     "IMG_4876.jpg",
     "IMG_4877.jpg",
     "IMG_4878.jpg"
-   ]
+   ],
+   "photoTags": {
+    "IMG_4873.jpg": [
+     "salmon",
+     "trout",
+     "tuna"
+    ],
+    "IMG_4874.jpg": [
+     "smoked-onion"
+    ],
+    "IMG_4875.jpg": [
+     "pineapple--brown-sugar-cinnamon"
+    ],
+    "IMG_4876.jpg": [
+     "queso"
+    ],
+    "IMG_4877.jpg": [
+     "smoked-onion"
+    ],
+    "IMG_4878.jpg": [
+     "pineapple--brown-sugar-cinnamon"
+    ]
+   }
   },
   {
    "id": "s-2025-03-01",
@@ -2925,7 +3099,18 @@
     "IMG_5003.jpg",
     "IMG_5004.jpg",
     "IMG_5005.jpg"
-   ]
+   ],
+   "photoTags": {
+    "IMG_5003.jpg": [
+     "chicken--tandoori"
+    ],
+    "IMG_5004.jpg": [
+     "chicken--tandoori"
+    ],
+    "IMG_5005.jpg": [
+     "chicken--tandoori"
+    ]
+   }
   },
   {
    "id": "s-2025-03-07",
@@ -2959,7 +3144,22 @@
     "IMG_5024.jpg",
     "IMG_5025.jpg",
     "IMG_5026.jpg"
-   ]
+   ],
+   "photoTags": {
+    "IMG_5024.jpg": [
+     "peaches"
+    ],
+    "IMG_5025.jpg": [
+     "chicken",
+     "chicken--szechuan",
+     "chicken--lemon-pepper"
+    ],
+    "IMG_5026.jpg": [
+     "chicken",
+     "chicken--szechuan",
+     "chicken--lemon-pepper"
+    ]
+   }
   },
   {
    "id": "s-2025-04-14",
@@ -2982,7 +3182,15 @@
    "photos": [
     "IMG_5272.jpg",
     "IMG_5273.jpg"
-   ]
+   ],
+   "photoTags": {
+    "IMG_5272.jpg": [
+     "cevapi"
+    ],
+    "IMG_5273.jpg": [
+     "salami"
+    ]
+   }
   },
   {
    "id": "s-2025-04-19",
@@ -3012,7 +3220,32 @@
     "IMG_5297.jpg",
     "IMG_5298.jpg",
     "IMG_5300.jpg"
-   ]
+   ],
+   "photoTags": {
+    "IMG_5292.jpg": [
+     "pork-ribs--baby-backs",
+     "sausage"
+    ],
+    "IMG_5293.jpg": [
+     "pork-ribs--baby-backs",
+     "sausage"
+    ],
+    "IMG_5294.jpg": [
+     "brisket"
+    ],
+    "IMG_5295.jpg": [
+     "brisket"
+    ],
+    "IMG_5297.jpg": [
+     "brisket"
+    ],
+    "IMG_5298.jpg": [
+     "brisket"
+    ],
+    "IMG_5300.jpg": [
+     "brisket"
+    ]
+   }
   },
   {
    "id": "s-2025-04-30",
@@ -3022,7 +3255,8 @@
    ],
    "note": "",
    "items": {},
-   "photos": []
+   "photos": [],
+   "photoTags": {}
   },
   {
    "id": "s-2025-05-01",
@@ -3033,7 +3267,8 @@
    ],
    "note": "",
    "items": {},
-   "photos": []
+   "photos": [],
+   "photoTags": {}
   },
   {
    "id": "s-2025-05-11",
@@ -3063,7 +3298,21 @@
     "IMG_5429.jpg",
     "IMG_5430.jpg",
     "IMG_5431.jpg"
-   ]
+   ],
+   "photoTags": {
+    "IMG_5428.jpg": [
+     "peaches"
+    ],
+    "IMG_5429.jpg": [
+     "loaded-baked-potato-salad"
+    ],
+    "IMG_5430.jpg": [
+     "chicken--nando-s"
+    ],
+    "IMG_5431.jpg": [
+     "peaches"
+    ]
+   }
   },
   {
    "id": "s-2025-05-26",
@@ -3096,7 +3345,17 @@
    "photos": [
     "IMG_5502.jpg",
     "IMG_5503.jpg"
-   ]
+   ],
+   "photoTags": {
+    "IMG_5502.jpg": [
+     "chicken--tandoori",
+     "beef-ribs"
+    ],
+    "IMG_5503.jpg": [
+     "pulled-pork",
+     "loaded-baked-potato-salad"
+    ]
+   }
   },
   {
    "id": "s-2025-06-15",
@@ -3129,7 +3388,16 @@
    "photos": [
     "IMG_5599.jpg",
     "IMG_5600.jpg"
-   ]
+   ],
+   "photoTags": {
+    "IMG_5599.jpg": [
+     "beef-ribs",
+     "pork-ribs"
+    ],
+    "IMG_5600.jpg": [
+     "sliced-pork-belly"
+    ]
+   }
   },
   {
    "id": "s-2025-07-26",
@@ -3176,7 +3444,32 @@
     "IMG_5741.jpg",
     "IMG_1534.jpg",
     "IMG_5743.jpg"
-   ]
+   ],
+   "photoTags": {
+    "IMG_5735.jpg": [
+     "chicken--lemon-pepper",
+     "chicken--chipotle-brown-sugar"
+    ],
+    "IMG_5736.jpg": [
+     "chicken--lemon-pepper",
+     "chicken--chipotle-brown-sugar"
+    ],
+    "IMG_5739.jpg": [
+     "loaded-baked-potato-salad"
+    ],
+    "IMG_5740.jpg": [
+     "pork-ribs"
+    ],
+    "IMG_5741.jpg": [
+     "pineapple--brown-sugar-cinnamon"
+    ],
+    "IMG_1534.jpg": [
+     "brisket"
+    ],
+    "IMG_5743.jpg": [
+     "brisket"
+    ]
+   }
   },
   {
    "id": "s-2025-08-24",
@@ -3186,7 +3479,8 @@
    ],
    "note": "",
    "items": {},
-   "photos": []
+   "photos": [],
+   "photoTags": {}
   },
   {
    "id": "s-2025-09-04",
@@ -3207,7 +3501,12 @@
    },
    "photos": [
     "IMG_2390.jpg"
-   ]
+   ],
+   "photoTags": {
+    "IMG_2390.jpg": [
+     "sausage"
+    ]
+   }
   },
   {
    "id": "s-2025-10-04",
@@ -3252,7 +3551,26 @@
     "IMG_6096.jpg",
     "IMG_6097.jpg",
     "IMG_6098.jpg"
-   ]
+   ],
+   "photoTags": {
+    "IMG_6096.jpg": [
+     "pulled-pork",
+     "burnt-ends--sweet-bbq",
+     "burnt-ends--tandoori",
+     "burnt-ends--alabama-white"
+    ],
+    "IMG_6097.jpg": [
+     "burnt-ends",
+     "burnt-ends--sweet-bbq",
+     "burnt-ends--tandoori",
+     "burnt-ends--alabama-white",
+     "pulled-pork"
+    ],
+    "IMG_6098.jpg": [
+     "sausage--jalapeno-cheddar",
+     "brisket"
+    ]
+   }
   },
   {
    "id": "s-2025-10-16",
@@ -3288,7 +3606,24 @@
     "IMG_6152.jpg",
     "IMG_6153.jpg",
     "IMG_6155.jpg"
-   ]
+   ],
+   "photoTags": {
+    "IMG_6151.jpg": [
+     "chicken--lemon-pepper"
+    ],
+    "IMG_6152.jpg": [
+     "beef-ribs",
+     "beef-ribs--szechuan",
+     "chicken--lemon-pepper"
+    ],
+    "IMG_6153.jpg": [
+     "beef-ribs",
+     "beef-ribs--szechuan"
+    ],
+    "IMG_6155.jpg": [
+     "pineapple--brown-sugar-cinnamon"
+    ]
+   }
   },
   {
    "id": "s-2025-11-27",
@@ -3309,7 +3644,12 @@
    },
    "photos": [
     "IMG_6283.jpg"
-   ]
+   ],
+   "photoTags": {
+    "IMG_6283.jpg": [
+     "turkey-breast"
+    ]
+   }
   },
   {
    "id": "s-2025-12-21",
@@ -3344,7 +3684,23 @@
     "IMG_6334.jpg",
     "IMG_6335.jpg",
     "IMG_6336.jpg"
-   ]
+   ],
+   "photoTags": {
+    "IMG_6333.jpg": [
+     "sliced-pork-belly"
+    ],
+    "IMG_6334.jpg": [
+     "pork-belly--sweet-bbq",
+     "pork-belly--new-orleans-bbq"
+    ],
+    "IMG_6335.jpg": [
+     "pork-belly--sweet-bbq",
+     "pork-belly--new-orleans-bbq"
+    ],
+    "IMG_6336.jpg": [
+     "texas-twinkies"
+    ]
+   }
   },
   {
    "id": "s-2025-12-31",
@@ -3381,7 +3737,31 @@
     "IMG_6370.jpg",
     "IMG_6372.jpg",
     "IMG_6373.jpg"
-   ]
+   ],
+   "photoTags": {
+    "IMG_6367.jpg": [
+     "sausage",
+     "sausage--jalapeno-cheddar"
+    ],
+    "IMG_6368.jpg": [
+     "sausage",
+     "sausage--jalapeno-cheddar"
+    ],
+    "IMG_6369.jpg": [
+     "sausage",
+     "sausage--jalapeno-cheddar"
+    ],
+    "IMG_6370.jpg": [
+     "sausage--jalapeno-cheddar"
+    ],
+    "IMG_6372.jpg": [
+     "chicken--nashville-hot"
+    ],
+    "IMG_6373.jpg": [
+     "chicken--tandoori",
+     "chicken--nashville-hot"
+    ]
+   }
   },
   {
    "id": "s-2026-02-20",
@@ -3391,7 +3771,8 @@
    ],
    "note": "",
    "items": {},
-   "photos": []
+   "photos": [],
+   "photoTags": {}
   },
   {
    "id": "s-2026-03-29",
@@ -3405,7 +3786,18 @@
     "IMG_0143.jpg",
     "IMG_0144.jpg",
     "IMG_0145.jpg"
-   ]
+   ],
+   "photoTags": {
+    "IMG_0143.jpg": [
+     "cevapi"
+    ],
+    "IMG_0144.jpg": [
+     "cevapi"
+    ],
+    "IMG_0145.jpg": [
+     "cevapi"
+    ]
+   }
   },
   {
    "id": "s-2026-04-06",
@@ -3415,7 +3807,8 @@
    ],
    "note": "",
    "items": {},
-   "photos": []
+   "photos": [],
+   "photoTags": {}
   },
   {
    "id": "s-2026-04-19",
@@ -3425,7 +3818,8 @@
    ],
    "note": "",
    "items": {},
-   "photos": []
+   "photos": [],
+   "photoTags": {}
   },
   {
    "id": "s-2026-04-21",
@@ -3435,7 +3829,8 @@
    ],
    "note": "",
    "items": {},
-   "photos": []
+   "photos": [],
+   "photoTags": {}
   },
   {
    "id": "s-2026-04-25",
@@ -3449,7 +3844,18 @@
     "IMG_0262.jpg",
     "IMG_0263.jpg",
     "IMG_0264.jpg"
-   ]
+   ],
+   "photoTags": {
+    "IMG_0262.jpg": [
+     "pork-steak"
+    ],
+    "IMG_0263.jpg": [
+     "pork-steak"
+    ],
+    "IMG_0264.jpg": [
+     "pork-steak"
+    ]
+   }
   },
   {
    "id": "s-2026-05-16",
@@ -3459,7 +3865,8 @@
    ],
    "note": "",
    "items": {},
-   "photos": []
+   "photos": [],
+   "photoTags": {}
   },
   {
    "id": "s-2026-06-07",
@@ -3469,7 +3876,8 @@
    ],
    "note": "",
    "items": {},
-   "photos": []
+   "photos": [],
+   "photoTags": {}
   },
   {
    "id": "s-2026-07-04",
@@ -3485,7 +3893,24 @@
     "IMG_0470.jpg",
     "IMG_0471.jpg",
     "IMG_0472.jpg"
-   ]
+   ],
+   "photoTags": {
+    "IMG_0468.jpg": [
+     "beef-ribs"
+    ],
+    "IMG_0469.jpg": [
+     "beef-ribs"
+    ],
+    "IMG_0470.jpg": [
+     "beef-ribs"
+    ],
+    "IMG_0471.jpg": [
+     "beef-ribs"
+    ],
+    "IMG_0472.jpg": [
+     "beef-ribs"
+    ]
+   }
   },
   {
    "id": "s-2026-07-05",
@@ -3496,7 +3921,8 @@
    ],
    "note": "",
    "items": {},
-   "photos": []
+   "photos": [],
+   "photoTags": {}
   },
   {
    "id": "s-2026-08-06",
@@ -3506,7 +3932,8 @@
    ],
    "note": "",
    "items": {},
-   "photos": []
+   "photos": [],
+   "photoTags": {}
   },
   {
    "id": "s-2026-09-06",
@@ -3519,7 +3946,12 @@
    "items": {},
    "photos": [
     "IMG_0770.jpg"
-   ]
+   ],
+   "photoTags": {
+    "IMG_0770.jpg": [
+     "chicken"
+    ]
+   }
   },
   {
    "id": "s-2026-09-07",
@@ -3529,7 +3961,8 @@
    ],
    "note": "",
    "items": {},
-   "photos": []
+   "photos": [],
+   "photoTags": {}
   },
   {
    "id": "s-2026-09-18",
@@ -3544,7 +3977,18 @@
     "IMG_0812.jpg",
     "IMG_0813.jpg",
     "IMG_0814.jpg"
-   ]
+   ],
+   "photoTags": {
+    "IMG_0812.jpg": [
+     "tri-tip"
+    ],
+    "IMG_0813.jpg": [
+     "tri-tip"
+    ],
+    "IMG_0814.jpg": [
+     "loaded-baked-potato-salad"
+    ]
+   }
   },
   {
    "id": "s-2026-10-18",
@@ -3559,7 +4003,21 @@
     "IMG_0910.jpg",
     "IMG_0913.jpg",
     "IMG_0914.jpg"
-   ]
+   ],
+   "photoTags": {
+    "IMG_0909.jpg": [
+     "steak"
+    ],
+    "IMG_0910.jpg": [
+     "steak"
+    ],
+    "IMG_0913.jpg": [
+     "steak"
+    ],
+    "IMG_0914.jpg": [
+     "steak"
+    ]
+   }
   },
   {
    "id": "s-2026-11-03",
@@ -3569,7 +4027,8 @@
    ],
    "note": "",
    "items": {},
-   "photos": []
+   "photos": [],
+   "photoTags": {}
   },
   {
    "id": "s-2026-11-20",
@@ -3581,7 +4040,12 @@
    "items": {},
    "photos": [
     "IMG_1079.jpg"
-   ]
+   ],
+   "photoTags": {
+    "IMG_1079.jpg": [
+     "burgers"
+    ]
+   }
   },
   {
    "id": "s-2026-11-21",
@@ -3600,7 +4064,21 @@
     "IMG_1083.jpg",
     "IMG_1084.jpg",
     "IMG_1086.jpg"
-   ]
+   ],
+   "photoTags": {
+    "IMG_1082.jpg": [
+     "scalloped-potatoes"
+    ],
+    "IMG_1083.jpg": [
+     "pork-ribs"
+    ],
+    "IMG_1084.jpg": [
+     "sausage"
+    ],
+    "IMG_1086.jpg": [
+     "pineapple"
+    ]
+   }
   },
   {
    "id": "s-2026-11-23",
@@ -3612,7 +4090,12 @@
    "items": {},
    "photos": [
     "IMG_1103.jpg"
-   ]
+   ],
+   "photoTags": {
+    "IMG_1103.jpg": [
+     "enchiladas"
+    ]
+   }
   },
   {
    "id": "s-2026-11-26",
@@ -3628,7 +4111,18 @@
     "IMG_1111.jpg",
     "IMG_1113.jpg",
     "IMG_1114.jpg"
-   ]
+   ],
+   "photoTags": {
+    "IMG_1111.jpg": [
+     "turkey-breast"
+    ],
+    "IMG_1113.jpg": [
+     "cauliflower"
+    ],
+    "IMG_1114.jpg": [
+     "brisket-cornbread"
+    ]
+   }
   }
  ]
 }

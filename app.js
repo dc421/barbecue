@@ -70,9 +70,13 @@
     const mean = gs.length ? gs.reduce((t, g) => t + GP[g], 0) / gs.length : null;
     const avg = mean == null ? null : Object.keys(GP).reduce((b, g) => (Math.abs(GP[g] - mean) < Math.abs(GP[b] - mean) ? g : b));
     const best = gs.length ? gs.reduce((b, g) => (GP[g] > GP[b] ? g : b)) : null;
-    // Photos belong to the whole cook day, so prefer a day where this was one of the fewest dishes.
-    const c = es.filter((e) => (e.s.photos || []).length).sort((a, b) => a.s.dishes.length - b.s.dishes.length || b.s.date.localeCompare(a.s.date))[0];
-    return { n: days.length, last: days[0], first: days[days.length - 1], avg, best, graded: gs.length, cover: c && c.s.photos[0] };
+    // Cover: the most recent photo that shows this dish alone (or with the fewest other dishes).
+    let cover = null, coverRank = Infinity;
+    for (const e of es) for (const p of photosFor(e.s, [e.d.id])) {
+      const r = (e.s.photoTags || {})[p]?.length ?? e.s.dishes.length;
+      if (r < coverRank) { cover = p; coverRank = r; }
+    }
+    return { n: days.length, last: days[0], first: days[days.length - 1], avg, best, graded: gs.length, cover };
   }
   const baseName = (id) => st.idx.bases[id]?.name ?? id;
   const angleName = (id) => st.idx.angles[id]?.name ?? id;
@@ -83,9 +87,11 @@
     return `<a class="name" href="${href.dish(d.base)}">${esc(baseName(d.base))}</a>${a ? `<a class="angle" href="${href.dish(d.base, d.angle)}">${esc(a.name)}</a>` : ""}`;
   };
   const gradeHTML = (g) => g ? `<span class="grade ${gradeClass(g)}" title="Grade">${esc(g)}</span>` : `<span class="grade none" title="Not graded">–</span>`;
-  const dayCap = (s) => `${fmt(s.date)} · ${s.dishes.map((id) => st.idx.dishes[id]).filter(Boolean).map(dishName).join(", ")}`;
-  const photoHTML = (p, s) => `<img loading="lazy" src="photos/thumb/${enc(p)}" data-full="photos/${enc(p)}" data-cap="${esc(dayCap(s))}" alt="">`;
-  const stripHTML = (s) => (s.photos || []).length ? `<div class="strip" data-gallery>${s.photos.map((p) => photoHTML(p, s)).join("")}</div>` : "";
+  // Photos belong to a cook day; s.photoTags = {photo: [dish ids it shows]}. Untagged photos count for every dish that day.
+  const photosFor = (s, ids) => { const t = s.photoTags || {}; return (s.photos || []).filter((p) => !t[p] || t[p].some((x) => ids.includes(x))); };
+  const dayCap = (s, p) => `${fmt(s.date)} · ${((s.photoTags || {})[p] || s.dishes).map((id) => st.idx.dishes[id]).filter(Boolean).map(dishName).join(", ")}`;
+  const photoHTML = (p, s) => `<img loading="lazy" src="photos/thumb/${enc(p)}" data-full="photos/${enc(p)}" data-cap="${esc(dayCap(s, p))}" alt="">`;
+  const stripHTML = (s, list = s.photos || []) => list.length ? `<div class="strip" data-gallery>${list.map((p) => photoHTML(p, s)).join("")}</div>` : "";
   const coverHTML = (sm, name) => sm.cover ? `<img loading="lazy" src="photos/thumb/${enc(sm.cover)}" alt="">` : `<span class="ph">${esc((name || "?")[0])}</span>`;
 
   function toast(msg) {
@@ -159,6 +165,7 @@
         s.dishes = s.dishes.filter((o) => o !== d.base);
         if (s.items[d.base] && !s.items[id]) s.items[id] = s.items[d.base];
         delete s.items[d.base];
+        for (const t of Object.values(s.photoTags || {})) { const i = t.indexOf(d.base); if (i >= 0) t[i] = id; }
       }
       if (!s.dishes.includes(id)) s.dishes.push(id);
     }
@@ -376,6 +383,7 @@
       <section class="timeline">${days.map(({ s, es }) => {
         const mine = new Set(es.map((e) => e.d.id));
         const others = s.dishes.filter((x) => !mine.has(x)).map((x) => st.idx.dishes[x]).filter(Boolean);
+        const pics = photosFor(s, [...mine]), rest = (s.photos || []).length - pics.length;
         return `<article class="entry">
           <a class="when" href="${href.day(s.date)}"><b>${fmt(s.date, { month: "short", day: "numeric" })}</b><span>${s.date.slice(0, 4)}</span></a>
           <div class="card ebody">
@@ -386,7 +394,8 @@
               ${e.it.notes ? `<p class="pnotes">${esc(e.it.notes)}</p>` : ""}</div></li>`).join("")}</ul>
             ${s.note ? `<p class="daynote">${esc(s.note)}</p>` : ""}
             ${others.length ? `<p class="also"><span class="muted">Also cooked:</span> ${others.map((d) => `<a href="${href.dish(d.base)}">${esc(dishName(d))}</a>`).join(", ")}</p>` : ""}
-            ${stripHTML(s)}
+            ${stripHTML(s, pics)}
+            ${rest ? `<p class="also"><a href="${href.day(s.date)}">${plural(rest, "more photo")} from this day →</a></p>` : ""}
           </div></article>`;
       }).join("") || `<div class="empty">No cooks logged yet.</div>`}</section>`);
   }
@@ -599,7 +608,9 @@
       }
       case "rmFromSess": {
         const s = st.data.log.find((x) => x.id === row("[data-sess]").dataset.sess);
-        s.dishes = s.dishes.filter((x) => x !== a.dataset.id); if (s.items) delete s.items[a.dataset.id]; markDirty(); renderLog(); break;
+        s.dishes = s.dishes.filter((x) => x !== a.dataset.id); if (s.items) delete s.items[a.dataset.id];
+        for (const [p, t] of Object.entries(s.photoTags || {})) { const left = t.filter((x) => x !== a.dataset.id); if (left.length) s.photoTags[p] = left; else delete s.photoTags[p]; }
+        markDirty(); renderLog(); break;
       }
       case "saveCfg": {
         ls.set("sq.cfg", { owner: $("#cOwner").value.trim(), repo: $("#cRepo").value.trim(), branch: $("#cBranch").value.trim() || "main", token: $("#cToken").value.trim() });

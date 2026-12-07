@@ -38,7 +38,7 @@ The token stays in that browser's local storage. Since it's scoped to this singl
 - **base**: the main thing cooked (Pork ribs, Tri tip, Cole slaw…). Fields: type, proteins, interest, hours, smoker, overnight, notes.
 - **angle**: a flavor direction (Memphis rub, Alabama white…).
 - **dish**: a base plus an optional angle. Its interest is blank by default, which means it uses the base's score.
-- **log**: cook days. Each has a date, a list of dish ids, a day `note`, `items` (per dish: `grade` such as "A-", and `notes`), and `photos` (file names in `photos/`, with 480px copies in `photos/thumb/`).
+- **log**: cook days. Each has a date, a list of dish ids, a day `note`, `items` (per dish: `grade` such as "A-", and `notes`), `photos` (file names in `photos/`, with 480px copies in `photos/thumb/`), and `photoTags` (`{photo: [dish ids it shows]}`; an untagged photo counts for every dish that day).
 
 ## Pages
 
@@ -50,7 +50,7 @@ Every page has its own link (`#/...`), so the browser back button and bookmarks 
 - **Dish page** (`#/dish/chicken`, `#/dish/chicken?angle=tandoori`): stats (cooks, average and best grade, last made, queue score), a chip per angle, and a timeline of every cook. `#/angle/tandoori` does the same for one angle across dishes.
 - **Log**, **Catalog**, **Settings**: editing.
 
-Dish names link to their dish page everywhere. Photos are attached to a cook day, not a single dish, so a dish's timeline shows everything photographed that day. Grades are separate from interest scores and don't affect the queue.
+Dish names link to their dish page everywhere. A dish's timeline shows only the photos tagged with that dish, plus a link to the rest of the day's photos. Grades are separate from interest scores and don't affect the queue.
 
 `import/` is git-ignored: it holds the raw sheet extract, original photos, private notes (guest lists) and the one-time merge script.
 
