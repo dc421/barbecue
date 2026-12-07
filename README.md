@@ -40,10 +40,20 @@ The token stays in that browser's local storage. Since it's scoped to this singl
 - **dish**: a base plus an optional angle. Its interest is blank by default, which means it uses the base's score.
 - **log**: cook days. Each has a date, a list of dish ids, a day `note`, `items` (per dish: `grade` such as "A-", and `notes`), and `photos` (file names in `photos/`, with 480px copies in `photos/thumb/`).
 
-The **History** tab lists every dish ever cooked with its grade, notes and that day's photos, filterable by dish, protein, type or text. Grades are separate from interest scores and don't affect the queue.
+## Pages
+
+Every page has its own link (`#/...`), so the browser back button and bookmarks work.
+
+- **Up next** (`#/`): the ranked queue. Tap a dish name or photo to open its page; tap the number to select it for logging.
+- **Journal** (`#/journal`): one card per cook day with photos, the day note, and each dish's grade and notes. Searchable; `#/journal?day=2025-03-07` shows a single day.
+- **Dishes** (`#/dishes`): a photo grid of every base, most-cooked first.
+- **Dish page** (`#/dish/chicken`, `#/dish/chicken?angle=tandoori`): stats (cooks, average and best grade, last made, queue score), a chip per angle, and a timeline of every cook. `#/angle/tandoori` does the same for one angle across dishes.
+- **Log**, **Catalog**, **Settings**: editing.
+
+Dish names link to their dish page everywhere. Photos are attached to a cook day, not a single dish, so a dish's timeline shows everything photographed that day. Grades are separate from interest scores and don't affect the queue.
 
 `import/` is git-ignored: it holds the raw sheet extract, original photos, private notes (guest lists) and the one-time merge script.
 
 ## Importing old combos
 
-Go to Dishes → **Bulk add / import history** and enter one line per dish: `Base | Angle | dates`. Dated lines go into the log. If the seeded plain entry for that base is on the same date, it gets replaced. For example, `Pork ribs | Memphis rub | 11/21/26` upgrades the seeded 11/21 "Pork ribs" entry.
+Go to Catalog → **Bulk add / import history** and enter one line per dish: `Base | Angle | dates`. Dated lines go into the log. If the seeded plain entry for that base is on the same date, it gets replaced. For example, `Pork ribs | Memphis rub | 11/21/26` upgrades the seeded 11/21 "Pork ribs" entry.

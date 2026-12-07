@@ -1,9 +1,12 @@
 /* Smoke Queue — app logic. Data lives in data.json in the GitHub repo; edits are kept as a local
-   draft until you press "Save to GitHub", which commits data.json through the GitHub API. */
+   draft until you press "Save to GitHub", which commits data.json through the GitHub API.
+   Views are hash routes: #/ (up next), #/journal, #/dishes, #/dish/<base>[?angle=], #/angle/<angle>[?base=],
+   #/log, #/catalog, #/settings. */
 (() => {
   const S = window.BBQScore;
   const $ = (sel, el = document) => el.querySelector(sel);
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const enc = encodeURIComponent;
   const todayISO = () => { const d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 10); };
   const slug = (s) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   const ls = {
@@ -12,7 +15,9 @@
     del(k) { try { localStorage.removeItem(k); } catch {} },
   };
   const TYPES = ["Meat", "Side", "Dessert", "Leftovers"];
+  const TYPE_PLURAL = { Meat: "Meat", Side: "Sides", Dessert: "Desserts", Leftovers: "Leftovers" };
   const GRADES = ["A+", "A", "A-", "B+", "B", "B-", "C+", "C", "C-", "D", "F", "N/A"];
+  const GP = { "A+": 4.3, A: 4, "A-": 3.7, "B+": 3.3, B: 3, "B-": 2.7, "C+": 2.3, C: 2, "C-": 1.7, D: 1, F: 0 };
   const gradeClass = (g) => (g && /^[A-F]/.test(g) ? "g-" + g[0] : "");
   const DIM_HELP = {
     dish: "You cooked this exact dish.",
@@ -20,13 +25,23 @@
     angle: "Same angle on something else (Memphis ribs vs. Memphis chicken).",
     protein: "Same animal (any pork vs. any pork).",
   };
+  const fmt = (iso, o = { weekday: "short", month: "short", day: "numeric", year: "numeric" }) =>
+    iso ? new Date(iso + "T12:00:00Z").toLocaleDateString(undefined, { ...o, timeZone: "UTC" }) : "";
+  const plural = (n, w, p = w + "s") => `${n} ${n === 1 ? w : p}`;
+  const ago = (n) => n < 14 ? `${n}d ago` : n < 60 ? `${Math.round(n / 7)}w ago` : n < 548 ? `${Math.round(n / 30.4)}mo ago` : `${(n / 365).toFixed(1)}y ago`;
+  const href = {
+    dish: (b, a) => `#/dish/${enc(b)}${a ? "?angle=" + enc(a) : ""}`,
+    angle: (a, b) => `#/angle/${enc(a)}${b ? "?base=" + enc(b) : ""}`,
+    day: (d) => `#/journal?day=${d}`,
+  };
 
   // ---------- state ----------
   const st = {
-    data: null, idx: null, dirty: false, sha: null, tab: "pick", selected: new Set(),
+    data: null, idx: null, cooks: null, dirty: false, sha: null, selected: new Set(),
+    route: { view: "pick", id: "", q: {} },
     f: { asOf: todayISO(), type: "All", maxHours: "", hideOvernight: false, q: "", showParked: false },
     logDate: todayISO(),
-    h: { base: "", protein: "", type: "All", q: "" },
+    j: { q: "", type: "All" },
   };
   const cfg = () => {
     const c = ls.get("sq.cfg") || {};
@@ -36,15 +51,42 @@
     }
     return { branch: "main", ...c };
   };
-  const reindex = () => (st.idx = S.index(st.data));
-  const dishName = (d) => {
-    const b = st.idx.bases[d.base], a = d.angle && st.idx.angles[d.angle];
-    return (b ? b.name : d.base) + (a ? " · " + a.name : "");
+  const reindex = () => { st.idx = S.index(st.data); st.cooks = buildCooks(); };
+  // Every cooked dish as {s: cook day, d: dish, it: {grade, notes}}, newest first, keyed three ways.
+  function buildCooks() {
+    const base = {}, angle = {}, dish = {};
+    for (const s of [...st.data.log].sort((a, b) => b.date.localeCompare(a.date)))
+      for (const id of s.dishes) {
+        const d = st.idx.dishes[id]; if (!d) continue;
+        const e = { s, d, it: (s.items || {})[id] || {} };
+        (base[d.base] ||= []).push(e); (dish[d.id] ||= []).push(e);
+        if (d.angle) (angle[d.angle] ||= []).push(e);
+      }
+    return { base, angle, dish };
+  }
+  function summarize(es = []) {
+    const days = [...new Set(es.map((e) => e.s.date))];
+    const gs = es.map((e) => e.it.grade).filter((g) => g in GP);
+    const mean = gs.length ? gs.reduce((t, g) => t + GP[g], 0) / gs.length : null;
+    const avg = mean == null ? null : Object.keys(GP).reduce((b, g) => (Math.abs(GP[g] - mean) < Math.abs(GP[b] - mean) ? g : b));
+    const best = gs.length ? gs.reduce((b, g) => (GP[g] > GP[b] ? g : b)) : null;
+    // Photos belong to the whole cook day, so prefer a day where this was one of the fewest dishes.
+    const c = es.filter((e) => (e.s.photos || []).length).sort((a, b) => a.s.dishes.length - b.s.dishes.length || b.s.date.localeCompare(a.s.date))[0];
+    return { n: days.length, last: days[0], first: days[days.length - 1], avg, best, graded: gs.length, cover: c && c.s.photos[0] };
+  }
+  const baseName = (id) => st.idx.bases[id]?.name ?? id;
+  const angleName = (id) => st.idx.angles[id]?.name ?? id;
+  const dishName = (d) => baseName(d.base) + (d.angle ? " · " + angleName(d.angle) : "");
+  const dishHTML = (d, link = true) => {
+    const a = d.angle && st.idx.angles[d.angle];
+    if (!link) return `<span class="name">${esc(baseName(d.base))}</span>${a ? `<span class="angle">${esc(a.name)}</span>` : ""}`;
+    return `<a class="name" href="${href.dish(d.base)}">${esc(baseName(d.base))}</a>${a ? `<a class="angle" href="${href.dish(d.base, d.angle)}">${esc(a.name)}</a>` : ""}`;
   };
-  const dishHTML = (d) => {
-    const b = st.idx.bases[d.base], a = d.angle && st.idx.angles[d.angle];
-    return `<span class="name">${esc(b ? b.name : d.base)}</span>${a ? ` <span class="angle">· ${esc(a.name)}</span>` : ""}`;
-  };
+  const gradeHTML = (g) => g ? `<span class="grade ${gradeClass(g)}" title="Grade">${esc(g)}</span>` : `<span class="grade none" title="Not graded">–</span>`;
+  const dayCap = (s) => `${fmt(s.date)} · ${s.dishes.map((id) => st.idx.dishes[id]).filter(Boolean).map(dishName).join(", ")}`;
+  const photoHTML = (p, s) => `<img loading="lazy" src="photos/thumb/${enc(p)}" data-full="photos/${enc(p)}" data-cap="${esc(dayCap(s))}" alt="">`;
+  const stripHTML = (s) => (s.photos || []).length ? `<div class="strip" data-gallery>${s.photos.map((p) => photoHTML(p, s)).join("")}</div>` : "";
+  const coverHTML = (sm, name) => sm.cover ? `<img loading="lazy" src="photos/thumb/${enc(sm.cover)}" alt="">` : `<span class="ph">${esc((name || "?")[0])}</span>`;
 
   function toast(msg) {
     const t = $("#toast"); t.textContent = msg; t.classList.add("show");
@@ -79,9 +121,9 @@
   }
   async function saveRemote() {
     const c = cfg();
-    if (!c.token) { st.tab = "settings"; render(); toast("Add your GitHub token first"); return; }
+    if (!c.token) { location.hash = "#/settings"; toast("Add your GitHub token first"); return; }
     try {
-      $("#status").innerHTML = "Saving…";
+      $("#status").innerHTML = `<span class="pill">Saving…</span>`;
       const cur = await gh("GET");               // always use the latest sha
       const j = await gh("PUT", {
         message: `Update data (${todayISO()})`, branch: c.branch, sha: cur.sha,
@@ -131,18 +173,34 @@
     return `${y}-${m[1].padStart(2, "0")}-${m[2].padStart(2, "0")}`;
   }
 
+  // ---------- routing ----------
+  function parseRoute() {
+    const [path, qs] = location.hash.replace(/^#\/?/, "").split("?");
+    const parts = path.split("/").filter(Boolean).map(decodeURIComponent);
+    let view = parts[0] || "pick";
+    if (view === "history") view = "journal";
+    return { view: VIEWS[view] ? view : "pick", id: parts[1] || "", q: Object.fromEntries(new URLSearchParams(qs || "")) };
+  }
+  const NAV_OF = { dish: "dishes", angle: "dishes" };
+
   // ---------- render ----------
   function renderStatus() {
     const c = cfg(), el = $("#status");
-    if (st.dirty) el.innerHTML = `<span class="dirty">● Unsaved</span><button class="btn primary" data-act="save">Save to GitHub</button>`;
-    else el.innerHTML = c.token ? "Synced with GitHub" : "Read-only · set up saving in Settings";
+    if (st.dirty) el.innerHTML = `<span class="dirty">Unsaved</span><button class="btn primary sm" data-act="save">Save to GitHub</button>`;
+    else el.innerHTML = c.token ? `<span class="pill ok">Synced</span>` : `<a class="pill" href="#/settings">Read-only</a>`;
   }
   function render() {
-    document.querySelectorAll("nav button").forEach((b) => b.classList.toggle("on", b.dataset.tab === st.tab));
-    ({ pick: renderPick, history: renderHistory, dishes: renderDishes, log: renderLog, settings: renderSettings })[st.tab]();
+    st.route = parseRoute();
+    const nav = NAV_OF[st.route.view] || st.route.view;
+    document.querySelectorAll("#nav a").forEach((a) => a.classList.toggle("on", a.dataset.nav === nav));
+    VIEWS[st.route.view]();
     renderTray(); renderStatus();
   }
+  const main = (html) => { $("#main").innerHTML = html; };
+  const pagehead = (title, sub, extra = "") => `<header class="pagehead"><div><h2>${title}</h2>${sub ? `<p>${sub}</p>` : ""}</div>${extra}</header>`;
+  const chips = (list, cur, attr) => `<div class="chips">${list.map((t) => `<button class="chip ${cur === t ? "on" : ""}" ${attr}="${t}">${t}</button>`).join("")}</div>`;
 
+  // Up next
   function scored() {
     const f = st.f, q = f.q.trim().toLowerCase();
     return st.data.dishes
@@ -158,197 +216,320 @@
       .map((d) => ({ d, ...S.scoreDish(d, st.data, f.asOf, st.idx) }))
       .sort((a, b) => b.score - a.score || b.interest - a.interest);
   }
-
   function renderPick() {
     const f = st.f, rows = scored();
-    const max = Math.max(1, ...rows.map((r) => r.interest));
+    const max = Math.max(1, ...rows.map((r) => r.score));
     const dimWord = { dish: "made it", base: "same base", angle: "same angle", protein: "same protein" };
-    $("#main").innerHTML = `
-      <div class="controls">
-        <label class="inline">Cooking on <input type="date" data-f="asOf" value="${f.asOf}"></label>
-        <input type="search" placeholder="Search…" data-f="q" value="${esc(f.q)}" style="flex:1;min-width:120px">
+    main(`${pagehead("Up next", "Ranked by interest × freshness. Tap a name to see every time you've cooked it; tap the number to add it to a cook.")}
+      <div class="toolbar">
+        <input type="search" placeholder="Search dishes" data-f="q" value="${esc(f.q)}" class="grow">
+        <label class="field">Cooking on <input type="date" data-f="asOf" value="${f.asOf}"></label>
       </div>
-      <div class="controls">
-        <div class="chips">${["All", ...TYPES].map((t) => `<button class="chip ${f.type === t ? "on" : ""}" data-type="${t}">${t}</button>`).join("")}</div>
-        <label class="inline">Max hrs <input type="number" min="0" step="0.5" data-f="maxHours" value="${f.maxHours}" style="width:64px"></label>
-        <label class="inline"><input type="checkbox" data-f="hideOvernight" ${f.hideOvernight ? "checked" : ""}> No overnight</label>
-        <label class="inline"><input type="checkbox" data-f="showParked" ${f.showParked ? "checked" : ""}> Show parked</label>
+      <div class="toolbar">
+        ${chips(["All", ...TYPES], f.type, "data-type")}
+        <span class="spacer"></span>
+        <label class="field">Max hrs <input type="number" min="0" step="0.5" data-f="maxHours" value="${f.maxHours}" class="num"></label>
+        <label class="check"><input type="checkbox" data-f="hideOvernight" ${f.hideOvernight ? "checked" : ""}> No overnight</label>
+        <label class="check"><input type="checkbox" data-f="showParked" ${f.showParked ? "checked" : ""}> Show parked</label>
       </div>
-      <div class="list">${rows.map((r, i) => {
-        const b = st.idx.bases[r.d.base] || {};
-        const last = r.lastAgo == null ? "never made" : r.lastAgo === 0 ? "made today" : `made ${r.lastAgo}d ago`;
-        const bits = [b.type, b.hours != null ? `${b.hours}h` : null, b.smoker ? null : "no smoker", b.overnight ? "overnight" : null, last, `interest ${r.interest}`].filter(Boolean);
+      <ol class="queue">${rows.map((r, i) => {
+        const b = st.idx.bases[r.d.base] || {}, sel = st.selected.has(r.d.id);
+        const mine = st.cooks.dish[r.d.id] || [], bs = summarize(st.cooks.base[r.d.base]);
+        const lastGrade = mine.find((e) => e.it.grade)?.it.grade;
+        const facts = [b.type, b.hours != null ? `${b.hours}h` : null, b.overnight ? "overnight" : null, b.smoker ? null : "no smoker"].filter(Boolean);
+        const last = r.lastAgo == null ? "never made" : r.lastAgo === 0 ? "made today" : `made ${ago(r.lastAgo)}`;
         const why = r.reasons.slice(0, 3).map((x) => `<span>−${Math.round(x.hit * 100)}% ${dimWord[x.dim]}: ${esc(dishName(st.idx.dishes[x.dish]))}, ${x.ago}d</span>`).join("");
-        return `<div class="row ${st.selected.has(r.d.id) ? "sel" : ""}" data-pick="${esc(r.d.id)}">
-          <div class="rank">${st.selected.has(r.d.id) ? "✓" : i + 1}</div>
-          <div><div>${dishHTML(r.d)}${r.d.parked ? ` <small style="color:var(--muted)">(parked)</small>` : ""}</div>
-            <div class="meta">${bits.map(esc).join(" · ")}</div>${why ? `<div class="why">${why}</div>` : ""}</div>
+        return `<li class="qrow ${sel ? "sel" : ""}" data-pick="${esc(r.d.id)}">
+          <button class="qsel" aria-label="${sel ? "Unselect" : "Select"}">${sel ? "✓" : i + 1}</button>
+          <a class="qthumb" href="${href.dish(r.d.base)}" tabindex="-1" aria-hidden="true">${coverHTML(bs, b.name || r.d.base)}</a>
+          <div class="qmain">
+            <div class="dname">${dishHTML(r.d)}${r.d.parked ? ` <small class="muted">(parked)</small>` : ""}</div>
+            <div class="meta"><span>${last}</span>${lastGrade ? gradeHTML(lastGrade) : ""}${mine.length ? `<a href="${href.dish(r.d.base, r.d.angle)}">${plural(mine.length, "cook")}</a>` : ""}${facts.map((x) => `<span>${esc(x)}</span>`).join("")}</div>
+            ${why ? `<div class="why">${why}</div>` : ""}
+          </div>
           <div class="score"><b>${r.score.toFixed(1)}</b><small>${Math.round(r.mult * 100)}% fresh</small>
             <div class="bar"><i style="width:${(r.score / max) * 100}%"></i></div></div>
-        </div>`;
-      }).join("") || `<div class="empty">Nothing matches those filters.</div>`}</div>`;
+        </li>`;
+      }).join("") || `<div class="empty">Nothing matches those filters.</div>`}</ol>`);
   }
-
   function renderTray() {
     const t = $("#tray");
-    if (st.tab !== "pick" || !st.selected.size) { t.hidden = true; return; }
+    if (st.route.view !== "pick" || !st.selected.size) { t.hidden = true; return; }
     t.hidden = false;
     t.innerHTML = `<div class="wrap"><b>${st.selected.size} selected</b>
-      <label class="inline">Cooked on <input type="date" id="logDate" value="${st.logDate}"></label>
-      <button class="btn primary" data-act="logSel">Log cook</button>
-      <button class="ghost" data-act="clearSel">Clear</button></div>`;
+      <label class="field">Cooked on <input type="date" id="logDate" value="${st.logDate}"></label>
+      <span class="spacer"></span>
+      <button class="btn ghost" data-act="clearSel">Clear</button>
+      <button class="btn primary" data-act="logSel">Log cook</button></div>`;
   }
 
+  // Journal: one card per cook day
+  function renderJournal() {
+    const j = st.j, day = st.route.q.day, q = j.q.trim().toLowerCase();
+    const days = [];
+    for (const s of [...st.data.log].sort((a, b) => b.date.localeCompare(a.date))) {
+      if (day && s.date !== day) continue;
+      const typed = s.dishes.filter((id) => st.idx.dishes[id] && (j.type === "All" || st.idx.bases[st.idx.dishes[id].base]?.type === j.type));
+      let hits = new Set(typed.filter((id) => !q || [dishName(st.idx.dishes[id]), (s.items || {})[id]?.notes].join(" ").toLowerCase().includes(q)));
+      // A match only in the day note counts the whole day.
+      if (q && !hits.size && (s.note || "").toLowerCase().includes(q)) hits = new Set(typed);
+      if (day || hits.size || (!q && j.type === "All")) days.push({ s, hits });
+    }
+    const filtered = !day && !!(q || j.type !== "All");
+    const years = [...new Set(days.map((x) => x.s.date.slice(0, 4)))];
+    const nPhotos = days.reduce((t, x) => t + (x.s.photos || []).length, 0);
+    const sub = day
+      ? `<a href="#/journal">← All cook days</a>`
+      : `${plural(days.length, "cook day")} · ${plural(days.reduce((t, x) => t + (filtered ? x.hits.size : x.s.dishes.length), 0), "dish", "dishes")} · ${plural(nPhotos, "photo")}`;
+    main(`${pagehead("Journal", sub)}
+      ${day ? "" : `<div class="toolbar">
+        <input type="search" placeholder="Search dishes and notes" data-j="q" value="${esc(j.q)}" class="grow">
+        ${chips(["All", ...TYPES], j.type, "data-jtype")}</div>`}
+      ${years.map((y) => {
+        const ds = days.filter((x) => x.s.date.startsWith(y));
+        return `<section class="year">${day ? "" : `<h3 class="sechead">${y}<small>${plural(ds.length, "cook day")}</small></h3>`}
+          ${ds.map(({ s, hits }) => dayCard(s, filtered ? hits : null, !!day)).join("")}</section>`;
+      }).join("") || `<div class="empty">Nothing matches.</div>`}`);
+  }
+  function dayCard(s, hits, withYear) {
+    const n = (s.photos || []).length;
+    return `<article class="card day">
+      <header class="dayhead"><a href="${href.day(s.date)}">${fmt(s.date, { weekday: "long", month: "long", day: "numeric", ...(withYear ? { year: "numeric" } : {}) })}</a>
+        <span class="muted">${plural(s.dishes.length, "dish", "dishes")}${n ? ` · ${plural(n, "photo")}` : ""}</span></header>
+      ${stripHTML(s)}
+      ${s.note ? `<p class="daynote">${esc(s.note)}</p>` : ""}
+      <ul class="plates">${s.dishes.map((id) => {
+        const d = st.idx.dishes[id], it = (s.items || {})[id] || {};
+        return `<li class="${hits && !hits.has(id) ? "dim" : ""}">${gradeHTML(it.grade)}<div>
+          <div class="dname">${d ? dishHTML(d) : esc(id)}</div>${it.notes ? `<p class="pnotes">${esc(it.notes)}</p>` : ""}</div></li>`;
+      }).join("") || `<li class="muted">No dishes logged.</li>`}</ul>
+    </article>`;
+  }
+
+  // Dishes: a photo grid of every base, grouped by type
   function renderDishes() {
+    const sum = Object.fromEntries(st.data.bases.map((b) => [b.id, summarize(st.cooks.base[b.id])]));
+    const tile = (b) => {
+      const sm = sum[b.id];
+      return `<a class="tile" href="${href.dish(b.id)}"><div class="cover">${coverHTML(sm, b.name)}</div>
+        <div class="cap"><b>${esc(b.name)}</b><span>${plural(sm.n, "cook")}${sm.avg ? ` · avg ${sm.avg}` : ""}</span>
+        <span class="muted">last ${fmt(sm.last, { month: "short", year: "numeric" })}</span></div></a>`;
+    };
+    main(`${pagehead("Dishes", "Everything you've cooked, most-cooked first. Open one to see every cook, grade, note and photo.")}
+      ${TYPES.map((t) => {
+        const all = st.data.bases.filter((b) => b.type === t);
+        const cooked = all.filter((b) => sum[b.id].n).sort((a, b) => sum[b.id].n - sum[a.id].n || a.name.localeCompare(b.name));
+        const never = all.filter((b) => !sum[b.id].n).sort((a, b) => a.name.localeCompare(b.name));
+        if (!all.length) return "";
+        return `<section class="group"><h3 class="sechead">${TYPE_PLURAL[t]}<small>${cooked.length} cooked</small></h3>
+          ${cooked.length ? `<div class="tiles">${cooked.map(tile).join("")}</div>` : ""}
+          ${never.length ? `<p class="never"><span class="muted">Not cooked yet:</span> ${never.map((b) => `<a href="${href.dish(b.id)}">${esc(b.name)}</a>`).join(", ")}</p>` : ""}</section>`;
+      }).join("")}`);
+  }
+
+  // One dish (all its angles) or one angle (across dishes): stats + every cook
+  function renderCollection(kind) {
+    const id = st.route.id, isDish = kind === "dish";
+    const subject = isDish ? st.idx.bases[id] : st.idx.angles[id];
+    if (!subject) { main(`<div class="empty">Not found. <a href="#/dishes">Back to dishes</a></div>`); return; }
+    const sub = isDish ? st.route.q.angle : st.route.q.base;
+    const all = (isDish ? st.cooks.base : st.cooks.angle)[id] || [];
+    const keyOf = (e) => (isDish ? e.d.angle || "_" : e.d.base);
+    const labelOf = (k) => (isDish ? (k === "_" ? "Plain" : angleName(k)) : baseName(k));
+    const linkOf = (k) => (isDish ? href.dish(id, k) : href.angle(id, k));
+    const groups = {};
+    for (const e of all) (groups[keyOf(e)] ||= new Set()).add(e.s.date);
+    const keys = Object.keys(groups).sort((a, b) => groups[b].size - groups[a].size || labelOf(a).localeCompare(labelOf(b)));
+    const es = sub ? all.filter((e) => keyOf(e) === sub) : all;
+    const sm = summarize(es), smAll = summarize(all);
+    const days = [];
+    for (const e of es) { const last = days[days.length - 1]; if (last && last.s === e.s) last.es.push(e); else days.push({ s: e.s, es: [e] }); }
+    const facts = isDish
+      ? [subject.type, (subject.proteins || []).join(" & "), subject.hours != null ? `${subject.hours}h cook` : null, subject.overnight ? "overnight" : null, subject.smoker === false ? "no smoker" : null]
+      : ["Angle", `on ${plural(keys.length, "dish", "dishes")}`];
+    const queueDish = isDish ? st.idx.dishes[sub && sub !== "_" ? `${id}--${sub}` : id] : null;
+    const qs = queueDish ? S.scoreDish(queueDish, st.data, todayISO(), st.idx) : null;
+    const stat = (k, v) => `<div><dt>${k}</dt><dd>${v}</dd></div>`;
+    const top = isDish ? href.dish(id) : href.angle(id);
+    main(`<nav class="crumbs"><a href="#/dishes">Dishes</a><span>/</span>${sub ? `<a href="${top}">${esc(subject.name)}</a><span>/</span><b>${esc(labelOf(sub))}</b>` : `<b>${esc(subject.name)}</b>`}</nav>
+      <header class="hero">
+        <div class="cover">${coverHTML(sm.cover ? sm : smAll, subject.name)}</div>
+        <div class="herotext">
+          <h2>${esc(subject.name)}${sub ? ` <span class="angle">${esc(labelOf(sub))}</span>` : ""}</h2>
+          <p class="facts">${facts.filter(Boolean).map(esc).join(" · ")}</p>
+          <dl class="stats">
+            ${stat("Cooks", sm.n)}
+            ${stat("Average", sm.avg ? gradeHTML(sm.avg) : "–")}
+            ${stat("Best", sm.best ? gradeHTML(sm.best) : "–")}
+            ${stat("Last made", sm.last ? fmt(sm.last, { month: "short", day: "numeric", year: "numeric" }) : "never")}
+            ${qs ? stat("Queue score", `${qs.score.toFixed(1)}<small> · ${Math.round(qs.mult * 100)}% fresh</small>`) : ""}
+          </dl>
+          ${isDish && subject.notes ? `<p class="bnotes">${esc(subject.notes)}</p>` : ""}
+        </div>
+      </header>
+      ${keys.length > 1 || sub ? `<div class="toolbar"><div class="chips">
+        <a class="chip ${sub ? "" : "on"}" href="${top}">All <small>${smAll.n}</small></a>
+        ${keys.map((k) => `<a class="chip ${sub === k ? "on" : ""}" href="${linkOf(k)}">${esc(labelOf(k))} <small>${groups[k].size}</small></a>`).join("")}
+      </div></div>` : ""}
+      ${isDish && sub && sub !== "_" ? `<p class="xlink"><a href="${href.angle(sub)}">${esc(angleName(sub))} on anything →</a></p>` : ""}
+      ${!isDish && sub ? `<p class="xlink"><a href="${href.dish(sub)}">Every ${esc(baseName(sub))} cook →</a></p>` : ""}
+      <section class="timeline">${days.map(({ s, es }) => {
+        const mine = new Set(es.map((e) => e.d.id));
+        const others = s.dishes.filter((x) => !mine.has(x)).map((x) => st.idx.dishes[x]).filter(Boolean);
+        return `<article class="entry">
+          <a class="when" href="${href.day(s.date)}"><b>${fmt(s.date, { month: "short", day: "numeric" })}</b><span>${s.date.slice(0, 4)}</span></a>
+          <div class="card ebody">
+            <ul class="plates">${es.map((e) => `<li>${gradeHTML(e.it.grade)}<div>
+              <div class="dname">${isDish
+                ? (e.d.angle ? `<a class="angle solo" href="${href.dish(id, e.d.angle)}">${esc(angleName(e.d.angle))}</a>` : `<span class="name">${esc(subject.name)}</span>`)
+                : `<a class="name" href="${href.dish(e.d.base)}">${esc(baseName(e.d.base))}</a>`}</div>
+              ${e.it.notes ? `<p class="pnotes">${esc(e.it.notes)}</p>` : ""}</div></li>`).join("")}</ul>
+            ${s.note ? `<p class="daynote">${esc(s.note)}</p>` : ""}
+            ${others.length ? `<p class="also"><span class="muted">Also cooked:</span> ${others.map((d) => `<a href="${href.dish(d.base)}">${esc(dishName(d))}</a>`).join(", ")}</p>` : ""}
+            ${stripHTML(s)}
+          </div></article>`;
+      }).join("") || `<div class="empty">No cooks logged yet.</div>`}</section>`);
+  }
+
+  // Log editor
+  function renderLog() {
+    const sessions = [...st.data.log].sort((a, b) => b.date.localeCompare(a.date));
+    const opts = [...st.data.dishes].sort((a, b) => dishName(a).localeCompare(dishName(b)))
+      .map((d) => `<option value="${esc(d.id)}">${esc(dishName(d))}</option>`).join("");
+    main(`${pagehead("Log", "Add cook days, grades and notes. Edits stay in this browser until you save to GitHub.",
+        `<div class="toolbar tight"><input type="date" id="newSessDate" value="${todayISO()}"><button class="btn primary" data-act="addSess">New cook day</button></div>`)}
+      ${sessions.map((s) => `<article class="card session" data-sess="${esc(s.id)}">
+        <div class="sesshead">
+          <input type="date" class="d" data-k="date" value="${s.date}">
+          <input data-k="note" value="${esc(s.note)}" placeholder="Day note: occasion, weather, fire…" class="grow">
+          <a class="btn ghost sm" href="${href.day(s.date)}">${(s.photos || []).length ? `${plural(s.photos.length, "photo")} · ` : ""}View</a>
+          <button class="btn ghost sm" data-act="delSess" title="Delete cook day">Delete</button>
+        </div>
+        <div class="items">${s.dishes.map((id) => { const it = (s.items || {})[id] || {}; return `<div class="item" data-item="${esc(id)}">
+          <div class="dname">${st.idx.dishes[id] ? dishHTML(st.idx.dishes[id]) : esc(id)}</div>
+          <select data-ik="grade" aria-label="Grade"><option value="">Grade</option>${GRADES.map((g) => `<option ${it.grade === g ? "selected" : ""}>${g}</option>`).join("")}</select>
+          <textarea data-ik="notes" rows="1" placeholder="Notes">${esc(it.notes || "")}</textarea>
+          <button class="btn ghost sm" data-act="rmFromSess" data-id="${esc(id)}" title="Remove from this day" aria-label="Remove">✕</button></div>`; }).join("")}
+          <select data-act-change="addToSess" class="adddish"><option value="">+ Add a dish…</option>${opts}</select></div>
+      </article>`).join("")}`);
+  }
+
+  // Catalog editor (bases, angles, dishes, bulk import)
+  function renderCatalog() {
     const bases = [...st.data.bases].sort((a, b) => a.name.localeCompare(b.name));
     const angles = [...st.data.angles].sort((a, b) => a.name.localeCompare(b.name));
     const dishes = [...st.data.dishes].sort((a, b) => dishName(a).localeCompare(dishName(b)));
     const used = new Set(st.data.log.flatMap((s) => s.dishes));
-    $("#main").innerHTML = `
-      <div class="card"><h2>Add a dish</h2>
+    main(`${pagehead("Catalog", "Bases, angles and dishes, plus the interest scores that drive Up next.")}
+      <div class="card"><h3>Add a dish</h3>
         <p class="help">A dish is a base plus an optional angle. It starts at the base's interest score; override it in the table below.</p>
-        <div class="controls">
+        <div class="toolbar tight">
           <select id="newBase">${bases.map((b) => `<option value="${esc(b.id)}">${esc(b.name)}</option>`).join("")}</select>
-          <select id="newAngle"><option value="">— no angle —</option>${angles.map((a) => `<option value="${esc(a.id)}">${esc(a.name)}</option>`).join("")}</select>
+          <select id="newAngle"><option value="">No angle</option>${angles.map((a) => `<option value="${esc(a.id)}">${esc(a.name)}</option>`).join("")}</select>
           <button class="btn primary" data-act="addDish">Add</button>
         </div></div>
 
-      <div class="card"><h2>Bulk add / import history</h2>
+      <div class="card"><h3>Bulk add / import history</h3>
         <p class="help">One per line: <code>Base | Angle | dates</code>. Angle and dates are optional; dates can be 2026-05-03 or 5/3/26, comma-separated. New angles are created; dated lines are added to the log (replacing that day's plain placeholder for the same base).</p>
-        <textarea id="bulk" rows="5" style="width:100%" placeholder="Pork ribs | Memphis rub | 5/3/26, 8/1/26&#10;Chicken | Alabama white | 9/6/26&#10;Tri tip | Bordelaise"></textarea>
-        <div style="margin-top:8px"><button class="btn primary" data-act="bulk">Import</button></div></div>
+        <textarea id="bulk" rows="4" class="full" placeholder="Pork ribs | Memphis rub | 5/3/26, 8/1/26&#10;Chicken | Alabama white | 9/6/26&#10;Tri tip | Bordelaise"></textarea>
+        <div class="toolbar tight"><button class="btn primary" data-act="bulk">Import</button></div></div>
 
-      <div class="card"><h2>Dishes (${dishes.length})</h2>
-        <p class="help">Blank interest = use the base's score. Parked dishes score 0 and hide from Pick.</p>
+      <div class="card"><h3>Dishes <small class="muted">${dishes.length}</small></h3>
+        <p class="help">Blank interest = use the base's score. Parked dishes score 0 and hide from Up next.</p>
         <div class="scroll"><table><tr><th>Dish</th><th>Interest</th><th>Parked</th><th>Notes</th><th></th></tr>
-        ${dishes.map((d) => `<tr data-dish="${esc(d.id)}"><td>${dishHTML(d)}</td>
-          <td><input class="n" type="number" step="0.5" data-k="interest" value="${d.interest ?? ""}" placeholder="${st.idx.bases[d.base]?.interest ?? ""}"></td>
+        ${dishes.map((d) => `<tr data-dish="${esc(d.id)}"><td class="dname">${dishHTML(d)}</td>
+          <td><input class="num" type="number" step="0.5" data-k="interest" value="${d.interest ?? ""}" placeholder="${st.idx.bases[d.base]?.interest ?? ""}"></td>
           <td><input type="checkbox" data-k="parked" ${d.parked ? "checked" : ""}></td>
           <td><input data-k="notes" value="${esc(d.notes)}"></td>
-          <td>${used.has(d.id) ? "" : `<button class="ghost" data-act="delDish" title="Delete">✕</button>`}</td></tr>`).join("")}
+          <td>${used.has(d.id) ? "" : `<button class="btn ghost sm" data-act="delDish" title="Delete" aria-label="Delete">✕</button>`}</td></tr>`).join("")}
         </table></div></div>
 
-      <div class="card"><h2>Bases (${bases.length})</h2>
+      <div class="card"><h3>Bases <small class="muted">${bases.length}</small></h3>
         <p class="help">The main thing being cooked. Proteins drive the "same protein" decay; comma-separate for mixed dishes.</p>
         <div class="scroll"><table><tr><th>Name</th><th>Type</th><th>Proteins</th><th>Interest</th><th>Hrs</th><th>Smoker</th><th>Overnight</th><th>Notes</th></tr>
         ${bases.map((b) => `<tr data-base="${esc(b.id)}">
           <td><input data-k="name" value="${esc(b.name)}" style="min-width:130px"></td>
           <td><select data-k="type">${TYPES.map((t) => `<option ${b.type === t ? "selected" : ""}>${t}</option>`).join("")}</select></td>
           <td><input data-k="proteins" value="${esc(b.proteins.join(", "))}" style="min-width:90px"></td>
-          <td><input class="n" type="number" step="0.5" data-k="interest" value="${b.interest ?? ""}"></td>
-          <td><input class="n" type="number" step="0.5" data-k="hours" value="${b.hours ?? ""}"></td>
+          <td><input class="num" type="number" step="0.5" data-k="interest" value="${b.interest ?? ""}"></td>
+          <td><input class="num" type="number" step="0.5" data-k="hours" value="${b.hours ?? ""}"></td>
           <td><input type="checkbox" data-k="smoker" ${b.smoker ? "checked" : ""}></td>
           <td><input type="checkbox" data-k="overnight" ${b.overnight ? "checked" : ""}></td>
           <td><input data-k="notes" value="${esc(b.notes)}" style="min-width:140px"></td></tr>`).join("")}
         </table></div>
-        <div class="controls" style="margin-top:10px"><input id="newBaseName" placeholder="New base name"><button class="btn" data-act="addBase">Add base</button></div></div>
+        <div class="toolbar tight"><input id="newBaseName" placeholder="New base name"><button class="btn" data-act="addBase">Add base</button></div></div>
 
-      <div class="card"><h2>Angles (${angles.length})</h2>
-        <div>${angles.map((a) => `<span class="tag">${esc(a.name)}<button class="ghost" data-act="delAngle" data-id="${esc(a.id)}">✕</button></span>`).join("")}</div>
-        <div class="controls" style="margin-top:10px"><input id="newAngleName" placeholder="New angle"><button class="btn" data-act="addAngle">Add angle</button></div></div>`;
-  }
-
-  // Every dish ever cooked, newest first, with its grade, notes, the day's note and that day's photos.
-  function historyRows() {
-    const h = st.h, q = h.q.trim().toLowerCase(), rows = [];
-    for (const s of [...st.data.log].sort((a, b) => b.date.localeCompare(a.date))) {
-      for (const id of s.dishes) {
-        const d = st.idx.dishes[id]; if (!d) continue;
-        const b = st.idx.bases[d.base] || {}, it = (s.items || {})[id] || {};
-        if (h.base && d.base !== h.base) continue;
-        if (h.protein && !(b.proteins || []).includes(h.protein)) continue;
-        if (h.type !== "All" && b.type !== h.type) continue;
-        if (q && ![dishName(d), it.notes, s.note].join(" ").toLowerCase().includes(q)) continue;
-        rows.push({ s, d, it });
-      }
-    }
-    return rows;
-  }
-  function renderHistory() {
-    const h = st.h, rows = historyRows();
-    const cooked = new Set(st.data.log.flatMap((s) => s.dishes.map((id) => st.idx.dishes[id]?.base)));
-    const bases = st.data.bases.filter((b) => cooked.has(b.id)).sort((a, b) => a.name.localeCompare(b.name));
-    const proteins = [...new Set(bases.flatMap((b) => b.proteins || []))].sort();
-    const graded = rows.filter((r) => GRADES.indexOf(r.it.grade) >= 0 && r.it.grade !== "N/A");
-    const counts = GRADES.map((g) => [g, graded.filter((r) => r.it.grade === g).length]).filter(([, n]) => n);
-    $("#main").innerHTML = `
-      <div class="controls">
-        <select data-h="base"><option value="">All dishes</option>${bases.map((b) => `<option value="${esc(b.id)}" ${h.base === b.id ? "selected" : ""}>${esc(b.name)}</option>`).join("")}</select>
-        <select data-h="protein"><option value="">Any protein</option>${proteins.map((p) => `<option ${h.protein === p ? "selected" : ""}>${esc(p)}</option>`).join("")}</select>
-        <input type="search" placeholder="Search notes…" data-h="q" value="${esc(h.q)}" style="flex:1;min-width:120px">
-      </div>
-      <div class="controls"><div class="chips">${["All", ...TYPES].map((t) => `<button class="chip ${h.type === t ? "on" : ""}" data-htype="${t}">${t}</button>`).join("")}</div></div>
-      <p class="help" style="color:var(--muted);font-size:13px">${rows.length} cook${rows.length === 1 ? "" : "s"} across ${new Set(rows.map((r) => r.s.date)).size} days${counts.length ? " · " + counts.map(([g, n]) => `${g} ×${n}`).join(", ") : ""}</p>
-      <div class="hist">${rows.map(({ s, d, it }) => `<div class="hcard">
-        <div class="hhead">${it.grade ? `<span class="grade ${gradeClass(it.grade)}">${esc(it.grade)}</span>` : ""}<div>${dishHTML(d)}</div><span class="d">${s.date}</span></div>
-        ${it.notes ? `<p class="hnotes">${esc(it.notes)}</p>` : ""}
-        ${s.note ? `<div class="hday">${esc(s.note)}</div>` : ""}
-        ${(s.photos || []).length ? `<div class="thumbs">${s.photos.map((p) => `<img loading="lazy" src="photos/thumb/${encodeURIComponent(p)}" data-full="photos/${encodeURIComponent(p)}" alt="">`).join("")}</div>` : ""}
-      </div>`).join("") || `<div class="empty">Nothing matches.</div>`}</div>`;
-  }
-
-  function renderLog() {
-    const sessions = [...st.data.log].sort((a, b) => b.date.localeCompare(a.date));
-    const opts = [...st.data.dishes].sort((a, b) => dishName(a).localeCompare(dishName(b)))
-      .map((d) => `<option value="${esc(d.id)}">${esc(dishName(d))}</option>`).join("");
-    $("#main").innerHTML = `<div class="card"><h2>Cook log</h2>
-      <p class="help">Each row is one cook day. A cook day takes a single hit on any dish: the strongest similarity among what you made.</p>
-      <div class="controls"><input type="date" id="newSessDate" value="${todayISO()}"><button class="btn" data-act="addSess">New cook day</button></div>
-      ${sessions.map((s) => `<div class="session" data-sess="${esc(s.id)}">
-        <input type="date" class="d" data-k="date" value="${s.date}">
-        <input data-k="note" value="${esc(s.note)}" placeholder="day note (occasion, weather, fire…)" style="flex:1;min-width:180px">
-        <small style="color:var(--muted)">${(s.photos || []).length ? `📷 ${s.photos.length}` : ""}</small>
-        <button class="ghost" data-act="delSess" title="Delete cook day">🗑</button>
-        <div class="items">${s.dishes.map((id) => { const it = (s.items || {})[id] || {}; return `<div class="item" data-item="${esc(id)}">
-          <div>${st.idx.dishes[id] ? dishHTML(st.idx.dishes[id]) : esc(id)}</div>
-          <select data-ik="grade"><option value=""></option>${GRADES.map((g) => `<option ${it.grade === g ? "selected" : ""}>${g}</option>`).join("")}</select>
-          <textarea data-ik="notes" rows="1" placeholder="notes">${esc(it.notes || "")}</textarea>
-          <button class="ghost" data-act="rmFromSess" data-id="${esc(id)}" title="Remove">✕</button></div>`; }).join("")}
-          <select data-act-change="addToSess" style="max-width:200px"><option value="">+ add dish…</option>${opts}</select></div></div>`).join("")}</div>`;
+      <div class="card"><h3>Angles <small class="muted">${angles.length}</small></h3>
+        <div class="tags">${angles.map((a) => `<span class="tag"><a href="${href.angle(a.id)}">${esc(a.name)}</a><button class="btn ghost sm" data-act="delAngle" data-id="${esc(a.id)}" aria-label="Delete">✕</button></span>`).join("")}</div>
+        <div class="toolbar tight"><input id="newAngleName" placeholder="New angle"><button class="btn" data-act="addAngle">Add angle</button></div></div>`);
   }
 
   function renderSettings() {
     const c = cfg(), set = st.data.settings;
-    $("#main").innerHTML = `
-      <div class="card"><h2>How the decay works</h2>
+    main(`${pagehead("Settings")}
+      <div class="card"><h3>How the decay works</h3>
         <p class="help">Score = interest × freshness. Each past cook day knocks freshness down by its strongest match below: <b>weight × e<sup>−days/τ</sup></b>. Weight is how big the hit is the day you cook it (1 = drops to zero). τ is how slowly it fades (half-life ≈ 0.69 × τ). Hits from different days multiply.</p>
         <div class="grid2">${Object.entries(set.dims).map(([k, v]) => `<div class="dim" data-dim="${k}">
-          <h3>${esc(v.label)}</h3><p class="help" style="margin:0 0 6px">${DIM_HELP[k]}</p>
+          <h4>${esc(v.label)}</h4><p class="help">${DIM_HELP[k]}</p>
           <label>Weight <input type="number" step="0.05" min="0" max="1" data-k="weight" value="${v.weight}"></label>
           <label>τ (days) <input type="number" step="1" min="1" data-k="tau" value="${v.tau}"></label>
-          <small style="color:var(--muted)">Half gone after ~${Math.round(v.tau * Math.LN2)} days</small></div>`).join("")}</div>
-        <label class="inline" style="margin-top:10px"><input type="checkbox" id="leftProt" ${set.leftoversCountForProtein ? "checked" : ""}> Leftovers count toward "same protein"</label>
+          <small class="muted">Half gone after ~${Math.round(v.tau * Math.LN2)} days</small></div>`).join("")}</div>
+        <label class="check" style="margin-top:12px"><input type="checkbox" id="leftProt" ${set.leftoversCountForProtein ? "checked" : ""}> Leftovers count toward "same protein"</label>
       </div>
-      <div class="card"><h2>Saving to GitHub</h2>
+      <div class="card"><h3>Saving to GitHub</h3>
         <p class="help">The site reads and writes <code>data.json</code> in this repo. Use a fine-grained personal access token with access to just this repo and <b>Contents: Read and write</b>. It's stored only in this browser.</p>
-        <div class="grid2">
-          <label class="inline">Owner <input id="cOwner" value="${esc(c.owner || "")}"></label>
-          <label class="inline">Repo <input id="cRepo" value="${esc(c.repo || "")}"></label>
-          <label class="inline">Branch <input id="cBranch" value="${esc(c.branch || "main")}"></label>
-          <label class="inline">Token <input id="cToken" type="password" value="${esc(c.token || "")}"></label>
+        <div class="grid2 form">
+          <label class="field">Owner <input id="cOwner" value="${esc(c.owner || "")}"></label>
+          <label class="field">Repo <input id="cRepo" value="${esc(c.repo || "")}"></label>
+          <label class="field">Branch <input id="cBranch" value="${esc(c.branch || "main")}"></label>
+          <label class="field">Token <input id="cToken" type="password" value="${esc(c.token || "")}"></label>
         </div>
-        <div class="controls" style="margin-top:10px"><button class="btn primary" data-act="saveCfg">Save settings & reload</button></div></div>
-      <div class="card"><h2>Backup</h2><div class="controls">
+        <div class="toolbar tight"><button class="btn primary" data-act="saveCfg">Save settings & reload</button></div></div>
+      <div class="card"><h3>Backup</h3><div class="toolbar tight">
         <button class="btn" data-act="download">Download data.json</button>
         <label class="btn">Upload data.json<input type="file" id="upload" accept=".json" hidden></label>
-        ${st.dirty ? `<button class="btn" data-act="discard">Discard unsaved changes</button>` : ""}</div></div>`;
+        ${st.dirty ? `<button class="btn" data-act="discard">Discard unsaved changes</button>` : ""}</div></div>`);
+  }
+
+  const VIEWS = {
+    pick: renderPick, journal: renderJournal, dishes: renderDishes, dish: () => renderCollection("dish"),
+    angle: () => renderCollection("angle"), log: renderLog, catalog: renderCatalog, settings: renderSettings,
+  };
+
+  // ---------- photo viewer ----------
+  function openLightbox(img) {
+    const gal = img.closest("[data-gallery]"), list = gal ? [...gal.querySelectorAll("img[data-full]")] : [img];
+    let i = Math.max(0, list.indexOf(img)), x0 = null;
+    const lb = document.createElement("div"); lb.className = "lightbox";
+    const show = () => {
+      const cur = list[i];
+      lb.innerHTML = `<figure><img src="${cur.dataset.full}" alt=""><figcaption>${esc(cur.dataset.cap || "")}${list.length > 1 ? ` <span>${i + 1} / ${list.length}</span>` : ""}</figcaption></figure>
+        ${list.length > 1 ? `<button class="lb-nav prev" data-lb="-1" aria-label="Previous">‹</button><button class="lb-nav next" data-lb="1" aria-label="Next">›</button>` : ""}
+        <button class="lb-close" aria-label="Close">×</button>`;
+    };
+    const step = (n) => { i = (i + n + list.length) % list.length; show(); };
+    const close = () => { lb.remove(); document.removeEventListener("keydown", key); document.body.classList.remove("noscroll"); };
+    const key = (e) => { if (e.key === "Escape") close(); else if (e.key === "ArrowRight") step(1); else if (e.key === "ArrowLeft") step(-1); };
+    lb.addEventListener("click", (e) => { const s = e.target.closest("[data-lb]"); if (s) step(+s.dataset.lb); else if (!e.target.closest("figcaption")) close(); });
+    lb.addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+    lb.addEventListener("touchend", (e) => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 40 && list.length > 1) { e.preventDefault(); step(dx < 0 ? 1 : -1); } });
+    document.addEventListener("keydown", key); document.body.classList.add("noscroll");
+    show(); document.body.append(lb);
   }
 
   // ---------- events ----------
-  $("#nav").addEventListener("click", (e) => {
-    const t = e.target.closest("button[data-tab]"); if (!t) return;
-    st.tab = t.dataset.tab; render(); scrollTo(0, 0);
-  });
+  addEventListener("hashchange", () => { if (!st.data) return; render(); scrollTo(0, 0); });
 
   document.addEventListener("click", (e) => {
     const full = e.target.closest("img[data-full]");
-    if (full) { const lb = document.createElement("div"); lb.className = "lightbox"; lb.innerHTML = `<img src="${full.dataset.full}" alt="">`; lb.onclick = () => lb.remove(); document.body.append(lb); return; }
-    const hType = e.target.closest("[data-htype]");
-    if (hType) { st.h.type = hType.dataset.htype; renderHistory(); return; }
+    if (full) { openLightbox(full); return; }
+    if (e.target.closest("a[href]")) return;   // links navigate
+    const jType = e.target.closest("[data-jtype]");
+    if (jType) { st.j.type = jType.dataset.jtype; renderJournal(); return; }
     const typeBtn = e.target.closest("[data-type]");
     if (typeBtn) { st.f.type = typeBtn.dataset.type; renderPick(); return; }
     const pick = e.target.closest("[data-pick]");
-    if (pick && st.tab === "pick") {
+    if (pick && st.route.view === "pick") {
       const id = pick.dataset.pick;
       st.selected.has(id) ? st.selected.delete(id) : st.selected.add(id);
       renderPick(); renderTray(); return;
@@ -367,27 +548,27 @@
       }
       case "addDish": {
         const id = ensureDish($("#newBase").value, $("#newAngle").value);
-        markDirty(); renderDishes(); toast("Added " + dishName(st.idx.dishes[id])); break;
+        markDirty(); renderCatalog(); toast("Added " + dishName(st.idx.dishes[id])); break;
       }
       case "delDish": {
         const id = row("[data-dish]").dataset.dish;
-        st.data.dishes = st.data.dishes.filter((d) => d.id !== id); markDirty(); renderDishes(); break;
+        st.data.dishes = st.data.dishes.filter((d) => d.id !== id); markDirty(); renderCatalog(); break;
       }
       case "addBase": {
         const name = $("#newBaseName").value.trim(); if (!name) return;
         const id = slug(name);
         if (st.data.bases.some((b) => b.id === id)) { toast("Already exists"); return; }
         st.data.bases.push({ id, name, type: "Meat", proteins: [], interest: 4, smokeHrs: null, hours: null, overnight: false, prepDays: null, smoker: true, leftoversOf: "", notes: "" });
-        ensureDish(id, null); markDirty(); renderDishes(); toast("Added " + name); break;
+        ensureDish(id, null); markDirty(); renderCatalog(); toast("Added " + name); break;
       }
       case "addAngle": {
         const name = $("#newAngleName").value.trim(); if (!name) return;
-        ensureAngle(name); markDirty(); renderDishes(); break;
+        ensureAngle(name); markDirty(); renderCatalog(); break;
       }
       case "delAngle": {
         const id = a.dataset.id;
         if (st.data.dishes.some((d) => d.angle === id)) { toast("Some dishes use this angle"); return; }
-        st.data.angles = st.data.angles.filter((x) => x.id !== id); markDirty(); renderDishes(); break;
+        st.data.angles = st.data.angles.filter((x) => x.id !== id); markDirty(); renderCatalog(); break;
       }
       case "bulk": {
         const byName = Object.fromEntries(st.data.bases.map((b) => [b.name.toLowerCase(), b.id]));
@@ -406,7 +587,7 @@
             else if (d) { logDishes(d, [id]); nl++; }
           }
         }
-        markDirty(); renderDishes();
+        markDirty(); renderCatalog();
         toast(`${nd} new dishes, ${nl} log entries` + (errs.length ? ` · skipped: ${errs.slice(0, 3).join("; ")}` : ""));
         break;
       }
@@ -433,11 +614,11 @@
     }
   });
 
-  // Inputs: filters re-render the list; table edits just update data (keeps focus).
+  // Inputs: search boxes re-render their list (keeping focus); table edits just update data.
+  const refocus = (sel, fn) => { const pos = $(sel).selectionStart; fn(); const q = $(sel); q.focus(); q.setSelectionRange(pos, pos); };
   document.addEventListener("input", (e) => {
-    const k = e.target.dataset.f;
-    if (e.target.dataset.h === "q") { st.h.q = e.target.value; const pos = e.target.selectionStart; renderHistory(); const q = $('[data-h="q"]'); q.focus(); q.setSelectionRange(pos, pos); return; }
-    if (k === "q") { st.f.q = e.target.value; const pos = e.target.selectionStart; renderPick(); const q = $('[data-f="q"]'); q.focus(); q.setSelectionRange(pos, pos); }
+    if (e.target.dataset.j === "q") { st.j.q = e.target.value; refocus('[data-j="q"]', renderJournal); return; }
+    if (e.target.dataset.f === "q") { st.f.q = e.target.value; refocus('[data-f="q"]', renderPick); }
   });
   document.addEventListener("change", async (e) => {
     const t = e.target, k = t.dataset.k, fk = t.dataset.f;
@@ -447,7 +628,6 @@
       catch { toast("That file isn't valid JSON"); }
       return;
     }
-    if (t.dataset.h && t.dataset.h !== "q") { st.h[t.dataset.h] = t.value; renderHistory(); return; }
     if (t.dataset.ik) {
       const s = st.data.log.find((x) => x.id === t.closest("[data-sess]").dataset.sess), id = t.closest("[data-item]").dataset.item;
       s.items ||= {}; const it = (s.items[id] ||= {});
