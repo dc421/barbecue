@@ -74,6 +74,24 @@
   .dim input { width: 80px; }
   .toast { position: fixed; bottom: 80px; left: 50%; transform: translateX(-50%); background: var(--ink); color: var(--bg); padding: 8px 14px; border-radius: 8px; font-size: 14px; z-index: 9; opacity: 0; transition: opacity .2s; pointer-events: none; }
   .toast.show { opacity: 1; }
+  .hist { display: grid; gap: 10px; }
+  .hcard { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+  .hhead { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+  .hhead .d { color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; margin-left: auto; }
+  .grade { display: inline-block; min-width: 30px; text-align: center; font-weight: 700; border-radius: 6px; padding: 1px 6px; background: var(--chip); }
+  .grade.g-A { background: #dcefe1; color: #24603a; } .grade.g-B { background: #f3ead0; color: #7a5b12; }
+  .grade.g-C, .grade.g-D, .grade.g-F { background: var(--ember-soft); color: var(--ember); }
+  @media (prefers-color-scheme: dark) { .grade.g-A { background:#20402a; color:#9fd8ad; } .grade.g-B { background:#3e3518; color:#e3c66f; } }
+  .hnotes { white-space: pre-wrap; margin: 8px 0 0; }
+  .hday { color: var(--muted); font-size: 13px; margin-top: 6px; }
+  .thumbs { display: flex; gap: 6px; overflow-x: auto; margin-top: 10px; }
+  .thumbs img { height: 110px; border-radius: 8px; cursor: zoom-in; flex: none; }
+  .lightbox { position: fixed; inset: 0; z-index: 20; background: rgba(0,0,0,.88); display: flex; align-items: center; justify-content: center; cursor: zoom-out; }
+  .lightbox img { max-width: 96vw; max-height: 92vh; border-radius: 6px; }
+  .items { width: 100%; display: grid; gap: 6px; margin-top: 4px; }
+  .item { display: grid; grid-template-columns: minmax(130px, 200px) 70px 1fr auto; gap: 8px; align-items: start; }
+  .item textarea { width: 100%; min-height: 34px; font: inherit; font-size: 13px; }
+  @media (max-width: 600px) { .item { grid-template-columns: 1fr 70px auto; } .item textarea { grid-column: 1 / -1; } }
   .empty { color: var(--muted); text-align: center; padding: 30px; }
   details summary { cursor: pointer; color: var(--muted); font-size: 13px; }
   @media (max-width: 560px) { .row { grid-template-columns: 22px 1fr auto; padding: 9px; } .score b { font-size: 18px; } }
@@ -89,6 +107,7 @@
     <nav id="nav">
       <button data-tab="pick" class="on">Pick</button>
       <button data-tab="dishes">Dishes</button>
+      <button data-tab="history">History</button>
       <button data-tab="log">Log</button>
       <button data-tab="settings">Settings</button>
     </nav>

@@ -1,5 +1,5 @@
 {
- "version": 1,
+ "version": 2,
  "settings": {
   "leftoversCountForProtein": false,
   "dims": {
@@ -1272,6 +1272,98 @@
    "smoker": true,
    "leftoversOf": "",
    "notes": ""
+  },
+  {
+   "id": "sliced-pork-belly",
+   "name": "Sliced pork belly",
+   "type": "Meat",
+   "proteins": [
+    "pork"
+   ],
+   "interest": 4,
+   "smokeHrs": null,
+   "hours": null,
+   "overnight": false,
+   "prepDays": null,
+   "smoker": true,
+   "leftoversOf": "",
+   "notes": ""
+  },
+  {
+   "id": "whole-turkey",
+   "name": "Whole turkey",
+   "type": "Meat",
+   "proteins": [
+    "turkey"
+   ],
+   "interest": 4,
+   "smokeHrs": null,
+   "hours": null,
+   "overnight": false,
+   "prepDays": null,
+   "smoker": true,
+   "leftoversOf": "",
+   "notes": ""
+  },
+  {
+   "id": "tuna",
+   "name": "Tuna",
+   "type": "Meat",
+   "proteins": [
+    "fish"
+   ],
+   "interest": 4,
+   "smokeHrs": null,
+   "hours": null,
+   "overnight": false,
+   "prepDays": null,
+   "smoker": true,
+   "leftoversOf": "",
+   "notes": ""
+  },
+  {
+   "id": "smoked-onion",
+   "name": "Smoked onion",
+   "type": "Side",
+   "proteins": [],
+   "interest": 4,
+   "smokeHrs": null,
+   "hours": null,
+   "overnight": false,
+   "prepDays": null,
+   "smoker": true,
+   "leftoversOf": "",
+   "notes": ""
+  },
+  {
+   "id": "queso",
+   "name": "Queso",
+   "type": "Side",
+   "proteins": [],
+   "interest": 4,
+   "smokeHrs": null,
+   "hours": null,
+   "overnight": false,
+   "prepDays": null,
+   "smoker": true,
+   "leftoversOf": "",
+   "notes": ""
+  },
+  {
+   "id": "salami",
+   "name": "Salami",
+   "type": "Meat",
+   "proteins": [
+    "beef"
+   ],
+   "interest": 4,
+   "smokeHrs": null,
+   "hours": null,
+   "overnight": false,
+   "prepDays": null,
+   "smoker": true,
+   "leftoversOf": "",
+   "notes": ""
   }
  ],
  "angles": [
@@ -1418,6 +1510,46 @@
   {
    "id": "cajun-lemon-ranch",
    "name": "Cajun lemon ranch"
+  },
+  {
+   "id": "jalapeno-cheddar",
+   "name": "Jalapeño cheddar"
+  },
+  {
+   "id": "baby-backs",
+   "name": "Baby backs"
+  },
+  {
+   "id": "tandoori",
+   "name": "Tandoori"
+  },
+  {
+   "id": "nashville-hot",
+   "name": "Nashville hot"
+  },
+  {
+   "id": "chipotle-brown-sugar",
+   "name": "Chipotle brown sugar"
+  },
+  {
+   "id": "asian",
+   "name": "Asian"
+  },
+  {
+   "id": "bbq-peanut",
+   "name": "BBQ peanut"
+  },
+  {
+   "id": "classic-bbq",
+   "name": "Classic BBQ"
+  },
+  {
+   "id": "sweet-bbq",
+   "name": "Sweet BBQ"
+  },
+  {
+   "id": "cajun",
+   "name": "Cajun"
   }
  ],
  "dishes": [
@@ -2068,16 +2200,578 @@
    "interest": null,
    "notes": "",
    "parked": true
+  },
+  {
+   "id": "sausage--jalapeno-cheddar",
+   "base": "sausage",
+   "angle": "jalapeno-cheddar",
+   "interest": null,
+   "notes": "",
+   "parked": false
+  },
+  {
+   "id": "sliced-pork-belly",
+   "base": "sliced-pork-belly",
+   "angle": null,
+   "interest": null,
+   "notes": "",
+   "parked": false
+  },
+  {
+   "id": "smoked-onion",
+   "base": "smoked-onion",
+   "angle": null,
+   "interest": null,
+   "notes": "",
+   "parked": false
+  },
+  {
+   "id": "queso",
+   "base": "queso",
+   "angle": null,
+   "interest": null,
+   "notes": "",
+   "parked": false
+  },
+  {
+   "id": "pork-ribs--baby-backs",
+   "base": "pork-ribs",
+   "angle": "baby-backs",
+   "interest": null,
+   "notes": "",
+   "parked": false
+  },
+  {
+   "id": "salami",
+   "base": "salami",
+   "angle": null,
+   "interest": null,
+   "notes": "",
+   "parked": false
+  },
+  {
+   "id": "whole-turkey",
+   "base": "whole-turkey",
+   "angle": null,
+   "interest": null,
+   "notes": "",
+   "parked": false
+  },
+  {
+   "id": "tuna",
+   "base": "tuna",
+   "angle": null,
+   "interest": null,
+   "notes": "",
+   "parked": false
+  },
+  {
+   "id": "chicken--lemon-pepper",
+   "base": "chicken",
+   "angle": "lemon-pepper",
+   "interest": null,
+   "notes": "",
+   "parked": false
+  },
+  {
+   "id": "chicken--alabama-white",
+   "base": "chicken",
+   "angle": "alabama-white",
+   "interest": null,
+   "notes": "",
+   "parked": false
+  },
+  {
+   "id": "chicken--tandoori",
+   "base": "chicken",
+   "angle": "tandoori",
+   "interest": null,
+   "notes": "",
+   "parked": false
+  },
+  {
+   "id": "chicken--szechuan",
+   "base": "chicken",
+   "angle": "szechuan",
+   "interest": null,
+   "notes": "",
+   "parked": false
+  },
+  {
+   "id": "chicken--nando-s",
+   "base": "chicken",
+   "angle": "nando-s",
+   "interest": null,
+   "notes": "",
+   "parked": false
+  },
+  {
+   "id": "chicken--chipotle-brown-sugar",
+   "base": "chicken",
+   "angle": "chipotle-brown-sugar",
+   "interest": null,
+   "notes": "",
+   "parked": false
+  },
+  {
+   "id": "chicken--nashville-hot",
+   "base": "chicken",
+   "angle": "nashville-hot",
+   "interest": null,
+   "notes": "",
+   "parked": false
+  },
+  {
+   "id": "beef-ribs--szechuan",
+   "base": "beef-ribs",
+   "angle": "szechuan",
+   "interest": null,
+   "notes": "",
+   "parked": false
+  },
+  {
+   "id": "burnt-ends--deep-smoky-bbq",
+   "base": "burnt-ends",
+   "angle": "deep-smoky-bbq",
+   "interest": null,
+   "notes": "",
+   "parked": false
+  },
+  {
+   "id": "burnt-ends--bryant-s",
+   "base": "burnt-ends",
+   "angle": "bryant-s",
+   "interest": null,
+   "notes": "",
+   "parked": false
+  },
+  {
+   "id": "burnt-ends--sweet-bbq",
+   "base": "burnt-ends",
+   "angle": "sweet-bbq",
+   "interest": null,
+   "notes": "",
+   "parked": false
+  },
+  {
+   "id": "burnt-ends--tandoori",
+   "base": "burnt-ends",
+   "angle": "tandoori",
+   "interest": null,
+   "notes": "",
+   "parked": false
+  },
+  {
+   "id": "burnt-ends--alabama-white",
+   "base": "burnt-ends",
+   "angle": "alabama-white",
+   "interest": null,
+   "notes": "",
+   "parked": false
+  },
+  {
+   "id": "pork-belly--asian",
+   "base": "pork-belly",
+   "angle": "asian",
+   "interest": null,
+   "notes": "",
+   "parked": false
+  },
+  {
+   "id": "pork-belly--bbq-peanut",
+   "base": "pork-belly",
+   "angle": "bbq-peanut",
+   "interest": null,
+   "notes": "",
+   "parked": false
+  },
+  {
+   "id": "pork-belly--szechuan",
+   "base": "pork-belly",
+   "angle": "szechuan",
+   "interest": null,
+   "notes": "",
+   "parked": false
+  },
+  {
+   "id": "pork-belly--classic-bbq",
+   "base": "pork-belly",
+   "angle": "classic-bbq",
+   "interest": null,
+   "notes": "",
+   "parked": false
+  },
+  {
+   "id": "pork-belly--sweet-bbq",
+   "base": "pork-belly",
+   "angle": "sweet-bbq",
+   "interest": null,
+   "notes": "",
+   "parked": false
+  },
+  {
+   "id": "pork-belly--new-orleans-bbq",
+   "base": "pork-belly",
+   "angle": "new-orleans-bbq",
+   "interest": null,
+   "notes": "",
+   "parked": false
+  },
+  {
+   "id": "whole-turkey--cajun",
+   "base": "whole-turkey",
+   "angle": "cajun",
+   "interest": null,
+   "notes": "",
+   "parked": false
+  },
+  {
+   "id": "pineapple--brown-sugar-cinnamon",
+   "base": "pineapple",
+   "angle": "brown-sugar-cinnamon",
+   "interest": null,
+   "notes": "",
+   "parked": false
   }
  ],
  "log": [
   {
+   "id": "s-2024-05-19",
+   "date": "2024-05-19",
+   "dishes": [
+    "pulled-pork"
+   ],
+   "note": "Tested the smoker out cooking a pork shoulder.",
+   "items": {
+    "pulled-pork": {
+     "grade": "B-",
+     "notes": "Essentially just pork slices, bone in shoulder, struggled to keep fire up. Pretty smoky, sauce was good, really not bad even though I pulled it during the stall"
+    }
+   },
+   "photos": [
+    "IMG_3295.jpg"
+   ]
+  },
+  {
+   "id": "s-2024-06-01",
+   "date": "2024-06-01",
+   "dishes": [
+    "pulled-pork",
+    "pork-ribs",
+    "beef-ribs"
+   ],
+   "note": "First real barbecue, with friends.",
+   "items": {
+    "pulled-pork": {
+     "grade": "A",
+     "notes": "Kept temps up better, pulled great. Super solid. Little crispy on the bark, sauce still coming together, didn’t mix with sauce pre serving"
+    },
+    "pork-ribs": {
+     "grade": "B+",
+     "notes": "Solid, didn’t quite nail the rub (?)"
+    },
+    "beef-ribs": {
+     "grade": "B-",
+     "notes": "Burned on the edges, didn’t fully render"
+    }
+   },
+   "photos": []
+  },
+  {
+   "id": "s-2024-06-22",
+   "date": "2024-06-22",
+   "dishes": [
+    "pulled-pork",
+    "brisket",
+    "burnt-ends--deep-smoky-bbq",
+    "burnt-ends--bryant-s"
+   ],
+   "note": "Big group, ate inside.",
+   "items": {
+    "pulled-pork": {
+     "grade": "A",
+     "notes": "Still another level available on the sauce but the pork is great"
+    },
+    "brisket": {
+     "grade": "A-",
+     "notes": "Finished quick, shredded, a little dry in places, but awfully good"
+    },
+    "burnt-ends--deep-smoky-bbq": {
+     "grade": "B",
+     "notes": "Most were just way undercooked, smoky sauce was fine, Arthur Bryant’s was better"
+    },
+    "burnt-ends--bryant-s": {
+     "grade": "B",
+     "notes": "Most were just way undercooked, smoky sauce was fine, Arthur Bryant’s was better"
+    }
+   },
+   "photos": []
+  },
+  {
+   "id": "s-2024-07-02",
+   "date": "2024-07-02",
+   "dishes": [
+    "chicken--lemon-pepper"
+   ],
+   "note": "Weeknight family dinner.",
+   "items": {
+    "chicken--lemon-pepper": {
+     "grade": "A-",
+     "notes": "Super good right off the bat, lemon pepper chicken and Alabama white sauce. Pulled everything, got a little cold quickly\n\nSkin was super rubbery"
+    }
+   },
+   "photos": [
+    "IMG_3591.jpg",
+    "IMG_3592.jpg"
+   ]
+  },
+  {
+   "id": "s-2024-07-06",
+   "date": "2024-07-06",
+   "dishes": [
+    "pork-ribs",
+    "beef-ribs"
+   ],
+   "note": "Friend over, played Balatro.",
+   "items": {
+    "pork-ribs": {
+     "grade": "B+",
+     "notes": "Cooked too hot, burned them, mediocre texture because of it, very limited smoke flavor"
+    },
+    "beef-ribs": {
+     "grade": "B-",
+     "notes": "Cooked too hot, burned it, didn’t quite render everything"
+    }
+   },
+   "photos": [
+    "IMG_3615.jpg",
+    "IMG_3617.jpg"
+   ]
+  },
+  {
+   "id": "s-2024-07-20",
+   "date": "2024-07-20",
+   "dishes": [
+    "pulled-pork",
+    "brisket",
+    "pork-ribs",
+    "burnt-ends"
+   ],
+   "note": "Big group, BBQ outside.",
+   "items": {
+    "pulled-pork": {
+     "grade": "A-",
+     "notes": "Not quite enough sauce on hand and crisped up the edges a little too much, but nitpicking"
+    },
+    "brisket": {
+     "grade": "B",
+     "notes": "Just undercooked - temp checks too close to the edges, up to B+ after holding overnight"
+    },
+    "pork-ribs": {
+     "grade": "A",
+     "notes": "Really good, just gotta pack on some more rub pre smoker"
+    },
+    "burnt-ends": {
+     "grade": "B-",
+     "notes": "Just undercooked, temp check too close to the edges, up to B+ after holding overnight"
+    }
+   },
+   "photos": [
+    "IMG_3690.jpg",
+    "IMG_3691.jpg",
+    "IMG_3692.jpg",
+    "IMG_3693.jpg"
+   ]
+  },
+  {
    "id": "s-2024-07-28",
    "date": "2024-07-28",
    "dishes": [
-    "mac-and-cheese"
+    "mac-and-cheese",
+    "brisket",
+    "burnt-ends"
    ],
-   "note": "seeded from sheet"
+   "note": "Needed to do a brisket again before leaving for LA, so practiced with no people.",
+   "items": {
+    "brisket": {
+     "grade": "A-",
+     "notes": "Didn’t trust the temp readings at all this time and waited way past doneness checking for tenderness in every single place, meat temps just flatlined, a little dry but honestly still really good, great bark\n\nWas trimming off the fat cap still at this point"
+    },
+    "burnt-ends": {
+     "grade": "A-",
+     "notes": "Sauces were just solid but tenderness achieved here"
+    }
+   },
+   "photos": [
+    "IMG_3764.jpg"
+   ]
+  },
+  {
+   "id": "s-2024-08-25",
+   "date": "2024-08-25",
+   "dishes": [
+    "pulled-pork",
+    "pork-ribs",
+    "beef-ribs"
+   ],
+   "note": "Celtics BBQ.",
+   "items": {
+    "pulled-pork": {
+     "grade": "A",
+     "notes": "Another really good pork, sauce still not perfect"
+    },
+    "pork-ribs": {
+     "grade": "A",
+     "notes": "Pretty nailed, rub just not quite what I have in my head yet"
+    },
+    "beef-ribs": {
+     "grade": "A-",
+     "notes": "Really great beef ribs for the most part, although a little uneven\n\nWas still trimming off fat cap at this point"
+    }
+   },
+   "photos": [
+    "IMG_4063.jpg",
+    "IMG_4064.jpg",
+    "IMG_4065.jpg"
+   ]
+  },
+  {
+   "id": "s-2024-09-14",
+   "date": "2024-09-14",
+   "dishes": [
+    "chicken--lemon-pepper",
+    "pork-belly--asian",
+    "pork-belly--bbq-peanut",
+    "sliced-pork-belly"
+   ],
+   "note": "Birthday lunch with family; made everyone rank everything.",
+   "items": {
+    "chicken--lemon-pepper": {
+     "grade": "A",
+     "notes": "Super strong. One verdict: it tasted too much like fake lemon juice, hard to keep it hot. Left the legs and wings out from pulling which people liked"
+    },
+    "pork-belly--asian": {
+     "grade": "A-",
+     "notes": "Did an Asian version and a “BBQ peanuts spice” version, both awesome from a tenderness perspective but not quite right sauce wise"
+    },
+    "pork-belly--bbq-peanut": {
+     "grade": "A-",
+     "notes": "Did an Asian version and a “BBQ peanuts spice” version, both awesome from a tenderness perspective but not quite right sauce wise"
+    },
+    "sliced-pork-belly": {
+     "grade": "C+",
+     "notes": "Didn’t quite get things as crispy as I wanted and probably could’ve gone a little longer. Edible but didn’t feel bad throwing out the extras"
+    }
+   },
+   "photos": [
+    "IMG_4166.jpg",
+    "IMG_4167.jpg",
+    "IMG_4168.jpg",
+    "IMG_4169.jpg",
+    "IMG_4170.jpg",
+    "IMG_4171.jpg"
+   ]
+  },
+  {
+   "id": "s-2024-09-28",
+   "date": "2024-09-28",
+   "dishes": [
+    "chicken",
+    "whole-turkey",
+    "texas-twinkies"
+   ],
+   "note": "Was making chicken, then friends were coming over, then more friends, so got more stuff.",
+   "items": {
+    "chicken": {
+     "grade": "A",
+     "notes": "Just keeps getting cold too fast. Still not quite the crispy skin I want"
+    },
+    "whole-turkey": {
+     "grade": "A-",
+     "notes": "Honestly very strong, not sure I believe in A+ level turkey existing. A little uneven doneness wise"
+    },
+    "texas-twinkies": {
+     "grade": "B",
+     "notes": "Basically wound up being little beef and cheese hamburgers in a jalapeño which is not the worst thing but was not really the intention"
+    }
+   },
+   "photos": [
+    "IMG_4265.jpg",
+    "IMG_4266.jpg",
+    "IMG_4267.jpg",
+    "IMG_4268.jpg",
+    "IMG_4269.jpg"
+   ]
+  },
+  {
+   "id": "s-2024-10-06",
+   "date": "2024-10-06",
+   "dishes": [
+    "brisket",
+    "pork-ribs"
+   ],
+   "note": "Long-hold brisket by ourselves, plus pork ribs in the meantime.",
+   "items": {
+    "brisket": {
+     "grade": "A",
+     "notes": "Overnight hold brisket, left fat cap on and didn’t separate muscles. Great, still shredded though. Final push to 205 with the oven at 325, but then takes awhile for it to get down to 170 (and then seems like 170 is actually 200 for this oven)"
+    },
+    "pork-ribs": {
+     "grade": "B+",
+     "notes": "Seemed like I did everything right but this piece of meat was just a little weird, cartilage in unexpected places…still not exactly where I want to be on the rub, a little too sweet this time"
+    }
+   },
+   "photos": [
+    "IMG_4305.jpg",
+    "IMG_4306.jpg",
+    "IMG_4307.jpg",
+    "IMG_4308.jpg",
+    "IMG_6861.jpg"
+   ]
+  },
+  {
+   "id": "s-2024-10-27",
+   "date": "2024-10-27",
+   "dishes": [
+    "pulled-pork",
+    "beef-ribs"
+   ],
+   "note": "Pre-baby dinner with friends.",
+   "items": {
+    "pulled-pork": {
+     "grade": "A",
+     "notes": "Coming out of a holster, just one level out there for the sauce I haven’t hit"
+    },
+    "beef-ribs": {
+     "grade": "A-",
+     "notes": "Undercooked just a hair and trimmed mediocre (left on too much fat in places) but some great pieces and A+ bark. First cold and windy day played havoc with my ability to keep fire up later in the day and I didn’t check the meat temps enough places before I called it done"
+    }
+   },
+   "photos": []
+  },
+  {
+   "id": "s-2024-11-16",
+   "date": "2024-11-16",
+   "dishes": [
+    "brisket",
+    "pork-ribs"
+   ],
+   "note": "Pregame dinner with family and a friend.",
+   "items": {
+    "brisket": {
+     "grade": "A-",
+     "notes": "Was going super slow so I double wrapped it to get it finished on time, lost basically all its bark (I think it was so slow to get going because it was smushed into the top of the smoker door). Was nearly fully rendered though and most of the collagen broken down, cut in from the edges and put the rest into the oven for tomorrow. Beef bouillon addition is a home run\n\nLittle slice the butcher gave me finished with plenty of time and was an A+."
+    },
+    "pork-ribs": {
+     "grade": "F",
+     "notes": "Spoiled ribs, really felt like I had it down perfect though"
+    }
+   },
+   "photos": [
+    "IMG_4529.jpg",
+    "IMG_4534.jpg",
+    "IMG_4535.jpg"
+   ]
   },
   {
    "id": "s-2024-11-20",
@@ -2085,16 +2779,240 @@
    "dishes": [
     "sandwich"
    ],
-   "note": "seeded from sheet"
+   "note": "",
+   "items": {},
+   "photos": []
+  },
+  {
+   "id": "s-2024-11-28",
+   "date": "2024-11-28",
+   "dishes": [
+    "whole-turkey--cajun"
+   ],
+   "note": "Thanksgiving with family.",
+   "items": {
+    "whole-turkey--cajun": {
+     "grade": "B+",
+     "notes": "Good solid turkey, nothing wrong with a B+ turkey. Tried to go a little cajun on the herb butter and probably could’ve taken it another notch more cajun. Skin didn’t crisp up at all. Dark meat was really good, white meat was great when there was enough butter and got dry by the end of the slicing when I’d mostly run out\n\nOn the whole probably a hair overcooked, dark meat was up to 190 by the time the deepest part of the white meat was like 155"
+    }
+   },
+   "photos": [
+    "IMG_4581.jpg"
+   ]
+  },
+  {
+   "id": "s-2024-12-14",
+   "date": "2024-12-14",
+   "dishes": [
+    "brisket",
+    "chicken--alabama-white"
+   ],
+   "note": "Family Christmas.",
+   "items": {
+    "brisket": {
+     "grade": "N/A",
+     "notes": "Got a brisket and trimmed it but threw it out on the day, spoiled"
+    },
+    "chicken--alabama-white": {
+     "grade": "A+",
+     "notes": "Freezing cold, pulled chicken got cold so fast. Dark meat was so good, white meat was so good eating it hot while slicing it up. White sauce great. Maybe stop pulling altogether?\n\nSkin got pretty crispy in spots, even. Finished one of them in the oven (by accident), just pushed it to 450 for 5-10 minutes"
+    }
+   },
+   "photos": [
+    "IMG_4631.jpg"
+   ]
+  },
+  {
+   "id": "s-2024-12-25",
+   "date": "2024-12-25",
+   "dishes": [
+    "chicken--lemon-pepper",
+    "pork-belly--szechuan",
+    "pork-belly--classic-bbq",
+    "pork-belly--sweet-bbq"
+   ],
+   "note": "Christmas dinner with family and a friend.",
+   "items": {
+    "chicken--lemon-pepper": {
+     "grade": "A",
+     "notes": "Cooked at 325, not pre brined (and didn’t brine myself), did lemon pepper wet sauce for white meat. Finished a little quick, could’ve used a hair more smoke.\n\nLemon pepper wet sauce was great sampling but once melted down was still mostly butter flavored\n\nChicken a little dry on white meat, I figure no brining"
+    },
+    "pork-belly--szechuan": {
+     "grade": "A",
+     "notes": "Szechuan A / “original bbq” A- / sweet bbq version A\n\nSzechaun in a pan/foil boat by itself and finished quicker, super rendered. Just sort of cooked all three sets to death, temped at 300 and then 325 for awhile, no downsides really experienced to cooking super long\n\nBBQ versions I put in two foil boats in one pan, a little stacked on top of each other and some rub came off, took longer to finish\n\nBBQ rub was just salt/pepper/garlic/paprika, sweet I just added a ton of turbinado sugar and some chipotle powder. Wound up pouring some maple syrup on sweet at the end because it wasn’t really that sweet still"
+    },
+    "pork-belly--classic-bbq": {
+     "grade": "A-",
+     "notes": "Szechuan A / “original bbq” A- / sweet bbq version A\n\nSzechaun in a pan/foil boat by itself and finished quicker, super rendered. Just sort of cooked all three sets to death, temped at 300 and then 325 for awhile, no downsides really experienced to cooking super long\n\nBBQ versions I put in two foil boats in one pan, a little stacked on top of each other and some rub came off, took longer to finish\n\nBBQ rub was just salt/pepper/garlic/paprika, sweet I just added a ton of turbinado sugar and some chipotle powder. Wound up pouring some maple syrup on sweet at the end because it wasn’t really that sweet still"
+    },
+    "pork-belly--sweet-bbq": {
+     "grade": "A",
+     "notes": "Szechuan A / “original bbq” A- / sweet bbq version A\n\nSzechaun in a pan/foil boat by itself and finished quicker, super rendered. Just sort of cooked all three sets to death, temped at 300 and then 325 for awhile, no downsides really experienced to cooking super long\n\nBBQ versions I put in two foil boats in one pan, a little stacked on top of each other and some rub came off, took longer to finish\n\nBBQ rub was just salt/pepper/garlic/paprika, sweet I just added a ton of turbinado sugar and some chipotle powder. Wound up pouring some maple syrup on sweet at the end because it wasn’t really that sweet still"
+    }
+   },
+   "photos": [
+    "IMG_4679.jpg",
+    "IMG_4680.jpg",
+    "IMG_4681.jpg"
+   ]
   },
   {
    "id": "s-2025-02-08",
    "date": "2025-02-08",
    "dishes": [
     "salmon",
-    "trout"
+    "trout",
+    "pineapple--brown-sugar-cinnamon",
+    "tuna",
+    "smoked-onion",
+    "queso"
    ],
-   "note": "seeded from sheet"
+   "note": "Quick cook since it was freezing and icy, just us.",
+   "items": {
+    "pineapple--brown-sugar-cinnamon": {
+     "grade": "A-",
+     "notes": "Rolled it in a little maple syrup, cinnamon and sugar. Got a little dirty smoke on it but didn’t seem to matter. Hot pineapple is great\n\nI wanted it to have more cinnamon/sugar so we just dunked the slices in it after. Probably worth getting the core out ahead of time next time"
+    },
+    "trout": {
+     "grade": "A-",
+     "notes": "Wet brined for 45 minutes, then salmon/trout I added a little garlic & black pepper, tuna I fully black peppered like a brisket\n\nTuna a little dry but did a pretty good job of being a fake brisket, could’ve added some kind of sauce and gotten it pretty darn good\n\nTrout super solid if unexciting\n\nI tried to dirty up the smoke and somehow got gross smoke on the salmon but everything else was fine?\n\nCooked at 275, kept the stack pretty closed, took like an hour even though I struggled to get temps up.\n\nIt’s clear why cold smoking is more interesting to people, hot smoked fish is just not that different from regular cooking"
+    },
+    "tuna": {
+     "grade": "B+",
+     "notes": "Wet brined for 45 minutes, then salmon/trout I added a little garlic & black pepper, tuna I fully black peppered like a brisket\n\nTuna a little dry but did a pretty good job of being a fake brisket, could’ve added some kind of sauce and gotten it pretty darn good\n\nTrout super solid if unexciting\n\nI tried to dirty up the smoke and somehow got gross smoke on the salmon but everything else was fine?\n\nCooked at 275, kept the stack pretty closed, took like an hour even though I struggled to get temps up.\n\nIt’s clear why cold smoking is more interesting to people, hot smoked fish is just not that different from regular cooking"
+    },
+    "salmon": {
+     "grade": "C",
+     "notes": "Wet brined for 45 minutes, then salmon/trout I added a little garlic & black pepper, tuna I fully black peppered like a brisket\n\nTuna a little dry but did a pretty good job of being a fake brisket, could’ve added some kind of sauce and gotten it pretty darn good\n\nTrout super solid if unexciting\n\nI tried to dirty up the smoke and somehow got gross smoke on the salmon but everything else was fine?\n\nCooked at 275, kept the stack pretty closed, took like an hour even though I struggled to get temps up.\n\nIt’s clear why cold smoking is more interesting to people, hot smoked fish is just not that different from regular cooking"
+    },
+    "smoked-onion": {
+     "grade": "B",
+     "notes": "Fine cooking process, not really sure why I thought this wouldn’t just be a cooked onion at the end. Not bad though"
+    },
+    "queso": {
+     "grade": "B",
+     "notes": "Velveeta & Rotel, mediocre chips. I seasoned it up pretty good and it was fine. Feels like the smoke isn’t doing a whole lot, probably not worth the trouble"
+    }
+   },
+   "photos": [
+    "IMG_4873.jpg",
+    "IMG_4874.jpg",
+    "IMG_4875.jpg",
+    "IMG_4876.jpg",
+    "IMG_4877.jpg",
+    "IMG_4878.jpg"
+   ]
+  },
+  {
+   "id": "s-2025-03-01",
+   "date": "2025-03-01",
+   "dishes": [
+    "chicken--tandoori",
+    "pineapple--brown-sugar-cinnamon"
+   ],
+   "note": "Tandoori chickens with friends.",
+   "items": {
+    "chicken--tandoori": {
+     "grade": "A",
+     "notes": "Did tandoori chicken. Was worried the yogurt would just erase the smoke so I did three styles\n\n1. Skinless dark pieces, marinade, all on smoker\n2. Skin-on dark pieces, marinade, finish in 400 oven\n3. Whole chicken, just use the Shan spice mix as a dry rub (+ lemon pepper, garam masala, MSG), finish in 400 oven\n\n1&2 were essentially indistinguishable. Screwed up some of the pieces by putting them into the oven in a pan, corroded the bark.\n\nStarted out 50 but partway through got super windy and hailed, played havoc with getting temps up. Meant things were going too slow and didn’t finish every piece perfect\n\nI think the best yogurt pieces were better than the dry rub but it was all really good, A / A / A."
+    },
+    "pineapple--brown-sugar-cinnamon": {
+     "grade": "A",
+     "notes": "Did a little sugar/salt/honey/lemon/water mixture, essentially just used it as a binder for a little sugar and some cinnamon. Really good. Still not quite sure what to do with the core, it doesn’t soften up enough"
+    }
+   },
+   "photos": [
+    "IMG_5003.jpg",
+    "IMG_5004.jpg",
+    "IMG_5005.jpg"
+   ]
+  },
+  {
+   "id": "s-2025-03-07",
+   "date": "2025-03-07",
+   "dishes": [
+    "chicken",
+    "chicken--szechuan",
+    "chicken--lemon-pepper",
+    "peaches"
+   ],
+   "note": "Big group. Like 35° and super windy, had a really hard time getting the temp to even 250.",
+   "items": {
+    "chicken": {
+     "grade": "B+",
+     "notes": "Did some drumsticks by themselves and way overcooked them on the top rack, came out mushy, B+.\n\nWeird accidental cold smoke didn’t really help things."
+    },
+    "chicken--szechuan": {
+     "grade": "A",
+     "notes": "Szechuan whole chicken was great, A, but still didn’t really taste like what I intended…struggling to get another step toward the like Din Tai Fung flavor I’m aiming at\n\nWeird accidental cold smoke didn’t really help things."
+    },
+    "chicken--lemon-pepper": {
+     "grade": "A-",
+     "notes": "Lemon pepper whole chicken A-, crisped up nice, something not quite up to par with chicken flavor/doneness but close, I assume due to cold smoking? Still need to hit it harder with lemon pepper or push white sauce more. I think lemon pepper wet sauce is probably the answer for the white meat\n\nWeird accidental cold smoke didn’t really help things."
+    },
+    "peaches": {
+     "grade": "B+",
+     "notes": "Halved, then threw on with some honey/lemon/vanilla/cinnamon and served with whipped cream.\n\nShould’ve skinned, probably needed to be sweeter, maybe some post-heat sugar/honey. But very promising"
+    }
+   },
+   "photos": [
+    "IMG_5024.jpg",
+    "IMG_5025.jpg",
+    "IMG_5026.jpg"
+   ]
+  },
+  {
+   "id": "s-2025-04-14",
+   "date": "2025-04-14",
+   "dishes": [
+    "cevapi",
+    "salami"
+   ],
+   "note": "Made ćevapi just for us, threw the salami on since it was just sitting around and I didn't know what to do with it. Still having a heck of a time getting temps up. Firebox is really leaking air hard now; pretty much had to cook with the stack wide open.",
+   "items": {
+    "cevapi": {
+     "grade": "B+",
+     "notes": "Made it with pork & beef, probably needed some lamb too. Did a good job with finding the right bread but clotted cream instead of kajmak was not right. In general, the meat was good and it seems like this is viable, smoke was different than grilling but added something"
+    },
+    "salami": {
+     "grade": "B-",
+     "notes": "Scored and made version of Leroy & Lewis mustard sauce. Sauce was weird but pretty good. Hard fat in the salami never rendered, not great"
+    }
+   },
+   "photos": [
+    "IMG_5272.jpg",
+    "IMG_5273.jpg"
+   ]
+  },
+  {
+   "id": "s-2025-04-19",
+   "date": "2025-04-19",
+   "dishes": [
+    "brisket",
+    "pork-ribs--baby-backs",
+    "sausage"
+   ],
+   "note": "Friend over, first nice weekend day of the year. Overnight brisket, and threw on some ribs and sausage for dinner in the meantime. Got delivered baby backs instead of St. Louis and figured it was as good a day to try it as any.",
+   "items": {
+    "brisket": {
+     "grade": "A-",
+     "notes": "Burned the brisket a bit, especially on the bottom, just barely falling apart but sliceable. I think my issue was temping in the middle of the grate, behind the brisket. Overnight rested. Bark was not quite as exciting as last time, I assume just because it was cooked too hot. Had a couple of big fat blobs and the flat was a little dry but I think that was just the piece of meat. In the future if it’s looking a little crispy post foil boat it’s worth doing the Goldee’s overnight wrapped rest. I’m losing confidence that overnight resting is fully necessary. Good stuff though."
+    },
+    "pork-ribs--baby-backs": {
+     "grade": "A-",
+     "notes": "I do think baby backs are just worse. Put way too much seasoning on. Research is suggesting there’s more vinegar mopping involved in Memphis dry ribs than I understood, gonna try that next time."
+    },
+    "sausage": {}
+   },
+   "photos": [
+    "IMG_5292.jpg",
+    "IMG_5293.jpg",
+    "IMG_5294.jpg",
+    "IMG_5295.jpg",
+    "IMG_5297.jpg",
+    "IMG_5298.jpg",
+    "IMG_5300.jpg"
+   ]
   },
   {
    "id": "s-2025-04-30",
@@ -2102,7 +3020,9 @@
    "dishes": [
     "runzas"
    ],
-   "note": "seeded from sheet"
+   "note": "",
+   "items": {},
+   "photos": []
   },
   {
    "id": "s-2025-05-01",
@@ -2111,15 +3031,152 @@
     "chile-rellenos",
     "black-eyed-peas"
    ],
-   "note": "seeded from sheet"
+   "note": "",
+   "items": {},
+   "photos": []
   },
   {
    "id": "s-2025-05-11",
    "date": "2025-05-11",
    "dishes": [
-    "peaches"
+    "peaches",
+    "chicken--nando-s",
+    "loaded-baked-potato-salad"
    ],
-   "note": "seeded from sheet"
+   "note": "Mother's Day, just family. Had a grease fire partway through that mainly just caused a delay.",
+   "items": {
+    "chicken--nando-s": {
+     "grade": "B+",
+     "notes": "Peri-peri chicken. I think I got some sort of hot red peppers instead of fresnos, and it didn’t quite work in the marinade, so I tried to mute it with more oil, but then I overdid it…sauce was just OK and is the main attraction. White meat was awesome, dark was a little overdone"
+    },
+    "loaded-baked-potato-salad": {
+     "grade": "A",
+     "notes": "So much better than I expected. Basically just followed the Meat Church recipe. Smoker definitely added something to the potatoes. Skins were a little chewy, probably worth removing if they don’t crisp up"
+    },
+    "peaches": {
+     "grade": "A",
+     "notes": "Olive oil/sugar/salt/cinnamon, put on wire rack. Smoked for 45 minutes, a little underripe, halving tore them apart a bit - I think these were all beneficial. Ate with vanilla ice cream. Worth timing out so they’re hot, worth cutting up smaller. I like the idea of some sort of like warm honey/cinnamon sauce or something next time."
+    }
+   },
+   "photos": [
+    "IMG_5428.jpg",
+    "IMG_5429.jpg",
+    "IMG_5430.jpg",
+    "IMG_5431.jpg"
+   ]
+  },
+  {
+   "id": "s-2025-05-26",
+   "date": "2025-05-26",
+   "dishes": [
+    "pulled-pork",
+    "chicken--tandoori",
+    "beef-ribs",
+    "loaded-baked-potato-salad"
+   ],
+   "note": "Big Memorial Day barbecue. A friend made some smoked corn stuff too. I misunderstood how hot the Cambro would keep things and the non-pork stuff got cold.",
+   "items": {
+    "pulled-pork": {
+     "grade": "A-",
+     "notes": "I think I finally nailed the sauce, boosted Lawry’s/coriander/cayenne, but I didn’t make enough (one mason jar for 10 lbs) and it didn’t kick hard enough. I probably should have done a better job picking out fat globs before chopping it up. Had two 5lb shoulders, foil & lard. Shouldn’t chop it up in the foil pan, leaks juices out. Still kind of got cold, not sure what to do about that"
+    },
+    "chicken--tandoori": {
+     "grade": "A-",
+     "notes": "Seemed like some very good tandoori chicken but just got cold. Might be worth doing the marinade-into-sauce thing with this next time"
+    },
+    "beef-ribs": {
+     "grade": "A",
+     "notes": "Split into individual ribs. Nailed the bark flavor. Burned one pretty bad. Got cold in the Cambro but the other three might have been A+s otherwise"
+    },
+    "loaded-baked-potato-salad": {
+     "grade": "A+",
+     "notes": "It’s so good. Burned the bacon a little bit, didn’t matter. Probably not worth peeling potatoes ahead of time because smoking gives them essentially a new peel"
+    }
+   },
+   "photos": [
+    "IMG_5502.jpg",
+    "IMG_5503.jpg"
+   ]
+  },
+  {
+   "id": "s-2025-06-15",
+   "date": "2025-06-15",
+   "dishes": [
+    "pork-ribs",
+    "beef-ribs",
+    "sliced-pork-belly",
+    "loaded-baked-potato-salad"
+   ],
+   "note": "Father's Day with friends. First run on the Workhorse, took a bit to figure out how big fires needed to be and how the heat was distributed.",
+   "items": {
+    "pork-ribs": {
+     "grade": "A",
+     "notes": "Spritzed with ACV again. Thought I did a really good job with the rub, heavier brown sugar than usual and didn’t force the acid since I was spritzing. Wrapped for an hour or two with lard. Kurobuta ribs from Snake River Farms were just beautiful and pre-butchered. Didn’t realize membrane was still on and it didn’t quite crisp up, otherwise A+"
+    },
+    "beef-ribs": {
+     "grade": "A",
+     "notes": "Maybe a tiny bit over crispy, bark was just really good not special…really light quibbles, just didn’t quite get to special"
+    },
+    "sliced-pork-belly": {
+     "grade": "B",
+     "notes": "Tried the oven @ 350 convection finishing method, accidentally turned it off at some point in the process but not sure for how long. Wound up in the oven for like an hour total, still not quite crispy enough in spots (could it be that I was holding it at 170 and that let it get way below 185?). There were some good crispy slices, but needed more seasoning or a sauce or something too"
+    },
+    "loaded-baked-potato-salad": {
+     "grade": "A+",
+     "notes": "Lock A+, it’s so good"
+    }
+   },
+   "photos": [
+    "IMG_5599.jpg",
+    "IMG_5600.jpg"
+   ]
+  },
+  {
+   "id": "s-2025-07-26",
+   "date": "2025-07-26",
+   "dishes": [
+    "brisket",
+    "pork-ribs",
+    "chicken--lemon-pepper",
+    "chicken--chipotle-brown-sugar",
+    "loaded-baked-potato-salad",
+    "pineapple--brown-sugar-cinnamon"
+   ],
+   "note": "Family in town. I was very focused on keeping the fire low (and far from the cook chamber) but hot enough, didn't worry much about exact temps.",
+   "items": {
+    "brisket": {
+     "grade": "A+",
+     "notes": "Finally got one to slice. I think a lot of what I was struggling with was actually just burning the bottom of the brisket. Focused hard this time on not getting anything too crispy, kept it far from the fire, only a few minutes above 305 altogether (spiked it to like 350 for five minutes late in the cook). This was the Wagyu brisket I got from Snake River Farms so I’m sure that made the flat juicier, but it was all fantastic. Still got some tiny crispy edges here and there but pretty great stuff. Foil boat at 180ish. I pulled at 195 and held at 160 overnight, there was one spot right in the center that was feeling tight still and it made me nervous to go lower. At 8am it was still feeling tight so I bumped to 170, by lunch it was totally gone. Sliced at like 165 and it was fine, foil boat crispy top definitely makes it a little harder to slice"
+    },
+    "pork-ribs": {
+     "grade": "A+",
+     "notes": "Great stuff. Maybe a tiny bit overcooked, a tiny bit dry, a tiny bit sweet, but really nitpicking, feel like we’ve maxed out this exact style of ribs. Spritzed a couple times, wrapped in butcher paper for hours 4 & 5."
+    },
+    "chicken--lemon-pepper": {
+     "grade": "A",
+     "notes": "Lemon pepper one was great as always, got an A+ vote at the table. I think just not quite as juicy as it could be, and I still think there's a like tangy lemon pepper butter sauce/glaze that could level it up."
+    },
+    "chicken--chipotle-brown-sugar": {
+     "notes": "Tried a chipotle/brown sugar based one that just wasn't very exciting."
+    },
+    "loaded-baked-potato-salad": {
+     "grade": "A",
+     "notes": "Might just have eaten it too much lately"
+    },
+    "pineapple--brown-sugar-cinnamon": {
+     "grade": "A+",
+     "notes": "Kept it simple, threw it on for like an hour. Quartered it and cut the core out of each quarter. Brown sugar and cinnamon on two quarters and cayenne on the others, I lean sugar style"
+    }
+   },
+   "photos": [
+    "IMG_5735.jpg",
+    "IMG_5736.jpg",
+    "IMG_5739.jpg",
+    "IMG_5740.jpg",
+    "IMG_5741.jpg",
+    "IMG_1534.jpg",
+    "IMG_5743.jpg"
+   ]
   },
   {
    "id": "s-2025-08-24",
@@ -2127,31 +3184,204 @@
    "dishes": [
     "pork-hash-and-rice"
    ],
-   "note": "seeded from sheet"
+   "note": "",
+   "items": {},
+   "photos": []
+  },
+  {
+   "id": "s-2025-09-04",
+   "date": "2025-09-04",
+   "dishes": [
+    "sausage",
+    "burgers"
+   ],
+   "note": "First sausages try. Couldn't get anything but 80/20 fine ground beef at the store. Made burgers on the cowboy grill at home, brought sausages to the Cape.",
+   "items": {
+    "sausage": {
+     "grade": "A-",
+     "notes": "Little burger-y with the 80/20 fine ground beef. Honestly the sausage stuffing part was surprisingly smooth. Hot smoked, uncured. Bread crumb binder, maybe 15% ground pork\n\nWhen we ate the rest of the sausages two days later they were pretty great and way less burger-like"
+    },
+    "burgers": {
+     "notes": "On the cowboy grill."
+    }
+   },
+   "photos": [
+    "IMG_2390.jpg"
+   ]
   },
   {
    "id": "s-2025-10-04",
    "date": "2025-10-04",
    "dishes": [
-    "burnt-ends"
+    "burnt-ends",
+    "pulled-pork",
+    "brisket",
+    "burnt-ends--sweet-bbq",
+    "burnt-ends--tandoori",
+    "burnt-ends--alabama-white",
+    "sausage--jalapeno-cheddar"
    ],
-   "note": "seeded from sheet"
+   "note": "Vertex barbecue, big group. Tried a new style of brisket cook: smoked it for a few hours the night before, went to bed with the brisket/pork shoulder in the oven overnight at 185, then finished in the morning. Far as I can tell this worked perfectly with zero downsides.",
+   "items": {
+    "pulled-pork": {
+     "grade": "A+",
+     "notes": "Finally nailed the pork sauce, gotta make more of it than I think. Secret was MSG, didn’t heat it at all. Chopping, saucing, back in the oven was huge for temperature. Got bone-in with fat cap on, wound up trying to throw away most of the fat cap after cooking. Burned it a little early on, didn’t really matter"
+    },
+    "brisket": {
+     "grade": "A-",
+     "notes": "Flat cooked just as a leftover of burnt ends...sliced nicely, rendered nicely, but hardened up some edges, just had the fires getting too big at times (hardened up some burnt ends edges too). Not sure there's a true A+ flat by itself anyway, probably why they put it on sandwiches in KC."
+    },
+    "burnt-ends--sweet-bbq": {
+     "grade": "A-",
+     "notes": "Burnt ends I did a couple experiments...one with tandoori masala spice, one I tried pairing with Alabama white sauce, one non-experimental brown sugar & butter. White sauce just doesn't quite pair right, just sort of overpowers the brisket. I still have high hopes for Indian burnt ends but this wasn't quite the right one...I keep finding that burnt ends just don't respond that much to seasoning after they're cooked."
+    },
+    "burnt-ends--tandoori": {
+     "grade": "A-",
+     "notes": "Burnt ends I did a couple experiments...one with tandoori masala spice, one I tried pairing with Alabama white sauce, one non-experimental brown sugar & butter. White sauce just doesn't quite pair right, just sort of overpowers the brisket. I still have high hopes for Indian burnt ends but this wasn't quite the right one...I keep finding that burnt ends just don't respond that much to seasoning after they're cooked."
+    },
+    "burnt-ends--alabama-white": {
+     "grade": "A-",
+     "notes": "Burnt ends I did a couple experiments...one with tandoori masala spice, one I tried pairing with Alabama white sauce, one non-experimental brown sugar & butter. White sauce just doesn't quite pair right, just sort of overpowers the brisket. I still have high hopes for Indian burnt ends but this wasn't quite the right one...I keep finding that burnt ends just don't respond that much to seasoning after they're cooked."
+    },
+    "sausage--jalapeno-cheddar": {
+     "grade": "A",
+     "notes": "Pretty straight down the middle but no complaints. Maybe a little more casing trouble than I could’ve had, a looser link or two, different sizes, casings not quite perfect bite through, but strong. Stale panko binder"
+    }
+   },
+   "photos": [
+    "IMG_6096.jpg",
+    "IMG_6097.jpg",
+    "IMG_6098.jpg"
+   ]
   },
   {
    "id": "s-2025-10-16",
    "date": "2025-10-16",
    "dishes": [
-    "green-spaghetti"
+    "green-spaghetti",
+    "chicken--lemon-pepper",
+    "beef-ribs",
+    "beef-ribs--szechuan",
+    "pineapple--brown-sugar-cinnamon"
    ],
-   "note": "seeded from sheet"
+   "note": "BIA kickoff barbecue. Cooked while half working, definitely stressful, threw on a big log and sprinted out for a pickup. Reheated pork & sausage. Still getting temp spikes a little sharper than I'd like.",
+   "items": {
+    "chicken--lemon-pepper": {
+     "grade": "A",
+     "notes": "Basic lemon pepper with no sauce, dried out a bit in the oven all day but very strong."
+    },
+    "beef-ribs": {
+     "grade": "A+",
+     "notes": "Had two racks, one normal and one Szechuan. Szechuan was great, but didn’t actually crush up the peppercorns and it made the bark flake off at times. Both racks looking a little crispy 6 or so hours in so I wrapped in paper, normal rack came out looking beautiful, perfect looking cook. Was right on the edge of sticking at an A because I wasn’t absolutely blown away but the truth is I had no issues and they were just gone by the time I went back to retest. Szechuans took absolutely forever, like 11 hours and still only got to like 199, I think we do two bones at a time max from now on if they’re gonna be same-day. Szechuan rub was just Chud recipe"
+    },
+    "beef-ribs--szechuan": {
+     "grade": "A+",
+     "notes": "Had two racks, one normal and one Szechuan. Szechuan was great, but didn’t actually crush up the peppercorns and it made the bark flake off at times. Both racks looking a little crispy 6 or so hours in so I wrapped in paper, normal rack came out looking beautiful, perfect looking cook. Was right on the edge of sticking at an A because I wasn’t absolutely blown away but the truth is I had no issues and they were just gone by the time I went back to retest. Szechuans took absolutely forever, like 11 hours and still only got to like 199, I think we do two bones at a time max from now on if they’re gonna be same-day. Szechuan rub was just Chud recipe"
+    },
+    "pineapple--brown-sugar-cinnamon": {
+     "grade": "A",
+     "notes": "Got pre-cored pineapple, rolled in sugar and cinnamon and wrapped in foil. I think that’s the way to do it, but probably brown sugar and maybe a pop of lemon and sumac or something to kick it up a notch. Forgot in the oven well after it was off, too, so probably lost a little by way of heat there."
+    }
+   },
+   "photos": [
+    "IMG_6151.jpg",
+    "IMG_6152.jpg",
+    "IMG_6153.jpg",
+    "IMG_6155.jpg"
+   ]
+  },
+  {
+   "id": "s-2025-11-27",
+   "date": "2025-11-27",
+   "dishes": [
+    "turkey-breast",
+    "loaded-baked-potato-salad"
+   ],
+   "note": "Thanksgiving with family. Weirdly took forever to get the firestarters to light the charcoal chimney. Popped off a red-eye, slept a bit, cooked like 9:30–2:30. Also reheated jalapeño cheddar sausages and made loaded baked potato salad (sort of mediocre this time).",
+   "items": {
+    "turkey-breast": {
+     "grade": "A",
+     "notes": "Cooked a few turkey breasts pretty simple, came out great. Dry brined 36 hours or so, smoked for about four hours, accidentally low temps. Wrapped with butter and some herbs. Remember to slice thin. Spiked to 350 once briefly and dried out the edges of one a bit."
+    },
+    "loaded-baked-potato-salad": {
+     "notes": "Sort of mediocre this time."
+    }
+   },
+   "photos": [
+    "IMG_6283.jpg"
+   ]
   },
   {
    "id": "s-2025-12-21",
    "date": "2025-12-21",
    "dishes": [
-    "texas-twinkies"
+    "texas-twinkies",
+    "pork-belly--sweet-bbq",
+    "pork-belly--new-orleans-bbq",
+    "sliced-pork-belly"
    ],
-   "note": "seeded from sheet"
+   "note": "Lunch with friends.",
+   "items": {
+    "pork-belly--sweet-bbq": {
+     "grade": "A+",
+     "notes": "Made two versions, one sweet and one New Orleans (Mr. B’s / Emeril barbecued shrimp sauce) style. New Orleans experiment was a massive success. Sweet version just was finally convinced you can’t really over sugar it at the end, piled on the brown sugar and then poured on a bunch of maple syrup and it was still just a little sweet.\n\nWas worried I burned a couple, not really an issue. Cubed up before putting on the smoker, done in like two hours. Great"
+    },
+    "pork-belly--new-orleans-bbq": {
+     "grade": "A+",
+     "notes": "Made two versions, one sweet and one New Orleans (Mr. B’s / Emeril barbecued shrimp sauce) style. New Orleans experiment was a massive success. Sweet version just was finally convinced you can’t really over sugar it at the end, piled on the brown sugar and then poured on a bunch of maple syrup and it was still just a little sweet.\n\nWas worried I burned a couple, not really an issue. Cubed up before putting on the smoker, done in like two hours. Great"
+    },
+    "sliced-pork-belly": {
+     "grade": "B+",
+     "notes": "Just didn’t quite finish it, pulled at like 185 - felt jiggly, had temped higher like an hour previously. Should’ve let it ride. Still very much edible, put a little hot sauce on and it was great.\n\nAlso just under salted it, tried to go all black pepper and Fiesta and probably could’ve used some plain salt"
+    },
+    "texas-twinkies": {
+     "grade": "A-",
+     "notes": "“Carolina Twinkies”, Texas Twinkies with pork instead of brisket. Pretty good stuff, bacon crisped up. Jalapeños got a little over blistered on the softening step but it was fine. Not sure there’s a level above this, probably could be better seasoned, super solid though"
+    }
+   },
+   "photos": [
+    "IMG_6333.jpg",
+    "IMG_6334.jpg",
+    "IMG_6335.jpg",
+    "IMG_6336.jpg"
+   ]
+  },
+  {
+   "id": "s-2025-12-31",
+   "date": "2025-12-31",
+   "dishes": [
+    "chicken--nashville-hot",
+    "chicken--tandoori",
+    "sausage",
+    "sausage--jalapeno-cheddar"
+   ],
+   "note": "NYE with friends.",
+   "items": {
+    "chicken--nashville-hot": {
+     "grade": "B+",
+     "notes": "Nashville hot I pulled early and then tried to do like 30 seconds frying in the cayenne butter, but it was so quick I wound up undercooking."
+    },
+    "chicken--tandoori": {
+     "grade": "B+",
+     "notes": "Tandoori took like 3 hours, spent too much time in the cold zone of the smoker, a hair underdone also but I just gave up. First time I’ve felt oversmoking something, wound up with more smoke than tandoori flavor."
+    },
+    "sausage": {
+     "grade": "A",
+     "notes": "Accidentally went like 60% pork belly, 40% bottom round, which wound up being great actually. Had a little sinew in the meat that I pushed through the grinder, no ill effects. Bread crumb binder, water liquid, a little cayenne & MSG. Next time I’d add some more cayenne but otherwise pretty perfect. Cold smoked with smoke tube for a couple hours first. Forgot to snip apart before so had a couple little bald spots/weird ends"
+    },
+    "sausage--jalapeno-cheddar": {
+     "grade": "A-",
+     "notes": "The 60% pork belly seemed a little too rich here, especially after putting in a little too much cream. Tried to add a little coriander and a little lemon pepper and that seemed to be a positive. Gotta remember to let them cool down or they get gooey."
+    }
+   },
+   "photos": [
+    "IMG_6367.jpg",
+    "IMG_6368.jpg",
+    "IMG_6369.jpg",
+    "IMG_6370.jpg",
+    "IMG_6372.jpg",
+    "IMG_6373.jpg"
+   ]
   },
   {
    "id": "s-2026-02-20",
@@ -2159,7 +3389,9 @@
    "dishes": [
     "grits"
    ],
-   "note": "seeded from sheet"
+   "note": "",
+   "items": {},
+   "photos": []
   },
   {
    "id": "s-2026-03-29",
@@ -2167,7 +3399,13 @@
    "dishes": [
     "cevapi"
    ],
-   "note": "seeded from sheet"
+   "note": "",
+   "items": {},
+   "photos": [
+    "IMG_0143.jpg",
+    "IMG_0144.jpg",
+    "IMG_0145.jpg"
+   ]
   },
   {
    "id": "s-2026-04-06",
@@ -2175,7 +3413,9 @@
    "dishes": [
     "croissant"
    ],
-   "note": "seeded from sheet"
+   "note": "",
+   "items": {},
+   "photos": []
   },
   {
    "id": "s-2026-04-19",
@@ -2183,7 +3423,9 @@
    "dishes": [
     "corned-beef-hash"
    ],
-   "note": "seeded from sheet"
+   "note": "",
+   "items": {},
+   "photos": []
   },
   {
    "id": "s-2026-04-21",
@@ -2191,7 +3433,9 @@
    "dishes": [
     "key-lime-pie"
    ],
-   "note": "seeded from sheet"
+   "note": "",
+   "items": {},
+   "photos": []
   },
   {
    "id": "s-2026-04-25",
@@ -2199,7 +3443,13 @@
    "dishes": [
     "pork-steak"
    ],
-   "note": "seeded from sheet"
+   "note": "",
+   "items": {},
+   "photos": [
+    "IMG_0262.jpg",
+    "IMG_0263.jpg",
+    "IMG_0264.jpg"
+   ]
   },
   {
    "id": "s-2026-05-16",
@@ -2207,7 +3457,9 @@
    "dishes": [
     "pastrami"
    ],
-   "note": "seeded from sheet"
+   "note": "",
+   "items": {},
+   "photos": []
   },
   {
    "id": "s-2026-06-07",
@@ -2215,7 +3467,9 @@
    "dishes": [
     "texas-red-chili"
    ],
-   "note": "seeded from sheet"
+   "note": "",
+   "items": {},
+   "photos": []
   },
   {
    "id": "s-2026-07-04",
@@ -2223,7 +3477,15 @@
    "dishes": [
     "beef-ribs"
    ],
-   "note": "seeded from sheet"
+   "note": "",
+   "items": {},
+   "photos": [
+    "IMG_0468.jpg",
+    "IMG_0469.jpg",
+    "IMG_0470.jpg",
+    "IMG_0471.jpg",
+    "IMG_0472.jpg"
+   ]
   },
   {
    "id": "s-2026-07-05",
@@ -2232,7 +3494,9 @@
     "flat-iron",
     "bacon-ribs"
    ],
-   "note": "seeded from sheet"
+   "note": "",
+   "items": {},
+   "photos": []
   },
   {
    "id": "s-2026-08-06",
@@ -2240,7 +3504,9 @@
    "dishes": [
     "cole-slaw"
    ],
-   "note": "seeded from sheet"
+   "note": "",
+   "items": {},
+   "photos": []
   },
   {
    "id": "s-2026-09-06",
@@ -2249,7 +3515,11 @@
     "chicken",
     "pork-belly"
    ],
-   "note": "seeded from sheet"
+   "note": "",
+   "items": {},
+   "photos": [
+    "IMG_0770.jpg"
+   ]
   },
   {
    "id": "s-2026-09-07",
@@ -2257,7 +3527,9 @@
    "dishes": [
     "tacos"
    ],
-   "note": "seeded from sheet"
+   "note": "",
+   "items": {},
+   "photos": []
   },
   {
    "id": "s-2026-09-18",
@@ -2266,7 +3538,13 @@
     "tri-tip",
     "loaded-baked-potato-salad"
    ],
-   "note": "seeded from sheet"
+   "note": "",
+   "items": {},
+   "photos": [
+    "IMG_0812.jpg",
+    "IMG_0813.jpg",
+    "IMG_0814.jpg"
+   ]
   },
   {
    "id": "s-2026-10-18",
@@ -2274,7 +3552,14 @@
    "dishes": [
     "steak"
    ],
-   "note": "seeded from sheet"
+   "note": "",
+   "items": {},
+   "photos": [
+    "IMG_0909.jpg",
+    "IMG_0910.jpg",
+    "IMG_0913.jpg",
+    "IMG_0914.jpg"
+   ]
   },
   {
    "id": "s-2026-11-03",
@@ -2282,7 +3567,9 @@
    "dishes": [
     "pulled-pork"
    ],
-   "note": "seeded from sheet"
+   "note": "",
+   "items": {},
+   "photos": []
   },
   {
    "id": "s-2026-11-20",
@@ -2290,7 +3577,11 @@
    "dishes": [
     "burgers"
    ],
-   "note": "seeded from sheet"
+   "note": "",
+   "items": {},
+   "photos": [
+    "IMG_1079.jpg"
+   ]
   },
   {
    "id": "s-2026-11-21",
@@ -2302,7 +3593,14 @@
     "scalloped-potatoes",
     "pineapple"
    ],
-   "note": "seeded from sheet"
+   "note": "",
+   "items": {},
+   "photos": [
+    "IMG_1082.jpg",
+    "IMG_1083.jpg",
+    "IMG_1084.jpg",
+    "IMG_1086.jpg"
+   ]
   },
   {
    "id": "s-2026-11-23",
@@ -2310,7 +3608,11 @@
    "dishes": [
     "enchiladas"
    ],
-   "note": "seeded from sheet"
+   "note": "",
+   "items": {},
+   "photos": [
+    "IMG_1103.jpg"
+   ]
   },
   {
    "id": "s-2026-11-26",
@@ -2320,7 +3622,13 @@
     "turkey-breast",
     "brisket-cornbread"
    ],
-   "note": "seeded from sheet"
+   "note": "",
+   "items": {},
+   "photos": [
+    "IMG_1111.jpg",
+    "IMG_1113.jpg",
+    "IMG_1114.jpg"
+   ]
   }
  ]
 }

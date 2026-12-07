@@ -38,7 +38,11 @@ The token stays in that browser's local storage. Since it's scoped to this singl
 - **base**: the main thing cooked (Pork ribs, Tri tip, Cole slaw…). Fields: type, proteins, interest, hours, smoker, overnight, notes.
 - **angle**: a flavor direction (Memphis rub, Alabama white…).
 - **dish**: a base plus an optional angle. Its interest is blank by default, which means it uses the base's score.
-- **log**: cook days, each with a date and a list of dish ids.
+- **log**: cook days. Each has a date, a list of dish ids, a day `note`, `items` (per dish: `grade` such as "A-", and `notes`), and `photos` (file names in `photos/`, with 480px copies in `photos/thumb/`).
+
+The **History** tab lists every dish ever cooked with its grade, notes and that day's photos, filterable by dish, protein, type or text. Grades are separate from interest scores and don't affect the queue.
+
+`import/` is git-ignored: it holds the raw sheet extract, original photos, private notes (guest lists) and the one-time merge script.
 
 ## Importing old combos
 

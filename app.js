@@ -12,6 +12,8 @@
     del(k) { try { localStorage.removeItem(k); } catch {} },
   };
   const TYPES = ["Meat", "Side", "Dessert", "Leftovers"];
+  const GRADES = ["A+", "A", "A-", "B+", "B", "B-", "C+", "C", "C-", "D", "F", "N/A"];
+  const gradeClass = (g) => (g && /^[A-F]/.test(g) ? "g-" + g[0] : "");
   const DIM_HELP = {
     dish: "You cooked this exact dish.",
     base: "Same main thing with a different angle (pork ribs Memphis vs. pork ribs Szechuan).",
@@ -24,6 +26,7 @@
     data: null, idx: null, dirty: false, sha: null, tab: "pick", selected: new Set(),
     f: { asOf: todayISO(), type: "All", maxHours: "", hideOvernight: false, q: "", showParked: false },
     logDate: todayISO(),
+    h: { base: "", protein: "", type: "All", q: "" },
   };
   const cfg = () => {
     const c = ls.get("sq.cfg") || {};
@@ -106,10 +109,15 @@
   // seed is already there for the same base, the more specific angled dish replaces it.
   function logDishes(date, ids) {
     let s = st.data.log.find((x) => x.date === date);
-    if (!s) { s = { id: "s-" + date + "-" + Math.random().toString(36).slice(2, 6), date, dishes: [], note: "" }; st.data.log.push(s); }
+    if (!s) { s = { id: "s-" + date + "-" + Math.random().toString(36).slice(2, 6), date, dishes: [], note: "", items: {}, photos: [] }; st.data.log.push(s); }
+    s.items ||= {}; s.photos ||= [];
     for (const id of ids) {
       const d = st.data.dishes.find((x) => x.id === id);
-      if (d && d.angle) s.dishes = s.dishes.filter((o) => o !== d.base);
+      if (d && d.angle && s.dishes.includes(d.base)) {
+        s.dishes = s.dishes.filter((o) => o !== d.base);
+        if (s.items[d.base] && !s.items[id]) s.items[id] = s.items[d.base];
+        delete s.items[d.base];
+      }
       if (!s.dishes.includes(id)) s.dishes.push(id);
     }
     st.data.log.sort((a, b) => a.date.localeCompare(b.date));
@@ -131,7 +139,7 @@
   }
   function render() {
     document.querySelectorAll("nav button").forEach((b) => b.classList.toggle("on", b.dataset.tab === st.tab));
-    ({ pick: renderPick, dishes: renderDishes, log: renderLog, settings: renderSettings })[st.tab]();
+    ({ pick: renderPick, history: renderHistory, dishes: renderDishes, log: renderLog, settings: renderSettings })[st.tab]();
     renderTray(); renderStatus();
   }
 
@@ -240,6 +248,45 @@
         <div class="controls" style="margin-top:10px"><input id="newAngleName" placeholder="New angle"><button class="btn" data-act="addAngle">Add angle</button></div></div>`;
   }
 
+  // Every dish ever cooked, newest first, with its grade, notes, the day's note and that day's photos.
+  function historyRows() {
+    const h = st.h, q = h.q.trim().toLowerCase(), rows = [];
+    for (const s of [...st.data.log].sort((a, b) => b.date.localeCompare(a.date))) {
+      for (const id of s.dishes) {
+        const d = st.idx.dishes[id]; if (!d) continue;
+        const b = st.idx.bases[d.base] || {}, it = (s.items || {})[id] || {};
+        if (h.base && d.base !== h.base) continue;
+        if (h.protein && !(b.proteins || []).includes(h.protein)) continue;
+        if (h.type !== "All" && b.type !== h.type) continue;
+        if (q && ![dishName(d), it.notes, s.note].join(" ").toLowerCase().includes(q)) continue;
+        rows.push({ s, d, it });
+      }
+    }
+    return rows;
+  }
+  function renderHistory() {
+    const h = st.h, rows = historyRows();
+    const cooked = new Set(st.data.log.flatMap((s) => s.dishes.map((id) => st.idx.dishes[id]?.base)));
+    const bases = st.data.bases.filter((b) => cooked.has(b.id)).sort((a, b) => a.name.localeCompare(b.name));
+    const proteins = [...new Set(bases.flatMap((b) => b.proteins || []))].sort();
+    const graded = rows.filter((r) => GRADES.indexOf(r.it.grade) >= 0 && r.it.grade !== "N/A");
+    const counts = GRADES.map((g) => [g, graded.filter((r) => r.it.grade === g).length]).filter(([, n]) => n);
+    $("#main").innerHTML = `
+      <div class="controls">
+        <select data-h="base"><option value="">All dishes</option>${bases.map((b) => `<option value="${esc(b.id)}" ${h.base === b.id ? "selected" : ""}>${esc(b.name)}</option>`).join("")}</select>
+        <select data-h="protein"><option value="">Any protein</option>${proteins.map((p) => `<option ${h.protein === p ? "selected" : ""}>${esc(p)}</option>`).join("")}</select>
+        <input type="search" placeholder="Search notes…" data-h="q" value="${esc(h.q)}" style="flex:1;min-width:120px">
+      </div>
+      <div class="controls"><div class="chips">${["All", ...TYPES].map((t) => `<button class="chip ${h.type === t ? "on" : ""}" data-htype="${t}">${t}</button>`).join("")}</div></div>
+      <p class="help" style="color:var(--muted);font-size:13px">${rows.length} cook${rows.length === 1 ? "" : "s"} across ${new Set(rows.map((r) => r.s.date)).size} days${counts.length ? " · " + counts.map(([g, n]) => `${g} ×${n}`).join(", ") : ""}</p>
+      <div class="hist">${rows.map(({ s, d, it }) => `<div class="hcard">
+        <div class="hhead">${it.grade ? `<span class="grade ${gradeClass(it.grade)}">${esc(it.grade)}</span>` : ""}<div>${dishHTML(d)}</div><span class="d">${s.date}</span></div>
+        ${it.notes ? `<p class="hnotes">${esc(it.notes)}</p>` : ""}
+        ${s.note ? `<div class="hday">${esc(s.note)}</div>` : ""}
+        ${(s.photos || []).length ? `<div class="thumbs">${s.photos.map((p) => `<img loading="lazy" src="photos/thumb/${encodeURIComponent(p)}" data-full="photos/${encodeURIComponent(p)}" alt="">`).join("")}</div>` : ""}
+      </div>`).join("") || `<div class="empty">Nothing matches.</div>`}</div>`;
+  }
+
   function renderLog() {
     const sessions = [...st.data.log].sort((a, b) => b.date.localeCompare(a.date));
     const opts = [...st.data.dishes].sort((a, b) => dishName(a).localeCompare(dishName(b)))
@@ -249,10 +296,15 @@
       <div class="controls"><input type="date" id="newSessDate" value="${todayISO()}"><button class="btn" data-act="addSess">New cook day</button></div>
       ${sessions.map((s) => `<div class="session" data-sess="${esc(s.id)}">
         <input type="date" class="d" data-k="date" value="${s.date}">
-        <div style="flex:1;min-width:200px">${s.dishes.map((id) => `<span class="tag">${esc(st.idx.dishes[id] ? dishName(st.idx.dishes[id]) : id)}<button class="ghost" data-act="rmFromSess" data-id="${esc(id)}">✕</button></span>`).join("")}
-          <select data-act-change="addToSess" style="max-width:170px"><option value="">+ add dish…</option>${opts}</select></div>
-        <input data-k="note" value="${esc(s.note)}" placeholder="note" style="width:150px">
-        <button class="ghost" data-act="delSess" title="Delete cook day">🗑</button></div>`).join("")}</div>`;
+        <input data-k="note" value="${esc(s.note)}" placeholder="day note (occasion, weather, fire…)" style="flex:1;min-width:180px">
+        <small style="color:var(--muted)">${(s.photos || []).length ? `📷 ${s.photos.length}` : ""}</small>
+        <button class="ghost" data-act="delSess" title="Delete cook day">🗑</button>
+        <div class="items">${s.dishes.map((id) => { const it = (s.items || {})[id] || {}; return `<div class="item" data-item="${esc(id)}">
+          <div>${st.idx.dishes[id] ? dishHTML(st.idx.dishes[id]) : esc(id)}</div>
+          <select data-ik="grade"><option value=""></option>${GRADES.map((g) => `<option ${it.grade === g ? "selected" : ""}>${g}</option>`).join("")}</select>
+          <textarea data-ik="notes" rows="1" placeholder="notes">${esc(it.notes || "")}</textarea>
+          <button class="ghost" data-act="rmFromSess" data-id="${esc(id)}" title="Remove">✕</button></div>`; }).join("")}
+          <select data-act-change="addToSess" style="max-width:200px"><option value="">+ add dish…</option>${opts}</select></div></div>`).join("")}</div>`;
   }
 
   function renderSettings() {
@@ -289,6 +341,10 @@
   });
 
   document.addEventListener("click", (e) => {
+    const full = e.target.closest("img[data-full]");
+    if (full) { const lb = document.createElement("div"); lb.className = "lightbox"; lb.innerHTML = `<img src="${full.dataset.full}" alt="">`; lb.onclick = () => lb.remove(); document.body.append(lb); return; }
+    const hType = e.target.closest("[data-htype]");
+    if (hType) { st.h.type = hType.dataset.htype; renderHistory(); return; }
     const typeBtn = e.target.closest("[data-type]");
     if (typeBtn) { st.f.type = typeBtn.dataset.type; renderPick(); return; }
     const pick = e.target.closest("[data-pick]");
@@ -362,7 +418,7 @@
       }
       case "rmFromSess": {
         const s = st.data.log.find((x) => x.id === row("[data-sess]").dataset.sess);
-        s.dishes = s.dishes.filter((x) => x !== a.dataset.id); markDirty(); renderLog(); break;
+        s.dishes = s.dishes.filter((x) => x !== a.dataset.id); if (s.items) delete s.items[a.dataset.id]; markDirty(); renderLog(); break;
       }
       case "saveCfg": {
         ls.set("sq.cfg", { owner: $("#cOwner").value.trim(), repo: $("#cRepo").value.trim(), branch: $("#cBranch").value.trim() || "main", token: $("#cToken").value.trim() });
@@ -380,6 +436,7 @@
   // Inputs: filters re-render the list; table edits just update data (keeps focus).
   document.addEventListener("input", (e) => {
     const k = e.target.dataset.f;
+    if (e.target.dataset.h === "q") { st.h.q = e.target.value; const pos = e.target.selectionStart; renderHistory(); const q = $('[data-h="q"]'); q.focus(); q.setSelectionRange(pos, pos); return; }
     if (k === "q") { st.f.q = e.target.value; const pos = e.target.selectionStart; renderPick(); const q = $('[data-f="q"]'); q.focus(); q.setSelectionRange(pos, pos); }
   });
   document.addEventListener("change", async (e) => {
@@ -389,6 +446,14 @@
       try { st.data = JSON.parse(await t.files[0].text()); markDirty(); toast("Loaded — press Save to push it"); render(); }
       catch { toast("That file isn't valid JSON"); }
       return;
+    }
+    if (t.dataset.h && t.dataset.h !== "q") { st.h[t.dataset.h] = t.value; renderHistory(); return; }
+    if (t.dataset.ik) {
+      const s = st.data.log.find((x) => x.id === t.closest("[data-sess]").dataset.sess), id = t.closest("[data-item]").dataset.item;
+      s.items ||= {}; const it = (s.items[id] ||= {});
+      if (t.value) it[t.dataset.ik] = t.value; else delete it[t.dataset.ik];
+      if (!Object.keys(it).length) delete s.items[id];
+      markDirty(); return;
     }
     if (t.id === "leftProt") { st.data.settings.leftoversCountForProtein = t.checked; markDirty(); return; }
     if (t.dataset.actChange === "addToSess" && t.value) {
