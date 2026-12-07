@@ -1,0 +1,45 @@
+# Smoke Queue
+
+A small static site that ranks what to cook next.
+
+**Score = interest × freshness.** Every cook day in the log knocks down the freshness of similar dishes:
+
+| Match | Default weight | Default τ (days) | Half gone after |
+|---|---|---|---|
+| Exact same dish | 1.0 | 65 | ~45 days |
+| Same base, different angle | 0.7 | 65 | ~45 days |
+| Same angle | 0.4 | 45 | ~31 days |
+| Same protein | 0.25 | 30 | ~21 days |
+
+Each cook day applies **one** hit: the strongest match among what you made that day, `weight × e^(−days/τ)`. Hits from different days multiply. With only the exact-dish row turned on, this is the same formula the old sheet used: `interest × (1 − e^(−days/65))`. By default, leftovers don't give or take "same protein" hits (there's a toggle in Settings).
+
+## Files
+
+- `index.html`: the page
+- `app.js`: UI, logging, editing, and saving to GitHub
+- `score.js`: the scoring math, kept separate so it's easy to tweak or test (`node -e "require('./score.js')"`)
+- `data.json`: all the data (bases, angles, dishes, cook log, and settings)
+
+## Setup (about 5 minutes)
+
+1. Create a repo (e.g. `smoke-queue`) and push these four files to `main`.
+2. Repo → **Settings → Pages** → Source: *Deploy from a branch*, branch `main`, folder `/ (root)`.
+3. Create a fine-grained token: GitHub → Settings → Developer settings → **Fine-grained tokens** → *Generate new token*.
+   - Repository access: **Only select repositories** → this repo
+   - Permissions: **Contents: Read and write**
+4. Open `https://<you>.github.io/smoke-queue/`, go to **Settings**, paste the token, and click **Save settings & reload**. Owner and repo fill in automatically from the URL.
+
+Edits are kept as a local draft (in that browser) until you press **Save to GitHub**, which commits `data.json`. When a token is set, the site reads `data.json` straight from the GitHub API, so you see changes immediately without waiting for Pages to rebuild. Do the token setup once on each device (phone and laptop).
+
+The token stays in that browser's local storage. Since it's scoped to this single repo's contents, the worst anyone could do with it is edit this repo.
+
+## Data model
+
+- **base**: the main thing cooked (Pork ribs, Tri tip, Cole slaw…). Fields: type, proteins, interest, hours, smoker, overnight, notes.
+- **angle**: a flavor direction (Memphis rub, Alabama white…).
+- **dish**: a base plus an optional angle. Its interest is blank by default, which means it uses the base's score.
+- **log**: cook days, each with a date and a list of dish ids.
+
+## Importing old combos
+
+Go to Dishes → **Bulk add / import history** and enter one line per dish: `Base | Angle | dates`. Dated lines go into the log. If the seeded plain entry for that base is on the same date, it gets replaced. For example, `Pork ribs | Memphis rub | 11/21/26` upgrades the seeded 11/21 "Pork ribs" entry.

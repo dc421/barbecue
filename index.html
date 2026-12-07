@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smoke Queue</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔥</text></svg>">
+<style>
+  :root {
+    --bg: #f6f2ec; --card: #fffdf9; --ink: #2a211b; --muted: #85776b; --line: #e6ddd2;
+    --ember: #c4501f; --ember-soft: #f5dccf; --ok: #3d7a4f; --chip: #efe7dd;
+    --font: ui-sans-serif, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#1a1613; --card:#241f1b; --ink:#f1e9e0; --muted:#a3958a; --line:#3a322c;
+            --ember:#ef7a45; --ember-soft:#4a2c1e; --ok:#7fc192; --chip:#332b25; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.4 var(--font); }
+  header { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 0 14px; }
+  .top { display: flex; align-items: center; gap: 12px; padding: 12px 0 8px; }
+  h1 { font-size: 19px; margin: 0; letter-spacing: -.01em; }
+  h1 span { color: var(--ember); }
+  nav { display: flex; gap: 4px; padding-bottom: 8px; overflow-x: auto; }
+  nav button { background: none; border: 0; padding: 6px 12px; border-radius: 99px; color: var(--muted); font: inherit; cursor: pointer; }
+  nav button.on { background: var(--ink); color: var(--bg); }
+  .status { margin-left: auto; font-size: 13px; color: var(--muted); display: flex; gap: 8px; align-items: center; }
+  .dirty { color: var(--ember); font-weight: 600; }
+  main { padding: 14px 0 120px; }
+  .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
+  .chips { display: flex; gap: 4px; flex-wrap: wrap; }
+  .chip { border: 1px solid var(--line); background: var(--card); padding: 4px 10px; border-radius: 99px; cursor: pointer; font: inherit; font-size: 13px; color: var(--ink); }
+  .chip.on { background: var(--ember); border-color: var(--ember); color: #fff; }
+  input, select, textarea { font: inherit; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 5px 8px; }
+  input[type=checkbox] { width: 18px; height: 18px; accent-color: var(--ember); }
+  label.inline { display: inline-flex; gap: 6px; align-items: center; font-size: 13px; color: var(--muted); }
+  .btn { display:inline-block; font: inherit; border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 8px; padding: 6px 12px; cursor: pointer; }
+  .btn.primary { background: var(--ember); border-color: var(--ember); color: #fff; font-weight: 600; }
+  button.ghost { border: 0; background: none; color: var(--muted); cursor: pointer; font: inherit; padding: 2px 6px; }
+  .list { display: flex; flex-direction: column; gap: 6px; }
+  .row { display: grid; grid-template-columns: 26px 1fr auto; gap: 10px; align-items: center; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; }
+  .row.sel { border-color: var(--ember); box-shadow: 0 0 0 1px var(--ember) inset; }
+  .rank { color: var(--muted); font-size: 12px; text-align: center; font-variant-numeric: tabular-nums; }
+  .name { font-weight: 600; }
+  .angle { font-weight: 500; color: var(--ember); }
+  .meta { font-size: 12px; color: var(--muted); margin-top: 2px; display: flex; flex-wrap: wrap; gap: 4px 10px; }
+  .why { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 5px; }
+  .why span { font-size: 11.5px; background: var(--chip); border-radius: 6px; padding: 1px 6px; color: var(--muted); }
+  .score { text-align: right; min-width: 74px; }
+  .score b { font-size: 20px; font-variant-numeric: tabular-nums; }
+  .score small { display: block; font-size: 11px; color: var(--muted); }
+  .bar { height: 4px; border-radius: 2px; background: var(--chip); margin-top: 4px; overflow: hidden; }
+  .bar i { display: block; height: 100%; background: var(--ember); }
+  .tray { position: fixed; left: 0; right: 0; bottom: 0; background: var(--card); border-top: 1px solid var(--line); padding: 10px 0; z-index: 6; }
+  .tray .wrap { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px; margin-bottom: 14px; }
+  .card h2 { font-size: 15px; margin: 0 0 10px; }
+  .card p.help { color: var(--muted); font-size: 13px; margin: -4px 0 10px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th { text-align: left; font-weight: 600; color: var(--muted); font-size: 12px; padding: 4px; border-bottom: 1px solid var(--line); }
+  td { padding: 3px 4px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+  td input:not([type=checkbox]) { width: 100%; padding: 3px 6px; }
+  td input.n { width: 62px; }
+  .scroll { overflow-x: auto; }
+  .grid2 label.inline input { flex: 1; min-width: 0; }
+  .session { padding: 8px 0; border-bottom: 1px solid var(--line); display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+  .session .d { font-weight: 600; min-width: 92px; font-variant-numeric: tabular-nums; }
+  .tag { display: inline-flex; gap: 4px; align-items: center; background: var(--chip); border-radius: 6px; padding: 1px 4px 1px 8px; font-size: 13px; margin: 2px; }
+  .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+  .dim { border: 1px solid var(--line); border-radius: 10px; padding: 10px; }
+  .dim h3 { margin: 0 0 6px; font-size: 14px; }
+  .dim label { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 13px; margin: 4px 0; }
+  .dim input { width: 80px; }
+  .toast { position: fixed; bottom: 80px; left: 50%; transform: translateX(-50%); background: var(--ink); color: var(--bg); padding: 8px 14px; border-radius: 8px; font-size: 14px; z-index: 9; opacity: 0; transition: opacity .2s; pointer-events: none; }
+  .toast.show { opacity: 1; }
+  .empty { color: var(--muted); text-align: center; padding: 30px; }
+  details summary { cursor: pointer; color: var(--muted); font-size: 13px; }
+  @media (max-width: 560px) { .row { grid-template-columns: 22px 1fr auto; padding: 9px; } .score b { font-size: 18px; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="top">
+      <h1>Smoke <span>Queue</span></h1>
+      <div class="status" id="status"></div>
+    </div>
+    <nav id="nav">
+      <button data-tab="pick" class="on">Pick</button>
+      <button data-tab="dishes">Dishes</button>
+      <button data-tab="log">Log</button>
+      <button data-tab="settings">Settings</button>
+    </nav>
+  </div>
+</header>
+<main class="wrap" id="main"></main>
+<div class="tray" id="tray" hidden></div>
+<div class="toast" id="toast"></div>
+<script src="score.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
