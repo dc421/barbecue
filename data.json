@@ -1366,6 +1366,22 @@
    "notes": ""
   },
   {
+   "id": "stuffed-peppers",
+   "name": "Stuffed peppers",
+   "type": "Meat",
+   "proteins": [
+    "beef"
+   ],
+   "interest": 4,
+   "smokeHrs": null,
+   "hours": null,
+   "overnight": false,
+   "prepDays": null,
+   "smoker": true,
+   "leftoversOf": "",
+   "notes": ""
+  },
+  {
    "id": "salami",
    "name": "Salami",
    "type": "Meat",
@@ -2478,6 +2494,14 @@
    "parked": false
   },
   {
+   "id": "stuffed-peppers",
+   "base": "stuffed-peppers",
+   "angle": "",
+   "interest": null,
+   "notes": "",
+   "parked": false
+  },
+  {
    "id": "pulled-pork--whole-hog",
    "base": "pulled-pork",
    "angle": "whole-hog",
@@ -2921,7 +2945,7 @@
    "dishes": [
     "chicken--alabama-white",
     "whole-turkey",
-    "texas-twinkies"
+    "stuffed-peppers"
    ],
    "note": "Was making chicken, then friends were coming over, then more friends, so got more stuff.",
    "items": {
@@ -2933,7 +2957,7 @@
      "grade": "A-",
      "notes": "Honestly very strong, not sure I believe in A+ level turkey existing. A little uneven doneness wise"
     },
-    "texas-twinkies": {
+    "stuffed-peppers": {
      "grade": "B",
      "notes": "Basically wound up being little beef and cheese hamburgers in a jalapeño which is not the worst thing but was not really the intention"
     }
@@ -2947,10 +2971,10 @@
    ],
    "photoTags": {
     "IMG_4265.jpg": [
-     "texas-twinkies"
+     "stuffed-peppers"
     ],
     "IMG_4266.jpg": [
-     "texas-twinkies"
+     "stuffed-peppers"
     ],
     "IMG_4267.jpg": [
      "whole-turkey"
@@ -3434,22 +3458,13 @@
    "id": "s-2025-04-30",
    "date": "2025-04-30",
    "dishes": [
-    "runzas"
-   ],
-   "note": "",
-   "items": {},
-   "photos": [],
-   "photoTags": {}
-  },
-  {
-   "id": "s-2025-05-01",
-   "date": "2025-05-01",
-   "dishes": [
-    "chile-rellenos",
+    "runzas",
     "black-eyed-peas"
    ],
    "note": "",
-   "items": {},
+   "items": {
+    "black-eyed-peas": {}
+   },
    "photos": [],
    "photoTags": {}
   },
