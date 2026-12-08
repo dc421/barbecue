@@ -3584,15 +3584,28 @@
    }
   },
   {
-   "id": "s-2025-08-24",
-   "date": "2025-08-24",
+   "id": "s-2025-08-23",
+   "date": "2025-08-23",
    "dishes": [
-    "pork-hash-and-rice"
+    "pork-hash-and-rice",
+    "chicken"
    ],
    "note": "",
-   "items": {},
-   "photos": [],
-   "photoTags": {}
+   "items": {
+    "chicken": {}
+   },
+   "photos": [
+    "IMG_5916.jpg",
+    "IMG_5917.jpg"
+   ],
+   "photoTags": {
+    "IMG_5916.jpg": [
+     "pork-hash-and-rice"
+    ],
+    "IMG_5917.jpg": [
+     "chicken"
+    ]
+   }
   },
   {
    "id": "s-2025-09-04",
@@ -4234,9 +4247,9 @@
    "id": "s-2026-09-06",
    "date": "2026-09-06",
    "dishes": [
-    "chicken",
     "pork-belly",
-    "pork-ribs"
+    "pork-ribs",
+    "chicken--alabama-white"
    ],
    "note": "",
    "items": {
@@ -4246,7 +4259,7 @@
     "pork-ribs": {
      "grade": "A"
     },
-    "chicken": {
+    "chicken--alabama-white": {
      "grade": "B+"
     }
    },
@@ -4255,7 +4268,7 @@
    ],
    "photoTags": {
     "IMG_0770.jpg": [
-     "chicken"
+     "chicken--alabama-white"
     ]
    }
   },
