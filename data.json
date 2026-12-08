@@ -1554,6 +1554,10 @@
   {
    "id": "whole-hog",
    "name": "Whole hog"
+  },
+  {
+   "id": "lemon-butter",
+   "name": "Lemon butter"
   }
  ],
  "dishes": [
@@ -2465,6 +2469,14 @@
    "id": "pulled-pork--nc-vinegar",
    "base": "pulled-pork",
    "angle": "nc-vinegar",
+   "interest": null,
+   "notes": "",
+   "parked": false
+  },
+  {
+   "id": "chicken--lemon-butter",
+   "base": "chicken",
+   "angle": "lemon-butter",
    "interest": null,
    "notes": "",
    "parked": false
@@ -3966,10 +3978,25 @@
    "id": "s-2026-04-25",
    "date": "2026-04-25",
    "dishes": [
-    "pork-steak"
+    "pork-steak",
+    "chicken--lemon-butter",
+    "scalloped-potatoes"
    ],
    "note": "",
-   "items": {},
+   "items": {
+    "chicken--lemon-butter": {
+     "grade": "A",
+     "notes": "Very strong. White meat excellent, dark meat a hair overdone. Bite-through skin, not crispy. Tried again to do lemon butter and again it just didn't move the needle much."
+    },
+    "pork-steak": {
+     "grade": "A-",
+     "notes": "Cut from the 20 lb Japanese-breed pork shoulder, which is just like the wildest meat cut I have ever had. Harder to cut than expected, so pretty variable. Not totally sure if the fat is supposed to be steak fat or brisket fat (melted or not); had some chewy spots, pulled at 185. But pretty great on the high end."
+    },
+    "scalloped-potatoes": {
+     "grade": "B+",
+     "notes": "Stolen from Interstellar. A great proof of concept but just solid: a little soupy, potatoes a little underdone, but should be very good. Honestly a lot like the loaded baked potato salad."
+    }
+   },
    "photos": [
     "IMG_0262.jpg",
     "IMG_0263.jpg",
@@ -3977,10 +4004,10 @@
    ],
    "photoTags": {
     "IMG_0262.jpg": [
-     "pork-steak"
+     "scalloped-potatoes"
     ],
     "IMG_0263.jpg": [
-     "pork-steak"
+     "chicken--lemon-butter"
     ],
     "IMG_0264.jpg": [
      "pork-steak"
