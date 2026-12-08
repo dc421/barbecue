@@ -1558,6 +1558,14 @@
   {
    "id": "lemon-butter",
    "name": "Lemon butter"
+  },
+  {
+   "id": "filet",
+   "name": "Filet"
+  },
+  {
+   "id": "ribeye",
+   "name": "Ribeye"
   }
  ],
  "dishes": [
@@ -2477,6 +2485,30 @@
    "id": "chicken--lemon-butter",
    "base": "chicken",
    "angle": "lemon-butter",
+   "interest": null,
+   "notes": "",
+   "parked": false
+  },
+  {
+   "id": "steak--filet",
+   "base": "steak",
+   "angle": "filet",
+   "interest": null,
+   "notes": "",
+   "parked": false
+  },
+  {
+   "id": "steak--ribeye",
+   "base": "steak",
+   "angle": "ribeye",
+   "interest": null,
+   "notes": "",
+   "parked": false
+  },
+  {
+   "id": "sausage--indian",
+   "base": "sausage",
+   "angle": "indian",
    "interest": null,
    "notes": "",
    "parked": false
@@ -4166,17 +4198,29 @@
    "id": "s-2026-09-06",
    "date": "2026-09-06",
    "dishes": [
-    "chicken",
-    "pork-belly"
+    "pork-belly",
+    "pork-ribs",
+    "chicken--alabama-white"
    ],
    "note": "",
-   "items": {},
+   "items": {
+    "pork-belly": {
+     "grade": "A+"
+    },
+    "pork-ribs": {
+     "grade": "A"
+    },
+    "chicken--alabama-white": {
+     "grade": "B+",
+     "notes": "Alabama white sauce has been weird for me lately; I think I need a break."
+    }
+   },
    "photos": [
     "IMG_0770.jpg"
    ],
    "photoTags": {
     "IMG_0770.jpg": [
-     "chicken"
+     "chicken--alabama-white"
     ]
    }
   },
@@ -4199,7 +4243,16 @@
     "loaded-baked-potato-salad"
    ],
    "note": "",
-   "items": {},
+   "items": {
+    "tri-tip": {
+     "grade": "A-",
+     "notes": "Definitely need to slice thin or it gets chewy, but the thin pieces were really good. Definitely felt like a rookie trying to cowboy grill a crust on."
+    },
+    "loaded-baked-potato-salad": {
+     "grade": "A",
+     "notes": "Fantastic as always."
+    }
+   },
    "photos": [
     "IMG_0812.jpg",
     "IMG_0813.jpg",
@@ -4221,10 +4274,30 @@
    "id": "s-2026-10-18",
    "date": "2026-10-18",
    "dishes": [
-    "steak"
+    "steak--filet",
+    "steak--ribeye",
+    "sausage--indian",
+    "sausage"
    ],
-   "note": "",
-   "items": {},
+   "note": "Sausage texture was great, coarse with a lighter bind this time. Casings didn't get quite as snappy as I'd like.",
+   "items": {
+    "steak--filet": {
+     "grade": "A+",
+     "notes": "Shockingly easy. Crust just OK, but pretty great."
+    },
+    "steak--ribeye": {
+     "grade": "A-",
+     "notes": "Shockingly easy, crust just OK. Might just not understand how ribeyes work still."
+    },
+    "sausage--indian": {
+     "grade": "A",
+     "notes": "Garam masala. Great for a first try; want a little more tang. My amchur disappeared on me or we might have nailed it instantly."
+    },
+    "sausage": {
+     "grade": "A-",
+     "notes": "Tried to drift the Texas sausage toward a pepperoni flavor profile, but it mostly seemed like a waste of time."
+    }
+   },
    "photos": [
     "IMG_0909.jpg",
     "IMG_0910.jpg",
@@ -4233,16 +4306,20 @@
    ],
    "photoTags": {
     "IMG_0909.jpg": [
-     "steak"
+     "steak--filet",
+     "steak--ribeye"
     ],
     "IMG_0910.jpg": [
-     "steak"
+     "sausage--indian",
+     "sausage"
     ],
     "IMG_0913.jpg": [
-     "steak"
+     "sausage--indian",
+     "sausage"
     ],
     "IMG_0914.jpg": [
-     "steak"
+     "steak--filet",
+     "steak--ribeye"
     ]
    }
   },
