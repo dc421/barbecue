@@ -2452,6 +2452,22 @@
    "interest": null,
    "notes": "",
    "parked": false
+  },
+  {
+   "id": "turkey-breast--cajun",
+   "base": "turkey-breast",
+   "angle": "cajun",
+   "interest": null,
+   "notes": "",
+   "parked": false
+  },
+  {
+   "id": "pulled-pork--nc-vinegar",
+   "base": "pulled-pork",
+   "angle": "nc-vinegar",
+   "interest": null,
+   "notes": "",
+   "parked": false
   }
  ],
  "log": [
@@ -3851,6 +3867,54 @@
    }
   },
   {
+   "id": "s-2026-04-04",
+   "date": "2026-04-04",
+   "dishes": [
+    "pastrami",
+    "turkey-breast--cajun",
+    "beef-ribs",
+    "sausage"
+   ],
+   "note": "Starting to dial in fire management: had a couple runs of like 40 minutes staying in my temp range without touching it.",
+   "items": {
+    "pastrami": {
+     "grade": "A",
+     "notes": "Probably my best ever pure brisket cook, really went great. Maybe a hair unexciting on bark, maybe a hair under-rendered on the fat cap, but nitpicks. Definitely works best as sandwiches."
+    },
+    "turkey-breast--cajun": {
+     "grade": "A",
+     "notes": "Got an A+ vote at the table, but I think I just don't believe in it. Very low effort for me: just dry brined it and threw some black pepper and Cajun seasoning on it."
+    },
+    "beef-ribs": {
+     "grade": "A-",
+     "notes": "Finally figured out that I've been using beef chuck ribs instead of the short plate, which turned out to have more intramuscular fat than I realized; didn't need to hit it with tallow at the end.\n\nLost some rub on the smoker lid and tried to pour on extra a few hours in; probably overdid it and the bark got flaky. I think I oversalted a bit too, which seemed a little true even before the second round of rub."
+    },
+    "sausage": {}
+   },
+   "photos": [
+    "IMG_0183.jpg",
+    "IMG_0184.jpg",
+    "IMG_0187.jpg",
+    "IMG_0188.jpg"
+   ],
+   "photoTags": {
+    "IMG_0183.jpg": [
+     "sausage",
+     "beef-ribs"
+    ],
+    "IMG_0184.jpg": [
+     "turkey-breast--cajun",
+     "sausage"
+    ],
+    "IMG_0187.jpg": [
+     "pastrami"
+    ],
+    "IMG_0188.jpg": [
+     "pastrami"
+    ]
+   }
+  },
+  {
    "id": "s-2026-04-06",
    "date": "2026-04-06",
    "dishes": [
@@ -3918,6 +3982,63 @@
    "items": {},
    "photos": [],
    "photoTags": {}
+  },
+  {
+   "id": "s-2026-05-23",
+   "date": "2026-05-23",
+   "dishes": [
+    "pulled-pork--nc-vinegar",
+    "brisket",
+    "pork-ribs--rendezvous",
+    "sausage"
+   ],
+   "note": "Two obstacles: I set the oven to hold overnight at 160 and woke up to the meats in the high 130s, so we were racing a bit to make dinner time. And I melted the hub of my main set of smoker thermometers about halfway through. Brisket and pork both cooled off more than I'd like at serving time.",
+   "items": {
+    "pulled-pork--nc-vinegar": {
+     "grade": "A+",
+     "notes": "The giant Japanese-breed pork shoulder (minus the pork steaks I cut out). Wound up with so much pork that I panicked and didn't chop it up like I usually want it, and there was so much that it was still a little dry even after pouring like a whole bottle of sauce on.\n\nEven so, that with some cole slaw and chopped-up pork skin on a sandwich was pretty unbelievable. My other eaters all preferred the brisket, though."
+    },
+    "brisket": {
+     "grade": "A",
+     "notes": "Awfully close to an A+. Left some biggish fat chunks, bark was flaky, missing a little something in the bark also. Wagyu brisket flat does make life pretty easy. Hard to eat more than a couple pieces, just very intense."
+    },
+    "pork-ribs--rendezvous": {
+     "grade": "A-",
+     "notes": "Rendezvous rub, solid. Burnt one end a bit, slightly weird rack. Getting a little bored of the straightforward Memphis style."
+    },
+    "sausage": {
+     "notes": "Continues to be inconsistently spicy and inconsistently ground; found a piece of bone in there today, that's not good. But I keep being hard on myself thinking about it, and then when I eat it, it's still really good."
+    }
+   },
+   "photos": [
+    "IMG_0368.jpg",
+    "IMG_0369.jpg",
+    "IMG_0370.jpg",
+    "IMG_0371.jpg",
+    "IMG_0372.jpg",
+    "IMG_0373.jpg"
+   ],
+   "photoTags": {
+    "IMG_0368.jpg": [
+     "pork-ribs--rendezvous",
+     "sausage"
+    ],
+    "IMG_0369.jpg": [
+     "pulled-pork--nc-vinegar"
+    ],
+    "IMG_0370.jpg": [
+     "brisket"
+    ],
+    "IMG_0371.jpg": [
+     "brisket"
+    ],
+    "IMG_0372.jpg": [
+     "brisket"
+    ],
+    "IMG_0373.jpg": [
+     "pulled-pork--nc-vinegar"
+    ]
+   }
   },
   {
    "id": "s-2026-06-07",
