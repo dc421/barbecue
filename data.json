@@ -1550,6 +1550,10 @@
   {
    "id": "cajun",
    "name": "Cajun"
+  },
+  {
+   "id": "whole-hog",
+   "name": "Whole hog"
   }
  ],
  "dishes": [
@@ -2429,6 +2433,22 @@
    "id": "pineapple--brown-sugar-cinnamon",
    "base": "pineapple",
    "angle": "brown-sugar-cinnamon",
+   "interest": null,
+   "notes": "",
+   "parked": false
+  },
+  {
+   "id": "pulled-pork--whole-hog",
+   "base": "pulled-pork",
+   "angle": "whole-hog",
+   "interest": null,
+   "notes": "",
+   "parked": false
+  },
+  {
+   "id": "pork-ribs--rendezvous",
+   "base": "pork-ribs",
+   "angle": "rendezvous",
    "interest": null,
    "notes": "",
    "parked": false
@@ -3773,6 +3793,37 @@
    "items": {},
    "photos": [],
    "photoTags": {}
+  },
+  {
+   "id": "s-2026-03-09",
+   "date": "2026-03-09",
+   "dishes": [
+    "pulled-pork--whole-hog",
+    "pork-ribs--rendezvous"
+   ],
+   "note": "",
+   "items": {
+    "pulled-pork--whole-hog": {
+     "grade": "A",
+     "notes": "\"Whole hog\" here meaning pulled pork made out of a pork belly, then chop up the crispy skin and mix it in, Skylight Inn style. That tweak is pretty awesome. Pork belly vs shoulder doesn't really matter much to me; maybe if I chopped it I'd be more partial to the pork belly side.\n\nUsed Scott's BBQ sauce, which is pretty awesome, but I'll probably wind up making my own again; a little light on vinegar today.\n\nThis version works best on sandwiches, which with some cole slaw were pretty outstanding.\n\nNext time: cook the skin separately in the oven from the jump, and keep it separate until serving so it doesn't get soggy."
+    },
+    "pork-ribs--rendezvous": {
+     "grade": "A",
+     "notes": "Just used Rendezvous rib rub and I don't think I can beat that. Lots of nitpicks: should've spritzed more, should've salted a little more, should've removed the membrane. Shredded them to pieces when I sliced them."
+    }
+   },
+   "photos": [
+    "IMG_0081.jpg",
+    "IMG_0082.jpg"
+   ],
+   "photoTags": {
+    "IMG_0081.jpg": [
+     "pulled-pork--whole-hog"
+    ],
+    "IMG_0082.jpg": [
+     "pork-ribs--rendezvous"
+    ]
+   }
   },
   {
    "id": "s-2026-03-29",
