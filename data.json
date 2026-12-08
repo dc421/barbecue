@@ -3883,7 +3883,8 @@
    "date": "2026-03-09",
    "dishes": [
     "pulled-pork--whole-hog",
-    "pork-ribs--rendezvous"
+    "pork-ribs--rendezvous",
+    "cole-slaw"
    ],
    "note": "",
    "items": {
@@ -3894,7 +3895,8 @@
     "pork-ribs--rendezvous": {
      "grade": "A",
      "notes": "Just used Rendezvous rib rub and I don't think I can beat that. Lots of nitpicks: should've spritzed more, should've salted a little more, should've removed the membrane. Shredded them to pieces when I sliced them."
-    }
+    },
+    "cole-slaw": {}
    },
    "photos": [
     "IMG_0081.jpg",
@@ -4046,7 +4048,7 @@
     },
     "pork-steak": {
      "grade": "A-",
-     "notes": "Cut from the 20 lb Japanese-breed pork shoulder, which is just like the wildest meat cut I have ever had. Harder to cut than expected, so pretty variable. Not totally sure if the fat is supposed to be steak fat or brisket fat (melted or not); had some chewy spots, pulled at 185. But pretty great on the high end."
+     "notes": "Cut from the 20 lb Japanese break pork shoulder (Snake River Farms Kurobuta), which is just like the wildest meat cut I have ever had. Harder to cut than expected, so pretty variable. Not totally sure if the fat is supposed to be steak fat or brisket fat (melted or not); had some chewy spots, pulled at 185. But pretty great on the high end."
     },
     "scalloped-potatoes": {
      "grade": "B+",
@@ -4088,13 +4090,14 @@
     "pulled-pork--nc-vinegar",
     "brisket",
     "pork-ribs--rendezvous",
-    "sausage"
+    "sausage",
+    "cole-slaw"
    ],
    "note": "Two obstacles: I set the oven to hold overnight at 160 and woke up to the meats in the high 130s, so we were racing a bit to make dinner time. And I melted the hub of my main set of smoker thermometers about halfway through. Brisket and pork both cooled off more than I'd like at serving time.",
    "items": {
     "pulled-pork--nc-vinegar": {
      "grade": "A+",
-     "notes": "The giant Japanese-breed pork shoulder (minus the pork steaks I cut out). Wound up with so much pork that I panicked and didn't chop it up like I usually want it, and there was so much that it was still a little dry even after pouring like a whole bottle of sauce on.\n\nEven so, that with some cole slaw and chopped-up pork skin on a sandwich was pretty unbelievable. My other eaters all preferred the brisket, though."
+     "notes": "The giant Japanese break pork shoulder (Snake River Farms Kurobuta, minus the pork steaks I cut out). Wound up with so much pork that I panicked and didn't chop it up like I usually want it, and there was so much that it was still a little dry even after pouring like a whole bottle of sauce on.\n\nEven so, that with some cole slaw and chopped-up pork skin on a sandwich was pretty unbelievable. My other eaters all preferred the brisket, though."
     },
     "brisket": {
      "grade": "A",
@@ -4106,7 +4109,8 @@
     },
     "sausage": {
      "notes": "Continues to be inconsistently spicy and inconsistently ground; found a piece of bone in there today, that's not good. But I keep being hard on myself thinking about it, and then when I eat it, it's still really good."
-    }
+    },
+    "cole-slaw": {}
    },
    "photos": [
     "IMG_0368.jpg",
