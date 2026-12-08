@@ -1566,6 +1566,14 @@
   {
    "id": "ribeye",
    "name": "Ribeye"
+  },
+  {
+   "id": "sage-rosemary",
+   "name": "Sage & rosemary"
+  },
+  {
+   "id": "honey-chipotle",
+   "name": "Honey chipotle"
   }
  ],
  "dishes": [
@@ -2509,6 +2517,22 @@
    "id": "sausage--indian",
    "base": "sausage",
    "angle": "indian",
+   "interest": null,
+   "notes": "",
+   "parked": false
+  },
+  {
+   "id": "turkey-breast--sage-rosemary",
+   "base": "turkey-breast",
+   "angle": "sage-rosemary",
+   "interest": null,
+   "notes": "",
+   "parked": false
+  },
+  {
+   "id": "turkey-breast--honey-chipotle",
+   "base": "turkey-breast",
+   "angle": "honey-chipotle",
    "interest": null,
    "notes": "",
    "parked": false
@@ -4341,7 +4365,12 @@
     "burgers"
    ],
    "note": "",
-   "items": {},
+   "items": {
+    "burgers": {
+     "grade": "A",
+     "notes": "Pretty great for just being a random thing to throw on for dinner while the brisket's cooking."
+    }
+   },
    "photos": [
     "IMG_1079.jpg"
    ],
@@ -4362,7 +4391,24 @@
     "pineapple"
    ],
    "note": "",
-   "items": {},
+   "items": {
+    "scalloped-potatoes": {
+     "grade": "A+",
+     "notes": "Incredible. Was a little worried they got so dark, but shouldn't have been. Cooked them in a pot in the cream for a few minutes first, mixed in some Monterey Jack, freeze-dried shallots and rosemary, and it was just fantastic."
+    },
+    "pork-ribs": {
+     "grade": "A",
+     "notes": "Great ribs. Too frozen to take the membranes off, and I should've done it anyway; crisping them up doesn't really solve anything if you foil wrap."
+    },
+    "pineapple": {
+     "grade": "A-",
+     "notes": "Same as ever, maybe a little too much time wrapped up, texture-wise."
+    },
+    "brisket": {
+     "grade": "B+",
+     "notes": "Distressingly mediocre given that everything went according to plan. Got a little too dried out/crispy on the edges and way too dried out on the interior. My best theory is that the mid-cook overnight hold should never go as high as the 170 I held it at. Still nothing wrong with some brisket, but I really thought I nailed this one at every stage and it was pretty weak."
+    }
+   },
    "photos": [
     "IMG_1082.jpg",
     "IMG_1083.jpg",
@@ -4406,11 +4452,29 @@
    "date": "2026-11-26",
    "dishes": [
     "cauliflower",
-    "turkey-breast",
-    "brisket-cornbread"
+    "brisket-cornbread",
+    "turkey-breast--sage-rosemary",
+    "turkey-breast--honey-chipotle"
    ],
    "note": "",
-   "items": {},
+   "items": {
+    "turkey-breast--sage-rosemary": {
+     "grade": "A-",
+     "notes": "Got some monster turkey breasts and they're just harder to not dry out."
+    },
+    "turkey-breast--honey-chipotle": {
+     "grade": "B+",
+     "notes": "I don't really love honey chipotle but thought it would be a crowd pleaser; nobody really cared, so probably a waste."
+    },
+    "brisket-cornbread": {
+     "grade": "A+",
+     "notes": "Jalapeño brisket cornbread muffins. Unbelievable. (Got an A- vote at the table, but haters give me fuel.)"
+    },
+    "cauliflower": {
+     "grade": "A-",
+     "notes": "I think I fully nailed it on the first try, but I misunderstood and put a bunch more mustard sauce on at the end when it was supposed to be on the side. Probably deserved a B+, but I'm boosting myself because I'm annoyed that it was such a small issue."
+    }
+   },
    "photos": [
     "IMG_1111.jpg",
     "IMG_1113.jpg",
@@ -4418,7 +4482,8 @@
    ],
    "photoTags": {
     "IMG_1111.jpg": [
-     "turkey-breast"
+     "turkey-breast--sage-rosemary",
+     "turkey-breast--honey-chipotle"
     ],
     "IMG_1113.jpg": [
      "cauliflower"
