@@ -1536,10 +1536,6 @@
    "name": "Asian"
   },
   {
-   "id": "bbq-peanut",
-   "name": "BBQ peanut"
-  },
-  {
    "id": "classic-bbq",
    "name": "Classic BBQ"
   },
@@ -2406,9 +2402,9 @@
    "parked": false
   },
   {
-   "id": "pork-belly--bbq-peanut",
+   "id": "pork-belly--sweet-bbq",
    "base": "pork-belly",
-   "angle": "bbq-peanut",
+   "angle": "sweet-bbq",
    "interest": null,
    "notes": "",
    "parked": false
@@ -2425,14 +2421,6 @@
    "id": "pork-belly--classic-bbq",
    "base": "pork-belly",
    "angle": "classic-bbq",
-   "interest": null,
-   "notes": "",
-   "parked": false
-  },
-  {
-   "id": "pork-belly--sweet-bbq",
-   "base": "pork-belly",
-   "angle": "sweet-bbq",
    "interest": null,
    "notes": "",
    "parked": false
@@ -2832,14 +2820,15 @@
    "id": "s-2024-09-14",
    "date": "2024-09-14",
    "dishes": [
-    "chicken--lemon-pepper",
+    "chicken--alabama-white",
     "pork-belly--asian",
-    "pork-belly--bbq-peanut",
-    "sliced-pork-belly"
+    "pork-belly--sweet-bbq",
+    "sliced-pork-belly",
+    "sausage"
    ],
    "note": "Birthday lunch with family; made everyone rank everything.",
    "items": {
-    "chicken--lemon-pepper": {
+    "chicken--alabama-white": {
      "grade": "A",
      "notes": "Super strong. One verdict: it tasted too much like fake lemon juice, hard to keep it hot. Left the legs and wings out from pulling which people liked"
     },
@@ -2847,14 +2836,15 @@
      "grade": "A-",
      "notes": "Did an Asian version and a “BBQ peanuts spice” version, both awesome from a tenderness perspective but not quite right sauce wise"
     },
-    "pork-belly--bbq-peanut": {
+    "pork-belly--sweet-bbq": {
      "grade": "A-",
      "notes": "Did an Asian version and a “BBQ peanuts spice” version, both awesome from a tenderness perspective but not quite right sauce wise"
     },
     "sliced-pork-belly": {
      "grade": "C+",
      "notes": "Didn’t quite get things as crispy as I wanted and probably could’ve gone a little longer. Edible but didn’t feel bad throwing out the extras"
-    }
+    },
+    "sausage": {}
    },
    "photos": [
     "IMG_4166.jpg",
@@ -2866,21 +2856,20 @@
    ],
    "photoTags": {
     "IMG_4166.jpg": [
-     "pork-belly--asian",
-     "pork-belly--bbq-peanut"
+     "pork-belly--sweet-bbq"
     ],
     "IMG_4167.jpg": [
-     "chicken--lemon-pepper"
+     "chicken--alabama-white"
     ],
     "IMG_4168.jpg": [
      "pork-belly--asian",
-     "pork-belly--bbq-peanut",
-     "chicken--lemon-pepper"
+     "chicken--alabama-white",
+     "sausage"
     ],
     "IMG_4169.jpg": [
      "pork-belly--asian",
-     "pork-belly--bbq-peanut",
-     "chicken--lemon-pepper"
+     "chicken--alabama-white",
+     "sausage"
     ],
     "IMG_4170.jpg": [
      "sliced-pork-belly"
