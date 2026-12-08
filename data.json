@@ -2587,7 +2587,8 @@
    "dishes": [
     "pulled-pork",
     "pork-ribs",
-    "beef-ribs"
+    "beef-ribs",
+    "mac-and-cheese"
    ],
    "note": "First real barbecue, with friends.",
    "items": {
@@ -2602,10 +2603,20 @@
     "beef-ribs": {
      "grade": "B-",
      "notes": "Burned on the edges, didn’t fully render"
-    }
+    },
+    "mac-and-cheese": {}
    },
-   "photos": [],
-   "photoTags": {}
+   "photos": [
+    "SLACK_2024-06-01.jpg"
+   ],
+   "photoTags": {
+    "SLACK_2024-06-01.jpg": [
+     "pulled-pork",
+     "pork-ribs",
+     "beef-ribs",
+     "mac-and-cheese"
+    ]
+   }
   },
   {
    "id": "s-2024-06-22",
