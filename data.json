@@ -3915,7 +3915,7 @@
    "dishes": [
     "cevapi",
     "sausage",
-    "pineapple"
+    "pineapple--brown-sugar-cinnamon"
    ],
    "note": "",
    "items": {
@@ -3927,7 +3927,7 @@
      "grade": "A-",
      "notes": "Good solid stuff today, but still figuring out the Balkan-Texan fusion. Made fake kajmak and added some Valentina's, on a naan."
     },
-    "pineapple": {
+    "pineapple--brown-sugar-cinnamon": {
      "grade": "A+",
      "notes": "Really got this down."
     }
@@ -3939,7 +3939,7 @@
    ],
    "photoTags": {
     "IMG_0143.jpg": [
-     "pineapple"
+     "pineapple--brown-sugar-cinnamon"
     ],
     "IMG_0144.jpg": [
      "sausage"
@@ -4388,7 +4388,7 @@
     "pork-ribs",
     "sausage",
     "scalloped-potatoes",
-    "pineapple"
+    "pineapple--brown-sugar-cinnamon"
    ],
    "note": "",
    "items": {
@@ -4400,7 +4400,7 @@
      "grade": "A",
      "notes": "Great ribs. Too frozen to take the membranes off, and I should've done it anyway; crisping them up doesn't really solve anything if you foil wrap."
     },
-    "pineapple": {
+    "pineapple--brown-sugar-cinnamon": {
      "grade": "A-",
      "notes": "Same as ever, maybe a little too much time wrapped up, texture-wise."
     },
@@ -4426,7 +4426,7 @@
      "sausage"
     ],
     "IMG_1086.jpg": [
-     "pineapple"
+     "pineapple--brown-sugar-cinnamon"
     ]
    }
   },
