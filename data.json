@@ -1574,6 +1574,10 @@
   {
    "id": "honey-chipotle",
    "name": "Honey chipotle"
+  },
+  {
+   "id": "blue-october",
+   "name": "Blue October"
   }
  ],
  "dishes": [
@@ -2544,6 +2548,14 @@
    "interest": null,
    "notes": "",
    "parked": false
+  },
+  {
+   "id": "croissant--blue-october",
+   "base": "croissant",
+   "angle": "blue-october",
+   "interest": null,
+   "notes": "",
+   "parked": false
   }
  ],
  "log": [
@@ -3470,6 +3482,17 @@
    }
   },
   {
+   "id": "s-2025-06-13",
+   "date": "2025-06-13",
+   "dishes": [],
+   "note": "Smoker biscuit test. Not a cook per se, no dishes logged.",
+   "items": {},
+   "photos": [
+    "IMG_5595.jpg"
+   ],
+   "photoTags": {}
+  },
+  {
    "id": "s-2025-06-15",
    "date": "2025-06-15",
    "dishes": [
@@ -3580,6 +3603,27 @@
     ],
     "IMG_5743.jpg": [
      "brisket"
+    ]
+   }
+  },
+  {
+   "id": "s-2025-08-17",
+   "date": "2025-08-17",
+   "dishes": [
+    "croissant--blue-october"
+   ],
+   "note": "",
+   "items": {
+    "croissant--blue-october": {
+     "notes": "Brisket breakfast sandwich, my take on the Blue October from Burnt Bean."
+    }
+   },
+   "photos": [
+    "IMG_5908.jpg"
+   ],
+   "photoTags": {
+    "IMG_5908.jpg": [
+     "croissant--blue-october"
     ]
    }
   },

@@ -280,14 +280,15 @@
       let hits = new Set(typed.filter((id) => !q || [dishName(st.idx.dishes[id]), (s.items || {})[id]?.notes].join(" ").toLowerCase().includes(q)));
       // A match only in the day note counts the whole day.
       if (q && !hits.size && (s.note || "").toLowerCase().includes(q)) hits = new Set(typed);
-      if (day || hits.size || (!q && j.type === "All")) days.push({ s, hits });
+      const noteOnly = q && j.type === "All" && !s.dishes.length && (s.note || "").toLowerCase().includes(q);
+      if (day || hits.size || noteOnly || (!q && j.type === "All")) days.push({ s, hits });
     }
     const filtered = !day && !!(q || j.type !== "All");
     const years = [...new Set(days.map((x) => x.s.date.slice(0, 4)))];
     const nPhotos = days.reduce((t, x) => t + (x.s.photos || []).length, 0);
     const sub = day
       ? `<a href="#/journal">← All cook days</a>`
-      : `${plural(days.length, "cook day")} · ${plural(days.reduce((t, x) => t + (filtered ? x.hits.size : x.s.dishes.length), 0), "dish", "dishes")} · ${plural(nPhotos, "photo")}`;
+      : `${plural(days.filter((x) => x.s.dishes.length).length, "cook day")} · ${plural(days.reduce((t, x) => t + (filtered ? x.hits.size : x.s.dishes.length), 0), "dish", "dishes")} · ${plural(nPhotos, "photo")}`;
     main(`${pagehead("Journal", sub)}
       ${day ? "" : `<div class="toolbar">
         <input type="search" placeholder="Search dishes and notes" data-j="q" value="${esc(j.q)}" class="grow">
@@ -302,14 +303,14 @@
     const n = (s.photos || []).length;
     return `<article class="card day">
       <header class="dayhead"><a href="${href.day(s.date)}">${fmt(s.date, { weekday: "long", month: "long", day: "numeric", ...(withYear ? { year: "numeric" } : {}) })}</a>
-        <span class="muted">${plural(s.dishes.length, "dish", "dishes")}${n ? ` · ${plural(n, "photo")}` : ""}</span></header>
+        <span class="muted">${[s.dishes.length ? plural(s.dishes.length, "dish", "dishes") : "", n ? plural(n, "photo") : ""].filter(Boolean).join(" · ")}</span></header>
       ${stripHTML(s)}
       ${s.note ? `<p class="daynote">${esc(s.note)}</p>` : ""}
       <ul class="plates">${s.dishes.map((id) => {
         const d = st.idx.dishes[id], it = (s.items || {})[id] || {};
         return `<li class="${hits && !hits.has(id) ? "dim" : ""}">${gradeHTML(it.grade)}<div>
           <div class="dname">${d ? dishHTML(d) : esc(id)}</div>${it.notes ? `<p class="pnotes">${esc(it.notes)}</p>` : ""}</div></li>`;
-      }).join("") || `<li class="muted">No dishes logged.</li>`}</ul>
+      }).join("")}</ul>
     </article>`;
   }
 
