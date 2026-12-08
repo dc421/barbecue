@@ -2764,9 +2764,13 @@
     }
    },
    "photos": [
+    "IMG_3762.jpg",
     "IMG_3764.jpg"
    ],
    "photoTags": {
+    "IMG_3762.jpg": [
+     "brisket"
+    ],
     "IMG_3764.jpg": [
      "brisket",
      "burnt-ends"
@@ -2943,6 +2947,7 @@
     }
    },
    "photos": [
+    "IMG_4302.jpg",
     "IMG_4305.jpg",
     "IMG_4306.jpg",
     "IMG_4307.jpg",
@@ -2950,6 +2955,9 @@
     "IMG_6861.jpg"
    ],
    "photoTags": {
+    "IMG_4302.jpg": [
+     "pork-ribs"
+    ],
     "IMG_4305.jpg": [
      "brisket"
     ],
@@ -2968,11 +2976,12 @@
    }
   },
   {
-   "id": "s-2024-10-27",
-   "date": "2024-10-27",
+   "id": "s-2024-10-26",
+   "date": "2024-10-26",
    "dishes": [
     "pulled-pork",
-    "beef-ribs"
+    "beef-ribs",
+    "sausage"
    ],
    "note": "Pre-baby dinner with friends.",
    "items": {
@@ -2983,10 +2992,22 @@
     "beef-ribs": {
      "grade": "A-",
      "notes": "Undercooked just a hair and trimmed mediocre (left on too much fat in places) but some great pieces and A+ bark. First cold and windy day played havoc with my ability to keep fire up later in the day and I didn’t check the meat temps enough places before I called it done"
-    }
+    },
+    "sausage": {}
    },
-   "photos": [],
-   "photoTags": {}
+   "photos": [
+    "IMG_4417.jpg",
+    "IMG_4418.jpg"
+   ],
+   "photoTags": {
+    "IMG_4417.jpg": [
+     "pulled-pork"
+    ],
+    "IMG_4418.jpg": [
+     "beef-ribs",
+     "sausage"
+    ]
+   }
   },
   {
    "id": "s-2024-11-16",
@@ -3222,7 +3243,8 @@
    "photos": [
     "IMG_5003.jpg",
     "IMG_5004.jpg",
-    "IMG_5005.jpg"
+    "IMG_5005.jpg",
+    "IMG_5008.jpg"
    ],
    "photoTags": {
     "IMG_5003.jpg": [
@@ -3232,6 +3254,9 @@
      "chicken--tandoori"
     ],
     "IMG_5005.jpg": [
+     "chicken--tandoori"
+    ],
+    "IMG_5008.jpg": [
      "chicken--tandoori"
     ]
    }
