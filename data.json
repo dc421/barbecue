@@ -1350,6 +1350,22 @@
    "notes": ""
   },
   {
+   "id": "drumsticks",
+   "name": "Drumsticks",
+   "type": "Meat",
+   "proteins": [
+    "chicken"
+   ],
+   "interest": 4,
+   "smokeHrs": null,
+   "hours": null,
+   "overnight": false,
+   "prepDays": null,
+   "smoker": true,
+   "leftoversOf": "",
+   "notes": ""
+  },
+  {
    "id": "salami",
    "name": "Salami",
    "type": "Meat",
@@ -2318,6 +2334,14 @@
    "parked": false
   },
   {
+   "id": "drumsticks--lemon-pepper",
+   "base": "drumsticks",
+   "angle": "lemon-pepper",
+   "interest": null,
+   "notes": "",
+   "parked": false
+  },
+  {
    "id": "chicken--szechuan",
    "base": "chicken",
    "angle": "szechuan",
@@ -3278,14 +3302,14 @@
    "id": "s-2025-03-07",
    "date": "2025-03-07",
    "dishes": [
-    "chicken",
+    "drumsticks--lemon-pepper",
     "chicken--szechuan",
     "chicken--lemon-pepper",
     "peaches"
    ],
    "note": "Big group. Like 35° and super windy, had a really hard time getting the temp to even 250.",
    "items": {
-    "chicken": {
+    "drumsticks--lemon-pepper": {
      "grade": "B+",
      "notes": "Did some drumsticks by themselves and way overcooked them on the top rack, came out mushy, B+.\n\nWeird accidental cold smoke didn’t really help things."
     },
@@ -3312,12 +3336,9 @@
      "peaches"
     ],
     "IMG_5025.jpg": [
-     "chicken",
-     "chicken--szechuan",
-     "chicken--lemon-pepper"
+     "drumsticks--lemon-pepper"
     ],
     "IMG_5026.jpg": [
-     "chicken",
      "chicken--szechuan",
      "chicken--lemon-pepper"
     ]
