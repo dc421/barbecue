@@ -3845,10 +3845,25 @@
    "id": "s-2026-03-29",
    "date": "2026-03-29",
    "dishes": [
-    "cevapi"
+    "cevapi",
+    "sausage",
+    "pineapple"
    ],
    "note": "",
-   "items": {},
+   "items": {
+    "sausage": {
+     "grade": "A",
+     "notes": "Too spicy for other people apparently, but also a little dry and a little understuffed."
+    },
+    "cevapi": {
+     "grade": "A-",
+     "notes": "Good solid stuff today, but still figuring out the Balkan-Texan fusion. Made fake kajmak and added some Valentina's, on a naan."
+    },
+    "pineapple": {
+     "grade": "A+",
+     "notes": "Really got this down."
+    }
+   },
    "photos": [
     "IMG_0143.jpg",
     "IMG_0144.jpg",
@@ -3856,10 +3871,10 @@
    ],
    "photoTags": {
     "IMG_0143.jpg": [
-     "cevapi"
+     "pineapple"
     ],
     "IMG_0144.jpg": [
-     "cevapi"
+     "sausage"
     ],
     "IMG_0145.jpg": [
      "cevapi"
