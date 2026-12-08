@@ -2883,13 +2883,13 @@
    "id": "s-2024-09-28",
    "date": "2024-09-28",
    "dishes": [
-    "chicken",
+    "chicken--alabama-white",
     "whole-turkey",
     "texas-twinkies"
    ],
    "note": "Was making chicken, then friends were coming over, then more friends, so got more stuff.",
    "items": {
-    "chicken": {
+    "chicken--alabama-white": {
      "grade": "A",
      "notes": "Just keeps getting cold too fast. Still not quite the crispy skin I want"
     },
@@ -2920,7 +2920,7 @@
      "whole-turkey"
     ],
     "IMG_4268.jpg": [
-     "chicken"
+     "chicken--alabama-white"
     ],
     "IMG_4269.jpg": [
      "whole-turkey"
