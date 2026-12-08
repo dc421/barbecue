@@ -3470,7 +3470,8 @@
     "pulled-pork",
     "chicken--tandoori",
     "beef-ribs",
-    "loaded-baked-potato-salad"
+    "loaded-baked-potato-salad",
+    "sausage"
    ],
    "note": "Big Memorial Day barbecue. A friend made some smoked corn stuff too. I misunderstood how hot the Cambro would keep things and the non-pork stuff got cold.",
    "items": {
@@ -3489,7 +3490,8 @@
     "loaded-baked-potato-salad": {
      "grade": "A+",
      "notes": "It’s so good. Burned the bacon a little bit, didn’t matter. Probably not worth peeling potatoes ahead of time because smoking gives them essentially a new peel"
-    }
+    },
+    "sausage": {}
    },
    "photos": [
     "IMG_5502.jpg",
@@ -3498,7 +3500,8 @@
    "photoTags": {
     "IMG_5502.jpg": [
      "chicken--tandoori",
-     "beef-ribs"
+     "beef-ribs",
+     "sausage"
     ],
     "IMG_5503.jpg": [
      "pulled-pork",
