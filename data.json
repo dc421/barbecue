@@ -1574,6 +1574,10 @@
   {
    "id": "blue-october",
    "name": "Blue October"
+  },
+  {
+   "id": "steak-and-cheese",
+   "name": "Steak & cheese"
   }
  ],
  "dishes": [
@@ -2544,6 +2548,14 @@
    "interest": null,
    "notes": "",
    "parked": false
+  },
+  {
+   "id": "sandwich--steak-and-cheese",
+   "base": "sandwich",
+   "angle": "steak-and-cheese",
+   "interest": null,
+   "notes": "",
+   "parked": false
   }
  ],
  "log": [
@@ -3047,10 +3059,12 @@
    "id": "s-2024-11-20",
    "date": "2024-11-20",
    "dishes": [
-    "sandwich"
+    "sandwich--steak-and-cheese"
    ],
    "note": "",
-   "items": {},
+   "items": {
+    "sandwich--steak-and-cheese": {}
+   },
    "photos": [],
    "photoTags": {}
   },
