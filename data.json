@@ -4097,10 +4097,32 @@
    "id": "s-2026-07-04",
    "date": "2026-07-04",
    "dishes": [
-    "beef-ribs"
+    "flat-iron",
+    "bacon-ribs",
+    "beef-ribs--szechuan",
+    "turkey-breast",
+    "sausage"
    ],
    "note": "",
-   "items": {},
+   "items": {
+    "beef-ribs--szechuan": {
+     "grade": "A-",
+     "notes": "Huge fat band I couldn't trim out. The Szechuan didn't come through that hard, but the cook was great."
+    },
+    "bacon-ribs": {
+     "grade": "A",
+     "notes": "Too hot and fast by accident: burned the outside in the first smoke and scraped it off. Still awfully good. Probably worth mixing a little ACV in with the maple syrup next time."
+    },
+    "turkey-breast": {
+     "grade": "A",
+     "notes": "Overcooked it a bit but it didn't matter, still really good."
+    },
+    "flat-iron": {
+     "grade": "A-",
+     "notes": "Cooked too hot and fast by accident and it shredded completely. Still pretty awesome, but not really what I was aiming for. A couple stray unrendered sinew chunks, don't love that."
+    },
+    "sausage": {}
+   },
    "photos": [
     "IMG_0468.jpg",
     "IMG_0469.jpg",
@@ -4110,33 +4132,24 @@
    ],
    "photoTags": {
     "IMG_0468.jpg": [
-     "beef-ribs"
+     "bacon-ribs",
+     "turkey-breast",
+     "sausage"
     ],
     "IMG_0469.jpg": [
-     "beef-ribs"
+     "beef-ribs--szechuan"
     ],
     "IMG_0470.jpg": [
-     "beef-ribs"
+     "flat-iron"
     ],
     "IMG_0471.jpg": [
-     "beef-ribs"
+     "turkey-breast"
     ],
     "IMG_0472.jpg": [
-     "beef-ribs"
+     "sausage",
+     "bacon-ribs"
     ]
    }
-  },
-  {
-   "id": "s-2026-07-05",
-   "date": "2026-07-05",
-   "dishes": [
-    "flat-iron",
-    "bacon-ribs"
-   ],
-   "note": "",
-   "items": {},
-   "photos": [],
-   "photoTags": {}
   },
   {
    "id": "s-2026-08-06",
