@@ -3588,11 +3588,23 @@
    "date": "2025-08-23",
    "dishes": [
     "pork-hash-and-rice",
-    "chicken"
+    "chicken",
+    "pineapple--brown-sugar-cinnamon"
    ],
    "note": "",
    "items": {
-    "chicken": {}
+    "chicken": {
+     "grade": "A",
+     "notes": "Burned it pretty good when I tried to finish on the cowboy grill, still pretty great though."
+    },
+    "pork-hash-and-rice": {
+     "grade": "A",
+     "notes": "SC pork hash. Really strong for a first try."
+    },
+    "pineapple--brown-sugar-cinnamon": {
+     "grade": "B+",
+     "notes": "Mesquite is a little strong for pineapple. I kind of undertrimmed it; it gets weird and dry on the edges if you let it. But still hard to be mad about hot pineapple."
+    }
    },
    "photos": [
     "IMG_5916.jpg",
