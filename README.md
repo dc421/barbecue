@@ -1,4 +1,4 @@
-# Smoke Queue
+# BBQ
 
 A small static site that ranks what to cook next.
 

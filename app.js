@@ -1,4 +1,4 @@
-/* Smoke Queue — app logic. Data lives in data.json in the GitHub repo; edits are kept as a local
+/* BBQ — app logic. Data lives in data.json in the GitHub repo; edits are kept as a local
    draft until you press "Save to GitHub", which commits data.json through the GitHub API.
    Views are hash routes: #/ (up next), #/journal, #/dishes, #/dish/<base>[?angle=], #/angle/<angle>[?base=],
    #/log, #/catalog, #/settings. */
