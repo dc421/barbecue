@@ -28,22 +28,20 @@
   .caps { font-family: var(--display); text-transform: uppercase; letter-spacing: .14em; font-size: 13px; color: var(--muted); }
 
   /* header */
-  header.site { position: sticky; top: 0; z-index: 10; background: var(--bg); }
-  header.site .wrap { display: flex; align-items: baseline; gap: 18px; flex-wrap: wrap; border-bottom: 3px solid var(--ink); padding-top: 16px; padding-bottom: 10px; }
-  .top { display: contents; }
-  .brand { text-decoration: none; order: 0; }
-  .brand h1 { font: 700 38px/1 var(--display); margin: 0; letter-spacing: .04em; }
-  .status { order: 2; margin-left: auto; display: flex; gap: 8px; align-items: center; font-size: 12px; }
+  header.site { position: sticky; top: 0; z-index: 10; background: var(--bg); border-bottom: 3px solid var(--ink); }
+  header.site .wrap { display: flex; align-items: center; gap: 8px 22px; flex-wrap: wrap; padding-top: 14px; padding-bottom: 12px; }
+  .brand { text-decoration: none; }
+  .brand h1 { font: 700 34px/1 var(--display); margin: 0; letter-spacing: .04em; }
+  nav#nav { display: flex; gap: 18px; }
+  nav#nav a { text-decoration: none; color: var(--ink); font: 500 15px/1 var(--display); text-transform: uppercase; letter-spacing: .12em; padding: 6px 0; }
+  nav#nav a:hover, nav#nav a.on, .tools a:hover, .tools a.on { color: var(--ember); }
+  .tools { margin-left: auto; display: flex; gap: 14px; }
+  .tools a { text-decoration: none; color: var(--muted); font: 500 12px/1 var(--display); text-transform: uppercase; letter-spacing: .12em; padding: 6px 0; }
+  .status { display: flex; gap: 8px; align-items: center; font-size: 12px; }
+  .status:empty { display: none; }
   .pill { font-size: 12px; padding: 3px 10px; border-radius: 99px; border: 1px solid var(--line); color: var(--muted); text-decoration: none; }
   .pill.ok::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: #6fbf73; margin-right: 6px; vertical-align: 1px; }
   .dirty { color: var(--ember); font-weight: 600; font-size: 13px; }
-  nav#nav { order: 1; display: flex; gap: 16px; overflow-x: auto; scrollbar-width: none; }
-  nav#nav::-webkit-scrollbar { display: none; }
-  nav#nav a { flex: none; text-decoration: none; color: var(--ink); font: 500 15px/1 var(--display); text-transform: uppercase; letter-spacing: .12em; padding: 6px 0; }
-  nav#nav a:hover, nav#nav a.on { color: var(--ember); }
-  nav#nav .edit { margin-left: 10px; }
-  nav#nav .edit, nav#nav .edit ~ a { color: var(--muted); font-size: 13px; }
-  nav#nav .edit.on, nav#nav .edit ~ a.on { color: var(--ember); }
 
   main { padding: 24px 0 140px; }
   .pagehead { display: flex; gap: 16px; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; margin-bottom: 18px; }
@@ -249,10 +247,12 @@
   .toast.show { opacity: 1; }
 
   @media (max-width: 640px) {
-    header.site .wrap { gap: 10px 16px; padding-top: 14px; }
-    .brand h1 { font-size: 34px; }
-    nav#nav { order: 3; width: 100%; gap: 18px; }
-    main { padding-top: 18px; }
+    header.site { position: static; }
+    header.site .wrap { gap: 6px 14px; padding-top: 12px; padding-bottom: 10px; }
+    .brand h1 { font-size: 30px; }
+    nav#nav { order: 3; width: 100%; gap: 22px; }
+    .pill:not(.ok) { display: none; }
+    main { padding-top: 20px; }
     .pagehead h2 { font-size: 28px; }
     .qhero { height: 240px; margin: 0 -18px 22px; border-radius: 0; }
     .qhero .name { font-size: 24px; }
@@ -277,18 +277,18 @@
 <body>
 <header class="site">
   <div class="wrap">
-    <div class="top">
-      <a class="brand" href="#/"><h1>BBQ</h1></a>
-      <div class="status" id="status"></div>
-    </div>
+    <a class="brand" href="#/"><h1>BBQ</h1></a>
     <nav id="nav">
       <a href="#/" data-nav="pick" class="on">Up next</a>
       <a href="#/journal" data-nav="journal">Journal</a>
       <a href="#/dishes" data-nav="dishes">Dishes</a>
-      <a href="#/log" data-nav="log" class="edit">Log</a>
+    </nav>
+    <nav class="tools">
+      <a href="#/log" data-nav="log">Log</a>
       <a href="#/catalog" data-nav="catalog">Catalog</a>
       <a href="#/settings" data-nav="settings">Settings</a>
     </nav>
+    <div class="status" id="status"></div>
   </div>
 </header>
 <main class="wrap" id="main"></main>

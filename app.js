@@ -200,7 +200,7 @@
   function render() {
     st.route = parseRoute();
     const nav = NAV_OF[st.route.view] || st.route.view;
-    document.querySelectorAll("#nav a").forEach((a) => a.classList.toggle("on", a.dataset.nav === nav));
+    document.querySelectorAll("header.site a[data-nav]").forEach((a) => a.classList.toggle("on", a.dataset.nav === nav));
     VIEWS[st.route.view]();
     renderTray(); renderStatus();
   }
