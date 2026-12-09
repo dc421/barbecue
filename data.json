@@ -4482,8 +4482,10 @@
    },
    "photos": [
     "IMG_0909.jpg",
-    "IMG_0910.jpg",
-    "IMG_0913.jpg",
+    "IMG_0910-L.jpg",
+    "IMG_0910-R.jpg",
+    "IMG_0913-L.jpg",
+    "IMG_0913-R.jpg",
     "IMG_0914.jpg"
    ],
    "photoTags": {
@@ -4491,12 +4493,16 @@
      "steak--filet",
      "steak--ribeye"
     ],
-    "IMG_0910.jpg": [
-     "sausage--indian",
+    "IMG_0910-L.jpg": [
+     "sausage--indian"
+    ],
+    "IMG_0910-R.jpg": [
      "sausage"
     ],
-    "IMG_0913.jpg": [
-     "sausage--indian",
+    "IMG_0913-L.jpg": [
+     "sausage--indian"
+    ],
+    "IMG_0913-R.jpg": [
      "sausage"
     ],
     "IMG_0914.jpg": [
