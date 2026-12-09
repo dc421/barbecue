@@ -98,7 +98,10 @@
     const t = $("#toast"); t.textContent = msg; t.classList.add("show");
     clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove("show"), 2200);
   }
-  function markDirty() { st.dirty = true; reindex(); ls.set("sq.draft", st.data); renderStatus(); }
+  // A draft remembers which copy of data.json it was made from, so a draft made on an older copy
+  // can never hide days added to the repo since.
+  const fingerprint = (d) => { const x = JSON.stringify(d); let h = 5381; for (let i = 0; i < x.length; i++) h = (h * 33 + x.charCodeAt(i)) | 0; return x.length + ":" + h; };
+  function markDirty() { st.dirty = true; reindex(); ls.set("sq.draft", { base: st.base, data: st.data }); renderStatus(); }
 
   // ---------- GitHub I/O ----------
   const b64enc = (str) => { const bytes = new TextEncoder().encode(str); let bin = ""; bytes.forEach((b) => (bin += String.fromCharCode(b))); return btoa(bin); };
@@ -135,7 +138,7 @@
         message: `Update data (${todayISO()})`, branch: c.branch, sha: cur.sha,
         content: b64enc(JSON.stringify(st.data, null, 1) + "\n"),
       });
-      st.sha = j.content.sha; st.dirty = false; ls.del("sq.draft");
+      st.sha = j.content.sha; st.base = fingerprint(st.data); st.dirty = false; ls.del("sq.draft");
       toast("Saved to GitHub");
     } catch (e) { toast(e.message); }
     renderStatus();
@@ -693,11 +696,21 @@
   async function init() {
     $("#main").innerHTML = `<div class="empty">Loading…</div>`;
     const draft = ls.get("sq.draft");
-    try {
-      if (draft) { st.data = draft; st.dirty = true; }
-      else { st.data = await loadRemote(); st.dirty = false; }
-    } catch (e) {
-      $("#main").innerHTML = `<div class="empty">${esc(e.message)}</div>`; renderStatus(); return;
+    let remote;
+    try { remote = await loadRemote(); }
+    catch (e) {
+      // Offline: fall back to the draft if there is one.
+      if (!draft?.data) { $("#main").innerHTML = `<div class="empty">${esc(e.message)}</div>`; renderStatus(); return; }
+    }
+    st.dirty = false;
+    if (remote) { st.data = remote; st.base = fingerprint(remote); }
+    if (draft) {
+      if (draft.data && (!remote || draft.base === st.base)) { st.data = draft.data; st.base = draft.base; st.dirty = true; }
+      else {
+        // Made on an older copy (or by an older version of the app): keep a backup, don't let it win.
+        ls.set("sq.draft.stale", draft); ls.del("sq.draft");
+        toast("Unsaved edits were from an older copy of the log; dropped them");
+      }
     }
     reindex(); render();
   }
