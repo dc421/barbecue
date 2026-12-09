@@ -190,6 +190,7 @@
   }
   const NAV_OF = { dish: "dishes", angle: "dishes" };
 
+  document.addEventListener("toggle", (e) => { if (e.target.matches?.("[data-filters]")) st.filtersOpen = e.target.open; }, true);
   // ---------- render ----------
   function renderStatus() {
     const c = cfg(), el = $("#status");
@@ -225,39 +226,52 @@
   }
   function renderPick() {
     const f = st.f, rows = scored();
-    const max = Math.max(1, ...rows.map((r) => r.score));
     const dimWord = { dish: "made it", base: "same base", angle: "same angle", protein: "same protein" };
-    main(`${pagehead("Up next", "Ranked by interest × freshness. Tap a name to see every time you've cooked it; tap the number to add it to a cook.")}
-      <div class="toolbar">
-        <input type="search" placeholder="Search dishes" data-f="q" value="${esc(f.q)}" class="grow">
-        <label class="field">Cooking on <input type="date" data-f="asOf" value="${f.asOf}"></label>
-      </div>
-      <div class="toolbar">
-        ${chips(["All", ...TYPES], f.type, "data-type")}
-        <span class="spacer"></span>
-        <label class="field">Max hrs <input type="number" min="0" step="0.5" data-f="maxHours" value="${f.maxHours}" class="num"></label>
-        <label class="check"><input type="checkbox" data-f="hideOvernight" ${f.hideOvernight ? "checked" : ""}> No overnight</label>
-        <label class="check"><input type="checkbox" data-f="showParked" ${f.showParked ? "checked" : ""}> Show parked</label>
-      </div>
-      <ol class="queue">${rows.map((r, i) => {
-        const b = st.idx.bases[r.d.base] || {}, sel = st.selected.has(r.d.id);
-        const mine = st.cooks.dish[r.d.id] || [], bs = summarize(st.cooks.base[r.d.base]);
-        const lastGrade = mine.find((e) => e.it.grade)?.it.grade;
-        const facts = [b.type, b.hours != null ? `${b.hours}h` : null, b.overnight ? "overnight" : null, b.smoker ? null : "no smoker"].filter(Boolean);
-        const last = r.lastAgo == null ? "never made" : r.lastAgo === 0 ? "made today" : `made ${ago(r.lastAgo)}`;
-        const why = r.reasons.slice(0, 3).map((x) => `<span>−${Math.round(x.hit * 100)}% ${dimWord[x.dim]}: ${esc(dishName(st.idx.dishes[x.dish]))}, ${x.ago}d</span>`).join("");
-        return `<li class="qrow ${sel ? "sel" : ""}" data-pick="${esc(r.d.id)}">
-          <button class="qsel" aria-label="${sel ? "Unselect" : "Select"}">${sel ? "✓" : i + 1}</button>
-          <a class="qthumb" href="${href.dish(r.d.base)}" tabindex="-1" aria-hidden="true">${coverHTML(bs, b.name || r.d.base)}</a>
+    const nFilters = [f.type !== "All", f.maxHours !== "", f.hideOvernight, f.showParked, f.asOf !== todayISO()].filter(Boolean).length;
+    const info = (r) => {
+      const b = st.idx.bases[r.d.base] || {}, mine = st.cooks.dish[r.d.id] || [];
+      const sm = summarize(mine), cover = sm.cover ? sm : summarize(st.cooks.base[r.d.base]);   // this angle's own photo first
+      const lastGrade = mine.find((e) => e.it.grade)?.it.grade;
+      const last = r.lastAgo == null ? "Never made" : r.lastAgo === 0 ? "Made today" : `${ago(r.lastAgo)}`;
+      const facts = [b.hours != null ? `${b.hours}h` : null, b.overnight ? "overnight" : null, b.smoker ? null : "no smoker"].filter(Boolean);
+      const meta = `<span>${last}</span>${mine.length ? `<a href="${href.dish(r.d.base, r.d.angle || "_")}">${plural(mine.length, "cook")}</a>` : ""}${facts.map((x) => `<span>${esc(x)}</span>`).join("")}`;
+      return { b, cover, lastGrade, meta, sel: st.selected.has(r.d.id) };
+    };
+    const [top, ...rest] = rows;
+    let hero = "";
+    if (top) {
+      const x = info(top);
+      hero = `<div class="qhero ${x.sel ? "sel" : ""}" data-pick="${esc(top.d.id)}">
+        <a class="img" href="${href.dish(top.d.base, top.d.angle)}" tabindex="-1" aria-hidden="true">${x.cover.cover ? `<img src="photos/${enc(x.cover.cover)}" alt="">` : `<span class="ph">${esc((x.b.name || "?")[0])}</span>`}</a>
+        <button class="qsel" aria-label="${x.sel ? "Unselect" : "Add to a cook"}">${x.sel ? "✓" : "+"}</button>
+        <div class="over"><div><div class="kicker">Top of the board</div><div class="dname">${dishHTML(top.d)}</div><div class="meta">${x.meta}</div></div>
+          ${x.lastGrade ? gradeHTML(x.lastGrade) : ""}</div></div>`;
+    }
+    main(`<div class="toolbar"><input type="search" placeholder="Search dishes" data-f="q" value="${esc(f.q)}" class="grow"></div>
+      <details class="filters" data-filters ${nFilters || st.filtersOpen ? "open" : ""}><summary>Filters${nFilters ? ` <b>${nFilters}</b>` : ""}</summary>
+        <div class="toolbar">${chips(["All", ...TYPES], f.type, "data-type")}</div>
+        <div class="toolbar">
+          <label class="field">Cooking on <input type="date" data-f="asOf" value="${f.asOf}"></label>
+          <label class="field">Max hrs <input type="number" min="0" step="0.5" data-f="maxHours" value="${f.maxHours}" class="num"></label>
+          <label class="check"><input type="checkbox" data-f="hideOvernight" ${f.hideOvernight ? "checked" : ""}> No overnight</label>
+          <label class="check"><input type="checkbox" data-f="showParked" ${f.showParked ? "checked" : ""}> Show parked</label>
+        </div></details>
+      ${hero}
+      ${rest.length ? `<div class="qhead caps"><span>Also on the board</span><span>Last grade</span></div>` : ""}
+      <ol class="queue">${rest.map((r, i) => {
+        const x = info(r);
+        const why = r.reasons.slice(0, 3).map((y) => `<span>−${Math.round(y.hit * 100)}% ${dimWord[y.dim]}: ${esc(dishName(st.idx.dishes[y.dish]))}, ${y.ago}d</span>`).join("");
+        return `<li class="qrow ${x.sel ? "sel" : ""}" data-pick="${esc(r.d.id)}">
+          <button class="qsel" aria-label="${x.sel ? "Unselect" : "Add to a cook"}">${x.sel ? "✓" : i + 2}</button>
+          <a class="qthumb" href="${href.dish(r.d.base, r.d.angle)}" tabindex="-1" aria-hidden="true">${coverHTML(x.cover, x.b.name || r.d.base)}</a>
           <div class="qmain">
-            <div class="dname">${dishHTML(r.d)}${r.d.parked ? ` <small class="muted">(parked)</small>` : ""}</div>
-            <div class="meta"><span>${last}</span>${lastGrade ? gradeHTML(lastGrade) : ""}${mine.length ? `<a href="${href.dish(r.d.base, r.d.angle)}">${plural(mine.length, "cook")}</a>` : ""}${facts.map((x) => `<span>${esc(x)}</span>`).join("")}</div>
+            <div class="qline"><div class="dname">${dishHTML(r.d)}${r.d.parked ? ` <small class="muted">(parked)</small>` : ""}</div><span class="lead"></span>${gradeHTML(x.lastGrade)}</div>
+            <div class="meta">${x.meta}</div>
             ${why ? `<div class="why">${why}</div>` : ""}
           </div>
-          <div class="score"><b>${r.score.toFixed(1)}</b><small>${Math.round(r.mult * 100)}% fresh</small>
-            <div class="bar"><i style="width:${(r.score / max) * 100}%"></i></div></div>
         </li>`;
-      }).join("") || `<div class="empty">Nothing matches those filters.</div>`}</ol>`);
+      }).join("")}</ol>
+      ${rows.length ? "" : `<div class="empty">Nothing matches those filters.</div>`}`);
   }
   function renderTray() {
     const t = $("#tray");
