@@ -4646,7 +4646,8 @@
    "photos": [
     "IMG_1111.jpg",
     "IMG_1113.jpg",
-    "IMG_1114.jpg"
+    "IMG_1114.jpg",
+    "SLACK_2026-11-26.jpg"
    ],
    "photoTags": {
     "IMG_1111.jpg": [
@@ -4657,6 +4658,9 @@
     ],
     "IMG_1114.jpg": [
      "brisket-cornbread"
+    ],
+    "SLACK_2026-11-26.jpg": [
+     "turkey-breast--sage-rosemary"
     ]
    }
   }
