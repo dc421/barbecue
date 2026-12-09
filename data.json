@@ -4365,10 +4365,15 @@
    "id": "s-2026-08-06",
    "date": "2026-08-06",
    "dishes": [
-    "cole-slaw"
+    "cole-slaw",
+    "pulled-pork"
    ],
    "note": "",
-   "items": {},
+   "items": {
+    "pulled-pork": {
+     "notes": "Reheated."
+    }
+   },
    "photos": [],
    "photoTags": {}
   },
