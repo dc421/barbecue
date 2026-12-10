@@ -36,7 +36,7 @@
   nav#nav a { text-decoration: none; color: var(--ink); font: 500 15px/1 var(--display); text-transform: uppercase; letter-spacing: .12em; padding: 6px 0; }
   nav#nav a:hover, nav#nav a.on, .tools a:hover, .tools a.on { color: var(--ember); }
   .tools { margin-left: auto; display: flex; gap: 14px; }
-  .tools a { text-decoration: none; color: var(--muted); font: 500 12px/1 var(--display); text-transform: uppercase; letter-spacing: .12em; padding: 6px 0; }
+  .tools a { text-decoration: none; color: var(--muted); display: grid; place-items: center; padding: 4px; }
   .status { display: flex; gap: 8px; align-items: center; font-size: 12px; }
   .status:empty { display: none; }
   .pill { font-size: 12px; padding: 3px 10px; border-radius: 99px; border: 1px solid var(--line); color: var(--muted); text-decoration: none; }
@@ -213,7 +213,19 @@
   .item { display: grid; grid-template-columns: minmax(140px, 220px) 92px 1fr auto; gap: 10px; align-items: start; }
   .item .dname { padding-top: 7px; }
   .item textarea { width: 100%; min-height: 36px; font-size: 14px; resize: vertical; }
-  .adddish { max-width: 260px; color: var(--muted); }
+  .adddish { display: flex; color: var(--muted); }
+  .day.editing { border-color: var(--ember); }
+  .day.editing .dayhead { justify-content: flex-start; margin-bottom: 10px; }
+  .day.editing > textarea { margin: 10px 0 2px; resize: vertical; }
+  .dayhead .edit { margin-left: auto; }
+  .sub { color: var(--muted); font-size: 13.5px; margin: -4px 0 14px; }
+  .seg .chip { border-radius: var(--r); }
+  .tune { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
+  .tune .num { width: 70px; }
+  .jump { display: flex; gap: 14px; }
+  .jump a { color: var(--muted); text-decoration: none; font: 500 13px/1 var(--display); text-transform: uppercase; letter-spacing: .12em; }
+  .jump a:hover { color: var(--ember); }
+  .sechead[id] { scroll-margin-top: 80px; }
   table { width: 100%; border-collapse: collapse; font-size: 14px; }
   th { text-align: left; font: 500 11.5px/1 var(--display); color: var(--muted); text-transform: uppercase; letter-spacing: .12em; padding: 8px 6px; border-bottom: 1px solid var(--line); }
   td { padding: 4px 6px; border-bottom: 1px solid var(--line); vertical-align: middle; }
@@ -250,8 +262,10 @@
     header.site { position: static; }
     header.site .wrap { gap: 6px 14px; padding-top: 12px; padding-bottom: 10px; }
     .brand h1 { font-size: 30px; }
-    nav#nav { order: 3; width: 100%; gap: 22px; }
-    .pill:not(.ok) { display: none; }
+    nav#nav { gap: 16px; }
+    .status { width: 100%; justify-content: flex-end; }
+    .dayhead .edit { margin-left: 0; }
+    .status:not(:has(.dirty)) { display: none; }
     main { padding-top: 20px; }
     .pagehead h2 { font-size: 28px; }
     .qhero { height: 240px; margin: 0 -18px 22px; border-radius: 0; }
@@ -281,12 +295,9 @@
     <nav id="nav">
       <a href="#/" data-nav="pick" class="on">Up next</a>
       <a href="#/journal" data-nav="journal">Journal</a>
-      <a href="#/dishes" data-nav="dishes">Dishes</a>
     </nav>
     <nav class="tools">
-      <a href="#/log" data-nav="log">Log</a>
-      <a href="#/catalog" data-nav="catalog">Catalog</a>
-      <a href="#/settings" data-nav="settings">Settings</a>
+      <a href="#/settings" data-nav="settings" class="gear" title="Settings" aria-label="Settings"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></a>
     </nav>
     <div class="status" id="status"></div>
   </div>

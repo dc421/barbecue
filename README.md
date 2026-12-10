@@ -44,11 +44,11 @@ The token stays in that browser's local storage. Since it's scoped to this singl
 
 Every page has its own link (`#/...`), so the browser back button and bookmarks work.
 
-- **Up next** (`#/`): the ranked queue. Tap a dish name or photo to open its page; tap the number to select it for logging.
-- **Journal** (`#/journal`): one card per cook day with photos, the day note, and each dish's grade and notes. Searchable; `#/journal?day=2025-03-07` shows a single day.
-- **Dishes** (`#/dishes`): a photo grid of every base, most-cooked first.
-- **Dish page** (`#/dish/chicken`, `#/dish/chicken?angle=tandoori`): stats (cooks, average and best grade, last made, queue score), a chip per angle, and a timeline of every cook. `#/angle/tandoori` does the same for one angle across dishes.
-- **Log**, **Catalog**, **Settings**: editing.
+- **Up next** (`#/`): the ranked queue. Tap a dish name or photo to open its page. Tap the number to select dishes, then **Log cook** opens that day in the Journal for grades and notes.
+- **Journal** (`#/journal`): one card per cook day with photos, the day note, and each dish's grade and notes. Searchable and filterable by type. **+ Log a cook** starts today's card. **Edit** on any card turns it into a form: date, note, grades and notes, and an "Add a dish" box (pick an existing dish, or type a new one like "Pork ribs Memphis"). `#/journal?day=2025-03-07` shows a single day.
+- **By dish** (`#/journal?by=dish`): a photo grid of every base, most-cooked first.
+- **Dish page** (`#/dish/chicken`, `#/dish/chicken?angle=indian`): stats (cooks, average and best grade, last made, queue score), interest and parked controls, a chip per angle, and a timeline of every cook. `#/angle/indian` does the same for one angle across dishes.
+- **Settings** (gear, `#/settings`): GitHub saving and backup, the full dish/base/angle tables with bulk import, and the scoring decay.
 
 Dish names link to their dish page everywhere. A dish's timeline shows only the photos tagged with that dish, plus a link to the rest of the day's photos. Grades are separate from interest scores and don't affect the queue.
 
@@ -56,4 +56,4 @@ Dish names link to their dish page everywhere. A dish's timeline shows only the 
 
 ## Importing old combos
 
-Go to Catalog → **Bulk add / import history** and enter one line per dish: `Base | Angle | dates`. Dated lines go into the log. If the seeded plain entry for that base is on the same date, it gets replaced. For example, `Pork ribs | Memphis rub | 11/21/26` upgrades the seeded 11/21 "Pork ribs" entry.
+Go to Settings → **Bulk add / import history** and enter one line per dish: `Base | Angle | dates`. Dated lines go into the log. If the seeded plain entry for that base is on the same date, it gets replaced. For example, `Pork ribs | Memphis rub | 11/21/26` upgrades the seeded 11/21 "Pork ribs" entry.
