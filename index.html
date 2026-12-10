@@ -43,7 +43,7 @@
   .pill.ok::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: #6fbf73; margin-right: 6px; vertical-align: 1px; }
   .dirty { color: var(--ember); font-weight: 600; font-size: 13px; }
 
-  main { padding: 24px 0 140px; }
+  main { padding: 40px 0 140px; }
   .pagehead { display: flex; gap: 16px; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; margin-bottom: 18px; }
   .pagehead h2 { font: 600 34px/1 var(--display); margin: 0; text-transform: uppercase; letter-spacing: .02em; }
   .pagehead p { margin: 8px 0 0; color: var(--muted); font-size: 14px; max-width: 60ch; }
@@ -218,7 +218,8 @@
   .day.editing .dayhead { justify-content: flex-start; margin-bottom: 10px; }
   .day.editing > textarea { margin: 10px 0 2px; resize: vertical; }
   .dayhead .edit { margin-left: auto; }
-  .sub { color: var(--muted); font-size: 13.5px; margin: -4px 0 14px; }
+  .sub { color: var(--muted); font-size: 13.5px; margin: 2px 0 0; }
+  .sub + .year > .sechead { margin-top: 22px; }
   .seg .chip { border-radius: var(--r); }
   .tune { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
   .tune .num { width: 70px; }
@@ -266,7 +267,7 @@
     .status { width: 100%; justify-content: flex-end; }
     .dayhead .edit { margin-left: 0; }
     .status:not(:has(.dirty)) { display: none; }
-    main { padding-top: 20px; }
+    main { padding-top: 28px; }
     .pagehead h2 { font-size: 28px; }
     .qhero { height: 240px; margin: 0 -18px 22px; border-radius: 0; }
     .qhero .name { font-size: 24px; }
