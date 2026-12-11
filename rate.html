@@ -94,7 +94,7 @@
 
   const bases = SEED.bases.slice().sort((a, b) => a.name.localeCompare(b.name));
   const baseById = Object.fromEntries(bases.map((b) => [b.id, b]));
-  const meats = bases.filter((b) => b.type === "Meat");
+  const meats = bases.filter((b) => b.type === "Meat" || b.type === "Leftovers");   // what "By style" offers
   const norm = (s) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/&/g, "and").replace(/[^a-z0-9]+/g, " ").trim();
   const key = (b, a) => b + "|" + (a ?? "_");
   const dish = {}; for (const x of SEED.dishes) dish[key(x.base, x.angle)] = x;
@@ -137,11 +137,14 @@
 
   // ---------- views ----------
   let tab = sessionStorage.getItem("rate.tab") || "meats";
+  if (tab === "other") tab = "leftovers";
   const open = new Set(JSON.parse(sessionStorage.getItem("rate.open") || "[]"));
-  const TABS = { meats: "Meats", other: "Sides, sauces & more", angles: "By style" };
+  const TABS = { meats: "Meats", leftovers: "Leftovers", sides: "Sides & sauces", desserts: "Desserts", angles: "By style" };
+  const TAB_TYPES = { meats: ["Meat"], leftovers: ["Leftovers"], sides: ["Side", "Sauce"], desserts: ["Dessert"] };
+  const inTab = (b) => (TAB_TYPES[tab] || []).includes(b.type);
   function baseCard(b) {
     const rows = rowsFor(b), have = new Set(rows.map((r) => norm(r.a || "_")));
-    const cloud = b.type === "Meat" || b.type === "Sauce" ? SEED.universal.filter((a) => !have.has(norm(a))) : [];
+    const cloud = b.type !== "Dessert" ? SEED.universal.filter((a) => !have.has(norm(a))) : [];
     const id = "b:" + b.id, done = R.done[id];
     const plain = SEED.plain[b.id] ? `Plain (${SEED.plain[b.id]})` : b.type === "Sauce" ? "Any sauce" : "Plain";
     return `<details class="card" data-card="${esc(id)}" ${open.has(id) ? "open" : ""}>
@@ -170,16 +173,15 @@
     const q = norm($("#q").value || ""), hide = $("#hidedone").checked;
     let list;
     if (tab === "angles") list = SEED.universal.slice().sort((a, b) => a.localeCompare(b)).map((a) => ({ id: "a:" + a, name: a, html: () => angleCard(a) }));
-    else list = bases.filter((b) => (tab === "meats") === (b.type === "Meat")).map((b) => ({ id: "b:" + b.id, name: b.name, type: b.type, html: () => baseCard(b) }));
+    else list = bases.filter(inTab).map((b) => ({ id: "b:" + b.id, name: b.name, type: b.type, html: () => baseCard(b) }));
     return list.filter((c) => (!q || norm(c.name).includes(q)) && (!hide || !R.done[c.id] || open.has(c.id)));
   }
   function render() {
     $("#tabs").innerHTML = Object.entries(TABS).map(([k, v]) => `<button class="tab ${tab === k ? "on" : ""}" data-tab="${k}">${v}</button>`).join("");
     const cs = cards();
     let html = cs.map((c) => c.html()).join("");
-    if (tab === "other") { // grouped by type
-      const order = ["Side", "Sauce", "Dessert", "Leftovers"];
-      html = order.map((t) => { const g = cs.filter((c) => c.type === t); return g.length ? `<h3 class="sec">${{ Side: "Sides", Sauce: "Sauces (on the side)", Dessert: "Desserts", Leftovers: "Leftovers" }[t]}</h3>${g.map((c) => c.html()).join("")}` : ""; }).join("");
+    if (tab === "sides") { // sides, then sauces
+      html = ["Side", "Sauce"].map((t) => { const g = cs.filter((c) => c.type === t); return g.length ? `<h3 class="sec">${{ Side: "Sides", Sauce: "Sauces (on the side)" }[t]}</h3>${g.map((c) => c.html()).join("")}` : ""; }).join("");
     }
     $("#list").innerHTML = html || `<div class="empty">Nothing here.</div>`;
     status();
@@ -192,7 +194,7 @@
   function status() {
     const n = Object.keys(R.v).length;
     $("#n").textContent = n ? `${n} rated · saved on this phone` : "Nothing rated yet";
-    const ids = tab === "angles" ? SEED.universal.map((a) => "a:" + a) : bases.filter((b) => (tab === "meats") === (b.type === "Meat")).map((b) => "b:" + b.id);
+    const ids = tab === "angles" ? SEED.universal.map((a) => "a:" + a) : bases.filter(inTab).map((b) => "b:" + b.id);
     $("#prog").textContent = `${ids.filter((i) => R.done[i]).length} of ${ids.length} done`;
     sessionStorage.setItem("rate.open", JSON.stringify([...open])); sessionStorage.setItem("rate.tab", tab);
   }
