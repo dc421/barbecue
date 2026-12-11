@@ -7,7 +7,8 @@
   function matches(d, o, baseOf, leftoversCount) {
     const out = [];
     if (o.id === d.id) { out.push("dish"); return out; }
-    if (o.base === d.base) out.push("base");
+    // Different sauces share the "Sauce" base but aren't the same idea, so only the angle links them.
+    if (o.base === d.base && baseOf(d).type !== "Sauce") out.push("base");
     if (d.angle && o.angle === d.angle) out.push("angle");
     // Leftovers are the same meat cooked once, so by default they neither give nor take protein hits.
     const leftovers = baseOf(d).type === "Leftovers" || baseOf(o).type === "Leftovers";

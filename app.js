@@ -14,8 +14,9 @@
     set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} },
     del(k) { try { localStorage.removeItem(k); } catch {} },
   };
-  const TYPES = ["Meat", "Side", "Dessert", "Leftovers"];
-  const TYPE_PLURAL = { Meat: "Meat", Side: "Sides", Dessert: "Desserts", Leftovers: "Leftovers" };
+  const TYPES = ["Meat", "Side", "Sauce", "Dessert", "Leftovers"];
+  const TYPE_PLURAL = { Meat: "Meat", Side: "Sides", Sauce: "Sauces", Dessert: "Desserts", Leftovers: "Leftovers" };
+  const PICK_TYPES = TYPES.filter((t) => t !== "Sauce");   // side sauces count for recency but aren't picks
   const GRADES = ["A+", "A", "A-", "B+", "B", "B-", "C+", "C", "C-", "D", "F", "N/A"];
   const GP = { "A+": 4.3, A: 4, "A-": 3.7, "B+": 3.3, B: 3, "B-": 2.7, "C+": 2.3, C: 2, "C-": 1.7, D: 1, F: 0 };
   const gradeClass = (g) => (g && /^[A-F]/.test(g) ? "g-" + g[0] : "");
@@ -187,6 +188,12 @@
     const flat = name.replace(/\s*·\s*/, " "), lc = flat.toLowerCase();
     const hit = st.data.dishes.find((d) => dishName(d).replace(" · ", " ").toLowerCase() === lc);
     if (hit) return { id: hit.id, isNew: false };
+    // "Alabama white sauce" → Sauce · Alabama white (a sauce on the side)
+    const sm = flat.match(/^(.+?) sauce$/i);
+    if (sm && st.data.bases.some((b) => b.id === "sauce")) {
+      const before = st.data.dishes.length, id = ensureDish("sauce", ensureAngle(sm[1]));
+      return { id, isNew: st.data.dishes.length > before };
+    }
     const base = [...st.data.bases].sort((a, b) => b.name.length - a.name.length)
       .find((b) => lc === b.name.toLowerCase() || lc.startsWith(b.name.toLowerCase() + " "));
     if (base) { const rest = flat.slice(base.name.length).trim(); return { id: ensureDish(base.id, rest ? ensureAngle(rest) : null), isNew: true }; }
@@ -238,6 +245,7 @@
       .filter((d) => {
         const b = st.idx.bases[d.base] || {};
         if (d.parked && !f.showParked) return false;
+        if (b.type === "Sauce") return false;
         if (f.type !== "All" && b.type !== f.type) return false;
         if (f.maxHours !== "" && b.hours != null && b.hours > +f.maxHours) return false;
         if (f.hideOvernight && b.overnight) return false;
@@ -272,7 +280,7 @@
     }
     main(`<div class="toolbar"><input type="search" placeholder="Search dishes" data-f="q" value="${esc(f.q)}" class="grow"></div>
       <details class="filters" data-filters ${nFilters || st.filtersOpen ? "open" : ""}><summary>Filters${nFilters ? ` <b>${nFilters}</b>` : ""}</summary>
-        <div class="toolbar">${chips(["All", ...TYPES], f.type, "data-type")}</div>
+        <div class="toolbar">${chips(["All", ...PICK_TYPES], f.type, "data-type")}</div>
         <div class="toolbar">
           <label class="field">Cooking on <input type="date" data-f="asOf" value="${f.asOf}"></label>
           <label class="field">Max hrs <input type="number" min="0" step="0.5" data-f="maxHours" value="${f.maxHours}" class="num"></label>
@@ -368,7 +376,7 @@
         <select data-ik="grade" aria-label="Grade"><option value="">Grade</option>${GRADES.map((g) => `<option ${it.grade === g ? "selected" : ""}>${g}</option>`).join("")}</select>
         <textarea data-ik="notes" rows="1" placeholder="Notes">${esc(it.notes || "")}</textarea>
         <button class="btn ghost sm" data-act="rmFromSess" data-id="${esc(id)}" title="Remove from this day" aria-label="Remove">✕</button></div>`; }).join("")}
-        <div class="adddish"><input list="dishnames" data-add-dish placeholder="+ Add a dish: pick one, or type a new one like “Pork ribs Memphis”" class="grow">
+        <div class="adddish"><input list="dishnames" data-add-dish placeholder="+ Add a dish: pick one, or type a new one like “Pork ribs Memphis” or “Alabama white sauce”" class="grow">
           <datalist id="dishnames">${names.map((n) => `<option value="${esc(n)}">`).join("")}</datalist></div></div>
     </article>`;
   }

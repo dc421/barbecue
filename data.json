@@ -1290,6 +1290,20 @@
    "notes": ""
   },
   {
+   "id": "sauce",
+   "name": "Sauce",
+   "type": "Sauce",
+   "proteins": [],
+   "interest": 4,
+   "smokeHrs": null,
+   "hours": null,
+   "overnight": false,
+   "prepDays": null,
+   "smoker": true,
+   "leftoversOf": "",
+   "notes": ""
+  },
+  {
    "id": "whole-turkey",
    "name": "Whole turkey",
    "type": "Meat",
@@ -2538,8 +2552,8 @@
    "parked": false
   },
   {
-   "id": "tri-tip--alabama-white",
-   "base": "tri-tip",
+   "id": "sauce--alabama-white",
+   "base": "sauce",
    "angle": "alabama-white",
    "interest": null,
    "notes": "",
@@ -2697,27 +2711,24 @@
    "id": "s-2024-07-02",
    "date": "2024-07-02",
    "dishes": [
-    "chicken--lemon-pepper"
+    "chicken--lemon-pepper",
+    "sauce--alabama-white"
    ],
    "note": "Weeknight family dinner.",
    "items": {
     "chicken--lemon-pepper": {
      "grade": "A-",
      "notes": "Super good right off the bat, lemon pepper chicken and Alabama white sauce. Pulled everything, got a little cold quickly\n\nSkin was super rubbery"
+    },
+    "sauce--alabama-white": {
+     "notes": "On the side with the lemon pepper chicken."
     }
    },
    "photos": [
     "IMG_3591.jpg",
     "IMG_3592.jpg"
    ],
-   "photoTags": {
-    "IMG_3591.jpg": [
-     "chicken--lemon-pepper"
-    ],
-    "IMG_3592.jpg": [
-     "chicken--lemon-pepper"
-    ]
-   }
+   "photoTags": {}
   },
   {
    "id": "s-2024-07-06",
@@ -4420,14 +4431,18 @@
    "id": "s-2026-09-18",
    "date": "2026-09-18",
    "dishes": [
+    "tri-tip",
     "loaded-baked-potato-salad",
-    "tri-tip--alabama-white"
+    "sauce--alabama-white"
    ],
    "note": "",
    "items": {
-    "tri-tip--alabama-white": {
+    "tri-tip": {
      "grade": "A-",
-     "notes": "Definitely need to slice thin or it gets chewy, but the thin pieces were really good. Definitely felt like a rookie trying to cowboy grill a crust on.\n\nMade Alabama white sauce to go with it. Alabama white sauce has been weird for me lately; I think I need a break."
+     "notes": "Definitely need to slice thin or it gets chewy, but the thin pieces were really good. Definitely felt like a rookie trying to cowboy grill a crust on."
+    },
+    "sauce--alabama-white": {
+     "notes": "On the side with the tri tip. Alabama white sauce has been weird for me lately; I think I need a break."
     },
     "loaded-baked-potato-salad": {
      "grade": "A",
@@ -4441,10 +4456,10 @@
    ],
    "photoTags": {
     "IMG_0812.jpg": [
-     "tri-tip--alabama-white"
+     "tri-tip"
     ],
     "IMG_0813.jpg": [
-     "tri-tip--alabama-white"
+     "tri-tip"
     ],
     "IMG_0814.jpg": [
      "loaded-baked-potato-salad"
