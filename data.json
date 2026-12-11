@@ -2440,14 +2440,6 @@
    "parked": false
   },
   {
-   "id": "burnt-ends--alabama-white",
-   "base": "burnt-ends",
-   "angle": "alabama-white",
-   "interest": null,
-   "notes": "",
-   "parked": false
-  },
-  {
    "id": "pork-belly--asian",
    "base": "pork-belly",
    "angle": "asian",
@@ -3784,8 +3776,8 @@
     "brisket",
     "burnt-ends--sweet-bbq",
     "burnt-ends--indian",
-    "burnt-ends--alabama-white",
-    "sausage--jalapeno-cheddar"
+    "sausage--jalapeno-cheddar",
+    "sauce--alabama-white"
    ],
    "note": "Vertex barbecue, big group. Tried a new style of brisket cook: smoked it for a few hours the night before, went to bed with the brisket/pork shoulder in the oven overnight at 185, then finished in the morning. Far as I can tell this worked perfectly with zero downsides.",
    "items": {
@@ -3805,13 +3797,16 @@
      "grade": "A-",
      "notes": "Burnt ends I did a couple experiments...one with tandoori masala spice, one I tried pairing with Alabama white sauce, one non-experimental brown sugar & butter. White sauce just doesn't quite pair right, just sort of overpowers the brisket. I still have high hopes for Indian burnt ends but this wasn't quite the right one...I keep finding that burnt ends just don't respond that much to seasoning after they're cooked."
     },
-    "burnt-ends--alabama-white": {
+    "burnt-ends": {
      "grade": "A-",
      "notes": "Burnt ends I did a couple experiments...one with tandoori masala spice, one I tried pairing with Alabama white sauce, one non-experimental brown sugar & butter. White sauce just doesn't quite pair right, just sort of overpowers the brisket. I still have high hopes for Indian burnt ends but this wasn't quite the right one...I keep finding that burnt ends just don't respond that much to seasoning after they're cooked."
     },
     "sausage--jalapeno-cheddar": {
      "grade": "A",
      "notes": "Pretty straight down the middle but no complaints. Maybe a little more casing trouble than I could’ve had, a looser link or two, different sizes, casings not quite perfect bite through, but strong. Stale panko binder"
+    },
+    "sauce--alabama-white": {
+     "notes": "Served with one batch of the burnt ends."
     }
    },
    "photos": [
@@ -3824,13 +3819,12 @@
      "pulled-pork",
      "burnt-ends--sweet-bbq",
      "burnt-ends--indian",
-     "burnt-ends--alabama-white"
+     "burnt-ends"
     ],
     "IMG_6097.jpg": [
      "burnt-ends",
      "burnt-ends--sweet-bbq",
      "burnt-ends--indian",
-     "burnt-ends--alabama-white",
      "pulled-pork"
     ],
     "IMG_6098.jpg": [
