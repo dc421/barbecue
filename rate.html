@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#141210">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>BBQ · Rate dishes</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #141210; --card: #1b1815; --ink: #f3ede2; --ink2: #d9d0c3; --muted: #a39a8c; --line: #2e2924; --soft: #25211d; --ember: #e8542f;
+    --sans: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --display: Oswald, "Arial Narrow", "Helvetica Neue Condensed", Impact, sans-serif;
+    --r: 4px;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.5 var(--sans); -webkit-tap-highlight-color: transparent; }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 0 14px; }
+  header.site { border-bottom: 3px solid var(--ink); }
+  header.site .wrap { display: flex; align-items: baseline; gap: 14px; padding-top: 14px; padding-bottom: 10px; }
+  header.site h1 { font: 700 30px/1 var(--display); margin: 0; letter-spacing: .04em; }
+  header.site h1 a { color: inherit; text-decoration: none; }
+  header.site .t { font: 500 14px/1 var(--display); text-transform: uppercase; letter-spacing: .12em; color: var(--ember); }
+  header.site .prog { margin-left: auto; color: var(--muted); font-size: 12.5px; }
+  .intro { color: var(--muted); font-size: 13.5px; margin: 14px 0 10px; }
+  .intro b { color: var(--ink2); font-weight: 500; }
+  .tabs { display: flex; gap: 6px; margin: 12px 0 10px; flex-wrap: wrap; }
+  .tab { border: 1px solid var(--line); background: none; color: var(--ink2); padding: 7px 12px; border-radius: var(--r); font: 500 12.5px/1.2 var(--display); text-transform: uppercase; letter-spacing: .1em; cursor: pointer; }
+  .tab.on { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+  input[type=search], input.custom { font: inherit; font-size: 15px; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 8px 10px; outline: none; width: 100%; }
+  input:focus { border-color: var(--ember); }
+  .hidedone { display: flex; gap: 8px; align-items: center; color: var(--muted); font-size: 13px; margin: 8px 0 14px; }
+  details.card { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); margin-bottom: 8px; }
+  details.card[open] { border-color: #4a423a; }
+  details.card > summary { list-style: none; cursor: pointer; display: flex; align-items: baseline; gap: 10px; padding: 12px 14px; }
+  details.card > summary::-webkit-details-marker { display: none; }
+  summary .nm { font: 600 18px/1.2 var(--display); text-transform: uppercase; letter-spacing: .03em; }
+  summary .ct { color: var(--muted); font-size: 12.5px; }
+  summary .ok { margin-left: auto; color: #6fbf73; font-size: 13px; }
+  summary .todo { margin-left: auto; color: var(--muted); font-size: 18px; line-height: 1; }
+  .body { padding: 0 14px 14px; }
+  .row { padding: 10px 0; border-top: 1px solid var(--line); }
+  .row .lbl { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; margin-bottom: 7px; }
+  .row .lbl b { font-weight: 600; }
+  .row .lbl small { color: var(--muted); font-size: 12px; }
+  .row .lbl .rm { margin-left: auto; background: none; border: 0; color: var(--muted); font-size: 12px; cursor: pointer; padding: 0; }
+  .vals { display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; }
+  .v { border: 1px solid var(--line); background: none; color: var(--ink2); border-radius: var(--r); padding: 8px 0; font: 600 14px/1 var(--display); cursor: pointer; min-width: 0; }
+  .v.cur { border-color: var(--muted); color: var(--ink); }
+  .v.on { background: var(--ember); border-color: var(--ember); color: #fff; }
+  .v.x.on { background: var(--ink2); border-color: var(--ink2); color: var(--bg); }
+  .cloudh { margin: 14px 0 8px; color: var(--muted); font-size: 12.5px; }
+  .cloud { display: flex; flex-wrap: wrap; gap: 6px; }
+  .add { border: 1px dashed #4a423a; background: none; color: var(--ink2); border-radius: 99px; padding: 5px 11px; font-size: 13px; cursor: pointer; }
+  .add:hover { border-color: var(--muted); }
+  .customrow { display: flex; gap: 6px; margin-top: 10px; }
+  .btn { border: 1px solid var(--line); background: var(--soft); color: var(--ink); border-radius: var(--r); padding: 8px 14px; font: 600 13px/1.2 var(--display); text-transform: uppercase; letter-spacing: .1em; cursor: pointer; white-space: nowrap; }
+  .btn.primary { background: var(--ember); border-color: var(--ember); color: #fff; }
+  .donebar { display: flex; justify-content: flex-end; margin-top: 12px; }
+  .bar { position: sticky; bottom: 0; background: rgba(20, 18, 16, .96); border-top: 1px solid var(--line); padding: 10px 0 calc(10px + env(safe-area-inset-bottom)); margin-top: 24px; }
+  .bar .wrap { display: flex; gap: 8px; align-items: center; }
+  .bar .n { color: var(--muted); font-size: 13px; margin-right: auto; }
+  .empty { color: var(--muted); padding: 30px 0; text-align: center; }
+  .toast { position: fixed; bottom: 80px; left: 50%; transform: translateX(-50%); background: var(--ink); color: var(--bg); padding: 9px 16px; border-radius: var(--r); font-size: 14px; opacity: 0; transition: opacity .2s; pointer-events: none; z-index: 5; max-width: 90vw; }
+  .toast.show { opacity: 1; }
+  textarea.out { width: 100%; height: 160px; font: 12px ui-monospace, monospace; background: var(--card); color: var(--ink2); border: 1px solid var(--line); border-radius: var(--r); padding: 8px; }
+  .sec { font: 600 14px/1.2 var(--display); text-transform: uppercase; letter-spacing: .16em; color: var(--muted); margin: 22px 0 10px; }
+</style>
+</head>
+<body>
+<header class="site"><div class="wrap"><h1><a href="./">BBQ</a></h1><span class="t">Rate dishes</span><span class="prog" id="prog"></span></div></header>
+<main class="wrap">
+  <p class="intro">Each row is a dish. Tap how interested you are (<b>2–10</b>; tap again for a half point, a third time to clear). <b>✕</b> means it's not its own idea (or, for something you've cooked, park it). An outlined number is the current value. Use <b>+</b> chips to add a style to a dish. Everything saves on this phone as you go, offline too.</p>
+  <div class="tabs" id="tabs"></div>
+  <input type="search" id="q" placeholder="Search">
+  <label class="hidedone"><input type="checkbox" id="hidedone"> Hide finished</label>
+  <div id="list"></div>
+</main>
+<div class="bar"><div class="wrap"><span class="n" id="n"></span><button class="btn" id="export">Export</button></div></div>
+<div class="toast" id="toast"></div>
+
+<script id="seed" type="application/json">{"built":"2026-12-10","bases":[{"id":"beef-ribs","name":"Beef ribs","type":"Meat","interest":8.0},{"id":"flat-iron","name":"Flat iron","type":"Meat","interest":6.5},{"id":"bacon-ribs","name":"Bacon ribs","type":"Meat","interest":6.5},{"id":"burnt-ends","name":"Burnt ends","type":"Leftovers","interest":5.5},{"id":"chicken","name":"Chicken","type":"Meat","interest":7.5},{"id":"pork-steak","name":"Pork steak","type":"Meat","interest":5.5},{"id":"pork-belly","name":"Pork belly","type":"Meat","interest":7.0},{"id":"cevapi","name":"Ćevapi","type":"Meat","interest":5.0},{"id":"texas-red-chili","name":"Texas red chili","type":"Meat","interest":5.0},{"id":"rack-of-lamb","name":"Rack of lamb","type":"Meat","interest":4.5},{"id":"lamb-shoulder","name":"Lamb shoulder","type":"Meat","interest":4.5},{"id":"chorizo","name":"Chorizo","type":"Meat","interest":4.5},{"id":"ranch-baked-beans","name":"Ranch/baked beans","type":"Side","interest":4.5},{"id":"brisket-milanesa","name":"Brisket milanesa","type":"Leftovers","interest":4.5},{"id":"pork-chili-verde","name":"Pork chili verde","type":"Leftovers","interest":4.5},{"id":"hush-puppies","name":"Hush puppies","type":"Side","interest":4.5},{"id":"sandwich","name":"Sandwich","type":"Leftovers","interest":4.5},{"id":"chicken-sausage","name":"Chicken sausage","type":"Meat","interest":4.0},{"id":"porchetta","name":"Porchetta","type":"Meat","interest":4.0},{"id":"peanut-butter-pie","name":"Peanut butter pie","type":"Dessert","interest":4.0},{"id":"duck-breast","name":"Duck breast","type":"Meat","interest":4.0},{"id":"collard-greens","name":"Collard greens","type":"Side","interest":4.0},{"id":"mac-and-cheese","name":"Mac and cheese","type":"Side","interest":4.0},{"id":"salmon","name":"Salmon","type":"Meat","interest":4.0},{"id":"pork-hash-and-rice","name":"Pork hash & rice","type":"Leftovers","interest":4.0},{"id":"grits","name":"Grits","type":"Leftovers","interest":4.0},{"id":"croissant","name":"Croissant","type":"Leftovers","interest":4.0},{"id":"pastrami","name":"Pastrami","type":"Meat","interest":4.0},{"id":"pulled-venison","name":"Pulled venison","type":"Meat","interest":3.5},{"id":"pork-loin","name":"Pork loin","type":"Meat","interest":3.5},{"id":"lobster","name":"Lobster","type":"Meat","interest":3.5},{"id":"banana-pudding","name":"Banana pudding","type":"Dessert","interest":3.5},{"id":"breakfast-sausage","name":"Breakfast sausage","type":"Meat","interest":3.5},{"id":"swordfish","name":"Swordfish","type":"Meat","interest":3.5},{"id":"loukaniko","name":"Loukaniko","type":"Meat","interest":3.5},{"id":"smoked-cobbler","name":"Smoked cobbler","type":"Dessert","interest":3.5},{"id":"cheesecake","name":"Cheesecake","type":"Dessert","interest":3.5},{"id":"bologna","name":"Bologna","type":"Meat","interest":3.5},{"id":"fried-pickles","name":"Fried pickles","type":"Side","interest":3.5},{"id":"fried-green-tomatoes","name":"Fried green tomatoes","type":"Side","interest":3.5},{"id":"corn-ribs","name":"Corn ribs","type":"Side","interest":3.5},{"id":"runzas","name":"Runzas","type":"Leftovers","interest":3.5},{"id":"chile-rellenos","name":"Chile rellenos","type":"Side","interest":3.5},{"id":"green-spaghetti","name":"Green spaghetti","type":"Side","interest":3.5},{"id":"texas-twinkies","name":"Texas twinkies","type":"Leftovers","interest":3.5},{"id":"key-lime-pie","name":"Key lime pie","type":"Dessert","interest":3.5},{"id":"cole-slaw","name":"Cole slaw","type":"Side","interest":4.0},{"id":"tacos","name":"Tacos","type":"Leftovers","interest":4.5},{"id":"meatloaf","name":"Meatloaf","type":"Meat","interest":3.0},{"id":"bratwurst","name":"Bratwurst","type":"Meat","interest":3.0},{"id":"fries","name":"Fries","type":"Side","interest":3.0},{"id":"biscuits","name":"Biscuits","type":"Side","interest":3.0},{"id":"dirty-rice","name":"Dirty rice","type":"Side","interest":3.0},{"id":"fried-okra","name":"Fried okra","type":"Side","interest":3.0},{"id":"shrimp","name":"Shrimp","type":"Meat","interest":3.0},{"id":"brunswick-stew","name":"Brunswick stew","type":"Leftovers","interest":3.0},{"id":"burgoo","name":"Burgoo","type":"Leftovers","interest":3.0},{"id":"mustard-pickle-potato-salad","name":"Mustard/pickle potato salad","type":"Side","interest":3.0},{"id":"trout","name":"Trout","type":"Meat","interest":3.0},{"id":"black-eyed-peas","name":"Black eyed peas","type":"Side","interest":3.0},{"id":"peaches","name":"Peaches","type":"Dessert","interest":3.0},{"id":"tri-tip","name":"Tri tip","type":"Meat","interest":4.5},{"id":"loaded-baked-potato-salad","name":"Loaded baked potato salad","type":"Side","interest":4.5},{"id":"steak","name":"Steak","type":"Meat","interest":6.5},{"id":"corned-beef-hash","name":"Corned beef hash","type":"Leftovers","interest":3.0},{"id":"pulled-pork","name":"Pulled pork","type":"Meat","interest":9.0},{"id":"oysters","name":"Oysters","type":"Meat","interest":2.5},{"id":"mushrooms","name":"Mushrooms","type":"Side","interest":2.5},{"id":"halloumi","name":"Halloumi","type":"Side","interest":2.5},{"id":"hoppin-john","name":"Hoppin John","type":"Side","interest":2.5},{"id":"brisket","name":"Brisket","type":"Meat","interest":10.0},{"id":"pork-ribs","name":"Pork ribs","type":"Meat","interest":9.0},{"id":"sausage","name":"Sausage","type":"Meat","interest":9.0},{"id":"burgers","name":"Burgers","type":"Meat","interest":6.5},{"id":"scalloped-potatoes","name":"Scalloped potatoes","type":"Side","interest":5.0},{"id":"pineapple","name":"Pineapple","type":"Dessert","interest":4.0},{"id":"enchiladas","name":"Enchiladas","type":"Leftovers","interest":5.5},{"id":"cauliflower","name":"Cauliflower","type":"Side","interest":5.0},{"id":"turkey-breast","name":"Turkey breast","type":"Meat","interest":6.0},{"id":"brisket-cornbread","name":"Brisket cornbread","type":"Leftovers","interest":4.5},{"id":"whole-hog","name":"Whole hog","type":"Meat","interest":12.0},{"id":"sliced-pork-belly","name":"Sliced pork belly","type":"Meat","interest":4},{"id":"whole-turkey","name":"Whole turkey","type":"Meat","interest":4},{"id":"tuna","name":"Tuna","type":"Meat","interest":4},{"id":"smoked-onion","name":"Smoked onion","type":"Side","interest":4},{"id":"queso","name":"Queso","type":"Side","interest":4},{"id":"drumsticks","name":"Drumsticks","type":"Meat","interest":4},{"id":"stuffed-peppers","name":"Stuffed peppers","type":"Meat","interest":4},{"id":"salami","name":"Salami","type":"Meat","interest":4}],"dishes":[{"base":"beef-ribs","angle":null,"interest":null,"parked":false,"cooks":8},{"base":"flat-iron","angle":null,"interest":null,"parked":false,"cooks":1},{"base":"bacon-ribs","angle":null,"interest":null,"parked":false,"cooks":1},{"base":"burnt-ends","angle":null,"interest":null,"parked":false,"cooks":3},{"base":"chicken","angle":null,"interest":null,"parked":false,"cooks":1},{"base":"pork-steak","angle":null,"interest":null,"parked":false,"cooks":1},{"base":"pork-belly","angle":null,"interest":null,"parked":false,"cooks":1},{"base":"cevapi","angle":null,"interest":null,"parked":false,"cooks":2},{"base":"texas-red-chili","angle":null,"interest":null,"parked":false,"cooks":1},{"base":"rack-of-lamb","angle":null,"interest":null,"parked":false,"cooks":0},{"base":"lamb-shoulder","angle":null,"interest":null,"parked":false,"cooks":0},{"base":"chorizo","angle":null,"interest":null,"parked":false,"cooks":0},{"base":"ranch-baked-beans","angle":null,"interest":null,"parked":false,"cooks":0},{"base":"brisket-milanesa","angle":null,"interest":null,"parked":false,"cooks":0},{"base":"pork-chili-verde","angle":null,"interest":null,"parked":false,"cooks":0},{"base":"hush-puppies","angle":null,"interest":null,"parked":false,"cooks":0},{"base":"sandwich","angle":null,"interest":null,"parked":false,"cooks":0},{"base":"chicken-sausage","angle":null,"interest":null,"parked":false,"cooks":0},{"base":"porchetta","angle":null,"interest":null,"parked":false,"cooks":0},{"base":"peanut-butter-pie","angle":null,"interest":null,"parked":false,"cooks":0},{"base":"duck-breast","angle":null,"interest":null,"parked":false,"cooks":0},{"base":"collard-greens","angle":null,"interest":null,"parked":false,"cooks":0},{"base":"mac-and-cheese","angle":null,"interest":null,"parked":false,"cooks":2},{"base":"salmon","angle":null,"interest":null,"parked":false,"cooks":1},{"base":"pork-hash-and-rice","angle":null,"interest":null,"parked":false,"cooks":1},{"base":"grits","angle":null,"interest":null,"parked":false,"cooks":1},{"base":"croissant","angle":null,"interest":null,"parked":false,"cooks":1},{"base":"pastrami","angle":null,"interest":null,"parked":false,"cooks":2},{"base":"pulled-venison","angle":null,"interest":null,"parked":false,"cooks":0},{"base":"pork-loin","angle":null,"interest":null,"parked":false,"cooks":0},{"base":"lobster","angle":null,"interest":null,"parked":false,"cooks":0},{"base":"banana-pudding","angle":null,"interest":null,"parked":false,"cooks":0},{"base":"breakfast-sausage","angle":null,"interest":null,"parked":false,"cooks":0},{"base":"swordfish","angle":null,"interest":null,"parked":false,"cooks":0},{"base":"loukaniko","angle":null,"interest":null,"parked":false,"cooks":0},{"base":"smoked-cobbler","angle":null,"interest":null,"parked":false,"cooks":0},{"base":"cheesecake","angle":null,"interest":null,"parked":false,"cooks":0},{"base":"bologna","angle":null,"interest":null,"parked":false,"cooks":0},{"base":"fried-pickles","angle":null,"interest":null,"parked":false,"cooks":0},{"base":"fried-green-tomatoes","angle":null,"interest":null,"parked":false,"cooks":0},{"base":"corn-ribs","angle":null,"interest":null,"parked":false,"cooks":0},{"base":"runzas","angle":null,"interest":null,"parked":false,"cooks":1},{"base":"chile-rellenos","angle":null,"interest":null,"parked":false,"cooks":0},{"base":"green-spaghetti","angle":null,"interest":null,"parked":false,"cooks":1},{"base":"texas-twinkies","angle":null,"interest":null,"parked":false,"cooks":1},{"base":"key-lime-pie","angle":null,"interest":null,"parked":false,"cooks":1},{"base":"cole-slaw","angle":null,"interest":null,"parked":false,"cooks":3},{"base":"tacos","angle":null,"interest":null,"parked":false,"cooks":1},{"base":"meatloaf","angle":null,"interest":null,"parked":false,"cooks":0},{"base":"bratwurst","angle":null,"interest":null,"parked":false,"cooks":0},{"base":"fries","angle":null,"interest":null,"parked":false,"cooks":0},{"base":"biscuits","angle":null,"interest":null,"parked":false,"cooks":0},{"base":"dirty-rice","angle":null,"interest":null,"parked":false,"cooks":0},{"base":"fried-okra","angle":null,"interest":null,"parked":false,"cooks":0},{"base":"shrimp","angle":null,"interest":null,"parked":false,"cooks":0},{"base":"brunswick-stew","angle":null,"interest":null,"parked":false,"cooks":0},{"base":"burgoo","angle":null,"interest":null,"parked":false,"cooks":0},{"base":"mustard-pickle-potato-salad","angle":null,"interest":null,"parked":false,"cooks":0},{"base":"trout","angle":null,"interest":null,"parked":false,"cooks":1},{"base":"black-eyed-peas","angle":null,"interest":null,"parked":false,"cooks":1},{"base":"peaches","angle":null,"interest":null,"parked":false,"cooks":2},{"base":"tri-tip","angle":null,"interest":null,"parked":false,"cooks":0},{"base":"loaded-baked-potato-salad","angle":null,"interest":null,"parked":false,"cooks":6},{"base":"steak","angle":null,"interest":null,"parked":false,"cooks":0},{"base":"corned-beef-hash","angle":null,"interest":null,"parked":false,"cooks":1},{"base":"pulled-pork","angle":null,"interest":null,"parked":false,"cooks":10},{"base":"oysters","angle":null,"interest":null,"parked":false,"cooks":0},{"base":"mushrooms","angle":null,"interest":null,"parked":false,"cooks":0},{"base":"halloumi","angle":null,"interest":null,"parked":false,"cooks":0},{"base":"hoppin-john","angle":null,"interest":null,"parked":false,"cooks":0},{"base":"brisket","angle":null,"interest":null,"parked":false,"cooks":11},{"base":"pork-ribs","angle":null,"interest":null,"parked":false,"cooks":10},{"base":"sausage","angle":null,"interest":null,"parked":false,"cooks":12},{"base":"burgers","angle":null,"interest":null,"parked":false,"cooks":2},{"base":"scalloped-potatoes","angle":null,"interest":null,"parked":false,"cooks":2},{"base":"pineapple","angle":null,"interest":null,"parked":false,"cooks":0},{"base":"enchiladas","angle":null,"interest":null,"parked":false,"cooks":2},{"base":"cauliflower","angle":null,"interest":null,"parked":false,"cooks":1},{"base":"turkey-breast","angle":null,"interest":null,"parked":false,"cooks":2},{"base":"brisket-cornbread","angle":null,"interest":null,"parked":false,"cooks":1},{"base":"whole-hog","angle":null,"interest":null,"parked":true,"cooks":0},{"base":"sausage","angle":"Jalapeño cheddar","interest":null,"parked":false,"cooks":2},{"base":"sliced-pork-belly","angle":null,"interest":null,"parked":false,"cooks":3},{"base":"smoked-onion","angle":null,"interest":null,"parked":false,"cooks":1},{"base":"queso","angle":null,"interest":null,"parked":false,"cooks":1},{"base":"pork-ribs","angle":"Baby backs","interest":null,"parked":false,"cooks":1},{"base":"salami","angle":null,"interest":null,"parked":false,"cooks":1},{"base":"whole-turkey","angle":null,"interest":null,"parked":false,"cooks":1},{"base":"tuna","angle":null,"interest":null,"parked":false,"cooks":1},{"base":"chicken","angle":"Lemon pepper","interest":null,"parked":false,"cooks":5},{"base":"chicken","angle":"Alabama white","interest":null,"parked":false,"cooks":4},{"base":"chicken","angle":"Indian","interest":null,"parked":false,"cooks":3},{"base":"drumsticks","angle":"Lemon pepper","interest":null,"parked":false,"cooks":1},{"base":"chicken","angle":"Szechuan","interest":null,"parked":false,"cooks":1},{"base":"chicken","angle":"Nando's","interest":null,"parked":false,"cooks":1},{"base":"chicken","angle":"Chipotle brown sugar","interest":null,"parked":false,"cooks":1},{"base":"chicken","angle":"Nashville hot","interest":null,"parked":false,"cooks":1},{"base":"beef-ribs","angle":"Szechuan","interest":null,"parked":false,"cooks":2},{"base":"burnt-ends","angle":"Deep smoky BBQ","interest":null,"parked":false,"cooks":1},{"base":"burnt-ends","angle":"Bryant's","interest":null,"parked":false,"cooks":1},{"base":"burnt-ends","angle":"Sweet BBQ","interest":null,"parked":false,"cooks":1},{"base":"burnt-ends","angle":"Indian","interest":null,"parked":false,"cooks":1},{"base":"burnt-ends","angle":"Alabama white","interest":null,"parked":false,"cooks":1},{"base":"pork-belly","angle":"Asian","interest":null,"parked":false,"cooks":1},{"base":"pork-belly","angle":"Sweet BBQ","interest":null,"parked":false,"cooks":3},{"base":"pork-belly","angle":"Szechuan","interest":null,"parked":false,"cooks":1},{"base":"pork-belly","angle":"Classic BBQ","interest":null,"parked":false,"cooks":1},{"base":"pork-belly","angle":"New Orleans BBQ","interest":null,"parked":false,"cooks":1},{"base":"whole-turkey","angle":"Cajun","interest":null,"parked":false,"cooks":1},{"base":"pineapple","angle":"Brown sugar cinnamon","interest":null,"parked":false,"cooks":7},{"base":"stuffed-peppers","angle":null,"interest":null,"parked":false,"cooks":1},{"base":"pulled-pork","angle":"Whole hog","interest":null,"parked":false,"cooks":1},{"base":"pork-ribs","angle":"Rendezvous","interest":null,"parked":false,"cooks":2},{"base":"turkey-breast","angle":"Cajun","interest":null,"parked":false,"cooks":1},{"base":"pulled-pork","angle":"NC vinegar","interest":null,"parked":false,"cooks":1},{"base":"chicken","angle":"Lemon butter","interest":null,"parked":false,"cooks":1},{"base":"tri-tip","angle":"Alabama white","interest":null,"parked":false,"cooks":1},{"base":"steak","angle":"Filet","interest":null,"parked":false,"cooks":1},{"base":"steak","angle":"Ribeye","interest":null,"parked":false,"cooks":1},{"base":"sausage","angle":"Indian","interest":null,"parked":false,"cooks":1},{"base":"turkey-breast","angle":"Sage & rosemary","interest":null,"parked":false,"cooks":1},{"base":"turkey-breast","angle":"Honey chipotle","interest":null,"parked":false,"cooks":1},{"base":"croissant","angle":"Blue October","interest":null,"parked":false,"cooks":1},{"base":"sandwich","angle":"Steak & cheese","interest":null,"parked":false,"cooks":1}],"sheet":{"chicken":["Brined","Fruit wood"],"pork-belly":["Crispy skin"],"ranch-baked-beans":["Refried"],"salmon":["Cold smoked"],"trout":["Cold smoked"],"halloumi":["Cold smoked"],"cheesecake":["Raspberry","Cheddar"],"cole-slaw":["La Barbecue","Distant Relatives"],"tacos":["Onion & cilantro","Cheese and lettuce","Salsa macha"],"tri-tip":["Bordelaise","Alabama white"],"steak":["Picanha","Porterhouse","Ribeye"],"sausage":["Beef & turkey","Indian","Italian","Boudin","Jalapeño cheddar","Dan Dan"],"turkey-breast":["Brined"]},"plain":{"sausage":"Texas"},"universal":["Szechuan","Chimichurri","Rendezvous","Extra spicy","Memphis rub","Hoochie Coochie","Tangy BBQ","Lemon pepper","Alabama white","Molotov serrano","Deep smoky BBQ","Soy mustard","Cochinita","Brown sugar cinnamon","Bordelaise","Italian","Indian","Jeow som","Shawarma","Mexican","Everything bagel","Au poivre","Hibachi white","Hibachi brown","Nando's","Bryant's","Viet Cajun","Red chimichurri","Buffalo","Aji verde","Fruit jam","New Orleans BBQ","Salsa macha","Scott's","NC vinegar","Cajun lemon ranch","Nashville hot","Chipotle brown sugar","Asian","Classic BBQ","Sweet BBQ","Cajun","Lemon butter","Sage & rosemary","Honey chipotle"]}</script>
+<script>
+(() => {
+  const SEED = JSON.parse(document.getElementById("seed").textContent);
+  const $ = (s) => document.querySelector(s);
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const KEY = "sq.ratings";
+  const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } };
+  const R = Object.assign({ v: {}, added: {}, done: {} }, load());
+  const save = () => { R.updated = new Date().toISOString(); try { localStorage.setItem(KEY, JSON.stringify(R)); } catch { toast("Couldn't save on this phone"); } };
+  const toast = (m) => { const t = $("#toast"); t.textContent = m; t.classList.add("show"); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove("show"), 2000); };
+
+  const bases = SEED.bases.slice().sort((a, b) => a.name.localeCompare(b.name));
+  const baseById = Object.fromEntries(bases.map((b) => [b.id, b]));
+  const meats = bases.filter((b) => b.type === "Meat");
+  const norm = (s) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/&/g, "and").replace(/[^a-z0-9]+/g, " ").trim();
+  const key = (b, a) => b + "|" + (a ?? "_");
+  const dish = {}; for (const x of SEED.dishes) dish[key(x.base, x.angle)] = x;
+  const allAngles = [...new Set([...SEED.universal, ...SEED.dishes.map((x) => x.angle).filter(Boolean), ...Object.values(SEED.sheet).flat()])];
+  const findAngle = (name) => allAngles.find((a) => norm(a) === norm(name)) || name.trim();
+
+  // Rows for one base: plain, what exists, the sheet's options, then anything added here.
+  function rowsFor(b) {
+    const rows = [{ b: b.id, a: null }], seen = new Set(["_"]);
+    const push = (a, why) => { const n = norm(a); if (seen.has(n)) return; seen.add(n); rows.push({ b: b.id, a, why }); };
+    for (const x of SEED.dishes) if (x.base === b.id && x.angle) push(x.angle);
+    for (const a of SEED.sheet[b.id] || []) push(a, "sheet");
+    for (const k of Object.keys({ ...R.added, ...R.v })) { const [kb, ka] = k.split("|"); if (kb === b.id && ka !== "_") push(ka); }
+    return rows;
+  }
+  const current = (b, a) => {
+    const d = dish[key(b, a)];
+    if (!a) return baseById[b]?.interest;
+    return d ? (d.interest ?? baseById[b]?.interest) : null;
+  };
+  const fmtV = (v) => (v == null ? "" : String(v).replace(".5", "½"));
+  function rowHTML(r, label) {
+    const k = key(r.b, r.a), v = R.v[k], d = dish[k], cur = current(r.b, r.a);
+    const notes = [];
+    if (d && d.cooks) notes.push(`cooked ${d.cooks}×`); else if (d) notes.push("on the list");
+    if (r.why === "sheet" && !d) notes.push("from the sheet");
+    if (!d && !r.why && r.a) notes.push("new");
+    if (cur != null) notes.push(`now ${fmtV(cur)}${d && r.a && d.interest == null ? " (from plain)" : ""}`);
+    if (d && d.parked) notes.push("parked");
+    const isNew = !d && r.why !== "sheet" && r.a;
+    const btn = (n) => {
+      const on = v != null && v !== "x" && Math.floor(v) === n, isCur = v == null && cur != null && (n === 10 ? cur >= 10 : Math.floor(cur) === n);
+      return `<button class="v ${on ? "on" : ""} ${isCur ? "cur" : ""}" data-v="${n}">${on ? fmtV(v) : n}</button>`;
+    };
+    return `<div class="row" data-k="${esc(k)}"><div class="lbl"><b>${esc(label)}</b><small>${esc(notes.join(" · "))}</small>
+        ${isNew ? `<button class="rm" data-rm>Remove</button>` : ""}</div>
+      <div class="vals"><button class="v x ${v === "x" ? "on" : ""}" data-v="x" title="${d && d.cooks ? "Park it" : "Not its own idea"}">✕</button>${[2, 3, 4, 5, 6, 7, 8, 9, 10].map(btn).join("")}</div></div>`;
+  }
+  const rated = (rows) => rows.filter((r) => R.v[key(r.b, r.a)] != null).length;
+
+  // ---------- views ----------
+  let tab = sessionStorage.getItem("rate.tab") || "meats";
+  const open = new Set(JSON.parse(sessionStorage.getItem("rate.open") || "[]"));
+  const TABS = { meats: "Meats", other: "Sides, desserts & leftovers", angles: "By style" };
+  function baseCard(b) {
+    const rows = rowsFor(b), have = new Set(rows.map((r) => norm(r.a || "_")));
+    const cloud = b.type === "Meat" ? SEED.universal.filter((a) => !have.has(norm(a))) : [];
+    const id = "b:" + b.id, done = R.done[id];
+    const plain = SEED.plain[b.id] ? `Plain (${SEED.plain[b.id]})` : "Plain";
+    return `<details class="card" data-card="${esc(id)}" ${open.has(id) ? "open" : ""}>
+      <summary><span class="nm">${esc(b.name)}</span><span class="ct">${rows.length} dish${rows.length > 1 ? "es" : ""}${rated(rows) ? ` · ${rated(rows)} rated` : ""}</span>${done ? `<span class="ok">✓ done</span>` : `<span class="todo">›</span>`}</summary>
+      ${open.has(id) ? `<div class="body">
+        ${rows.map((r) => rowHTML(r, r.a || plain)).join("")}
+        ${cloud.length ? `<p class="cloudh">Add a style to ${esc(b.name.toLowerCase())}:</p><div class="cloud">${cloud.map((a) => `<button class="add" data-add="${esc(key(b.id, a))}">+ ${esc(a)}</button>`).join("")}</div>` : ""}
+        <div class="customrow"><input class="custom" data-custom="${esc(b.id)}" placeholder="Another style or version…"><button class="btn" data-addcustom="${esc(b.id)}">Add</button></div>
+        <div class="donebar"><button class="btn primary" data-done="${esc(id)}">${done ? "Done ✓ · next" : "Done · next"}</button></div>
+      </div>` : ""}</details>`;
+  }
+  function angleCard(a) {
+    const n = norm(a), rows = [];
+    for (const b of meats) if (rowsFor(b).some((r) => r.a && norm(r.a) === n)) rows.push({ b: b.id, a: rowsFor(b).find((r) => r.a && norm(r.a) === n).a });
+    const have = new Set(rows.map((r) => r.b)), cloud = meats.filter((b) => !have.has(b.id));
+    const id = "a:" + a, done = R.done[id];
+    return `<details class="card" data-card="${esc(id)}" ${open.has(id) ? "open" : ""}>
+      <summary><span class="nm">${esc(a)}</span><span class="ct">on ${rows.length}${rated(rows) ? ` · ${rated(rows)} rated` : ""}</span>${done ? `<span class="ok">✓ done</span>` : `<span class="todo">›</span>`}</summary>
+      ${open.has(id) ? `<div class="body">
+        ${rows.map((r) => rowHTML(r, baseById[r.b].name)).join("") || `<p class="cloudh">Not on anything yet.</p>`}
+        <p class="cloudh">Put ${esc(a)} on:</p><div class="cloud">${cloud.map((b) => `<button class="add" data-add="${esc(key(b.id, a))}">+ ${esc(b.name)}</button>`).join("")}</div>
+        <div class="donebar"><button class="btn primary" data-done="${esc(id)}">${done ? "Done ✓ · next" : "Done · next"}</button></div>
+      </div>` : ""}</details>`;
+  }
+  function cards() {
+    const q = norm($("#q").value || ""), hide = $("#hidedone").checked;
+    let list;
+    if (tab === "angles") list = SEED.universal.slice().sort((a, b) => a.localeCompare(b)).map((a) => ({ id: "a:" + a, name: a, html: () => angleCard(a) }));
+    else list = bases.filter((b) => (tab === "meats") === (b.type === "Meat")).map((b) => ({ id: "b:" + b.id, name: b.name, type: b.type, html: () => baseCard(b) }));
+    return list.filter((c) => (!q || norm(c.name).includes(q)) && (!hide || !R.done[c.id] || open.has(c.id)));
+  }
+  function render() {
+    $("#tabs").innerHTML = Object.entries(TABS).map(([k, v]) => `<button class="tab ${tab === k ? "on" : ""}" data-tab="${k}">${v}</button>`).join("");
+    const cs = cards();
+    let html = cs.map((c) => c.html()).join("");
+    if (tab === "other") { // grouped by type
+      const order = ["Side", "Dessert", "Leftovers"];
+      html = order.map((t) => { const g = cs.filter((c) => c.type === t); return g.length ? `<h3 class="sec">${{ Side: "Sides", Dessert: "Desserts", Leftovers: "Leftovers" }[t]}</h3>${g.map((c) => c.html()).join("")}` : ""; }).join("");
+    }
+    $("#list").innerHTML = html || `<div class="empty">Nothing here.</div>`;
+    status();
+  }
+  function rerenderCard(id) {
+    const el = document.querySelector(`[data-card="${CSS.escape(id)}"]`); if (!el) return render();
+    const c = cards().find((x) => x.id === id) || (tab === "angles" ? { html: () => angleCard(id.slice(2)) } : { html: () => baseCard(baseById[id.slice(2)]) });
+    el.outerHTML = c.html(); status();
+  }
+  function status() {
+    const n = Object.keys(R.v).length;
+    $("#n").textContent = n ? `${n} rated · saved on this phone` : "Nothing rated yet";
+    const ids = tab === "angles" ? SEED.universal.map((a) => "a:" + a) : bases.filter((b) => (tab === "meats") === (b.type === "Meat")).map((b) => "b:" + b.id);
+    $("#prog").textContent = `${ids.filter((i) => R.done[i]).length} of ${ids.length} done`;
+    sessionStorage.setItem("rate.open", JSON.stringify([...open])); sessionStorage.setItem("rate.tab", tab);
+  }
+
+  // ---------- events ----------
+  document.addEventListener("click", (e) => {
+    const t = e.target;
+    const sum = t.closest("summary");
+    if (sum) {
+      e.preventDefault();
+      const id = sum.parentElement.dataset.card;
+      open.has(id) ? open.delete(id) : open.add(id);
+      rerenderCard(id); return;
+    }
+    const tb = t.closest("[data-tab]"); if (tb) { tab = tb.dataset.tab; open.clear(); render(); scrollTo(0, 0); return; }
+    const vb = t.closest("[data-v]");
+    if (vb) {
+      const k = vb.closest("[data-k]").dataset.k, raw = vb.dataset.v, cur = R.v[k];
+      if (raw === "x") R.v[k] = cur === "x" ? undefined : "x";
+      else { const n = +raw; R.v[k] = cur === n ? n + 0.5 : cur === n + 0.5 ? undefined : n; }
+      if (R.v[k] === undefined) delete R.v[k];
+      save(); rerenderCard(vb.closest("[data-card]").dataset.card); return;
+    }
+    const ad = t.closest("[data-add]");
+    if (ad) { R.added[ad.dataset.add] = true; save(); rerenderCard(ad.closest("[data-card]").dataset.card); return; }
+    const rm = t.closest("[data-rm]");
+    if (rm) { const k = rm.closest("[data-k]").dataset.k; delete R.added[k]; delete R.v[k]; save(); rerenderCard(rm.closest("[data-card]").dataset.card); return; }
+    const ac = t.closest("[data-addcustom]");
+    if (ac) addCustom(ac.dataset.addcustom);
+    const dn = t.closest("[data-done]");
+    if (dn) {
+      const id = dn.dataset.done; R.done[id] = true; save(); open.delete(id);
+      const list = cards(), i = list.findIndex((c) => c.id === id);
+      const next = list.slice(i + 1).find((c) => !R.done[c.id]) || list.find((c) => !R.done[c.id] && c.id !== id);
+      if (next) open.add(next.id);
+      render();
+      if (next) document.querySelector(`[data-card="${CSS.escape(next.id)}"]`)?.scrollIntoView({ block: "start", behavior: "smooth" });
+      else toast("All done on this tab");
+      return;
+    }
+    if (t.id === "export") exportIt();
+  });
+  function addCustom(bid) {
+    const inp = document.querySelector(`[data-custom="${CSS.escape(bid)}"]`), name = inp.value.trim(); if (!name) return;
+    R.added[key(bid, findAngle(name))] = true; save(); rerenderCard("b:" + bid);
+  }
+  document.addEventListener("keydown", (e) => { if (e.key === "Enter" && e.target.dataset.custom) addCustom(e.target.dataset.custom); });
+  $("#q").addEventListener("input", render);
+  $("#hidedone").addEventListener("change", render);
+
+  function exportIt() {
+    const text = JSON.stringify({ kind: "bbq-ratings", ...R }, null, 1);
+    const done = (how) => toast(how);
+    if (navigator.clipboard?.writeText) navigator.clipboard.writeText(text).then(() => done("Copied. Or apply it from the site's Settings when you're online."), () => show());
+    else show();
+    function show() {
+      $("#list").insertAdjacentHTML("afterbegin", `<p class="intro">Copy this and send it over, or open the site's Settings when you're back online and press <b>Apply ratings</b>.</p><textarea class="out" readonly>${esc(text)}</textarea>`);
+      scrollTo(0, 0);
+    }
+  }
+
+  render();
+  if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
+})();
+</script>
+</body>
+</html>

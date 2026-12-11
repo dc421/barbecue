@@ -147,7 +147,7 @@
 
   // ---------- data mutations ----------
   function ensureAngle(name) {
-    const hit = st.data.angles.find((a) => a.name.toLowerCase() === name.toLowerCase());
+    const hit = st.data.angles.find((a) => slug(a.name) === slug(name));
     if (hit) return hit.id;
     const id = slug(name); st.data.angles.push({ id, name }); return id;
   }
@@ -474,7 +474,14 @@
     const angles = [...st.data.angles].sort((a, b) => a.name.localeCompare(b.name));
     const dishes = [...st.data.dishes].sort((a, b) => dishName(a).localeCompare(dishName(b)));
     const used = new Set(st.data.log.flatMap((s) => s.dishes));
+    const R = ls.get("sq.ratings"), nR = Object.keys(R?.v || {}).length + Object.keys(R?.added || {}).filter((k) => !(k in (R?.v || {}))).length;
+    const applied = R && ls.get("sq.ratings.applied") === R.updated;
     return `<h3 class="sechead" id="dishes">Dishes</h3>
+      <div class="card"><h3>Rate every dish</h3>
+        <p class="help">Go through every dish and style, decide what's its own idea, and set interest. Works offline once you've opened it.</p>
+        <div class="toolbar tight"><a class="btn primary" href="rate.html">Open the rating page</a>
+        ${nR ? `<button class="btn" data-act="applyRatings">${applied ? "Apply again" : "Apply ratings"} (${nR})</button>` : ""}</div>
+        ${nR && applied ? `<p class="help" style="margin-top:8px">Applied. Press Save to GitHub to keep them.</p>` : ""}</div>
       <div class="card"><h3>Add a dish</h3>
         <p class="help">A dish is a base plus an optional angle. It starts at the base's interest score; override it in the table below.</p>
         <div class="toolbar tight">
@@ -576,6 +583,38 @@
     show(); document.body.append(lb);
   }
 
+  // Fold the rating page's answers (localStorage "sq.ratings") into the catalog.
+  // A number sets interest (creating the dish if new); "x" parks a cooked dish or drops an uncooked one.
+  function applyRatings() {
+    const R = ls.get("sq.ratings"); if (!R) return;
+    const used = new Set(st.data.log.flatMap((s) => s.dishes));
+    const n = { made: 0, set: 0, parked: 0, dropped: 0 };
+    const drop = (d) => {
+      if (!d) return;
+      if (used.has(d.id) || (!d.angle && !st.data.dishes.some((x) => x.base === d.base && x.angle))) { if (!d.parked) n.parked++; d.parked = true; }
+      else { st.data.dishes = st.data.dishes.filter((x) => x !== d); n.dropped++; }
+    };
+    for (const [k, v] of Object.entries(R.v || {})) {
+      const [bid, a] = k.split("|"), b = st.data.bases.find((x) => x.id === bid); if (!b) continue;
+      if (a === "_") {
+        const d = st.data.dishes.find((x) => x.id === bid);
+        if (v === "x") drop(d); else { b.interest = v; if (d) d.parked = false; n.set++; }
+        continue;
+      }
+      const aid = st.data.angles.find((x) => slug(x.name) === slug(a))?.id, d = aid && st.data.dishes.find((x) => x.id === `${bid}--${aid}`);
+      if (v === "x") { drop(d); continue; }
+      const id = ensureDish(bid, ensureAngle(a)); if (!d) n.made++;
+      Object.assign(st.data.dishes.find((x) => x.id === id), { interest: v, parked: false }); n.set++;
+    }
+    for (const k of Object.keys(R.added || {})) {   // added but left unrated: a dish at the base's interest
+      if (k in (R.v || {})) continue;
+      const [bid, a] = k.split("|"); if (!st.data.bases.some((x) => x.id === bid)) continue;
+      const before = st.data.dishes.length; ensureDish(bid, ensureAngle(a)); n.made += st.data.dishes.length - before;
+    }
+    ls.set("sq.ratings.applied", R.updated); markDirty(); renderSettings();
+    toast(`${n.made} new dishes, ${n.set} interests set, ${n.parked} parked, ${n.dropped} removed`);
+  }
+
   // Open a cook day as a form in the Journal (switching to it, with filters cleared so it shows).
   function openEditor(s) {
     if (!s) return;
@@ -608,6 +647,7 @@
     const row = (sel) => a.closest(sel);
     switch (act) {
       case "save": saveRemote(); break;
+      case "applyRatings": applyRatings(); break;
       case "clearSel": st.selected.clear(); renderPick(); renderTray(); break;
       case "logSel": {
         st.logDate = $("#logDate").value || todayISO();

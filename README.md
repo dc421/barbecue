@@ -48,6 +48,7 @@ Every page has its own link (`#/...`), so the browser back button and bookmarks 
 - **Journal** (`#/journal`): one card per cook day with photos, the day note, and each dish's grade and notes. Searchable and filterable by type. **+ Log a cook** starts today's card. **Edit** on any card turns it into a form: date, note, grades and notes, and an "Add a dish" box (pick an existing dish, or type a new one like "Pork ribs Memphis"). `#/journal?day=2025-03-07` shows a single day.
 - **By dish** (`#/journal?by=dish`): a photo grid of every base, most-cooked first.
 - **Dish page** (`#/dish/chicken`, `#/dish/chicken?angle=indian`): stats (cooks, average and best grade, last made, queue score), interest and parked controls, a chip per angle, and a timeline of every cook. `#/angle/indian` does the same for one angle across dishes.
+- **Rating page** (`rate.html`, linked from Settings): every dish, plus a tap-to-add cloud of styles, for deciding what's its own idea and setting interest. Works offline (a service worker, `sw.js`, caches just this page) and saves on the device; **Settings → Apply ratings** folds the answers into the catalog. Its dish list is a snapshot baked in by `import/build_rate.py`.
 - **Settings** (gear, `#/settings`): GitHub saving and backup, the full dish/base/angle tables with bulk import, and the scoring decay.
 
 Dish names link to their dish page everywhere. A dish's timeline shows only the photos tagged with that dish, plus a link to the rest of the day's photos. Grades are separate from interest scores and don't affect the queue.
