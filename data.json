@@ -5,7 +5,7 @@
   "dims": {
    "dish": {
     "label": "Exact same dish",
-    "weight": 1.0,
+    "weight": 1,
     "tau": 65
    },
    "base": {
@@ -33,9 +33,9 @@
    "proteins": [
     "beef"
    ],
-   "interest": 8.0,
-   "smokeHrs": 10.0,
-   "hours": 10.0,
+   "interest": 8,
+   "smokeHrs": 10,
+   "hours": 10,
    "overnight": false,
    "prepDays": null,
    "smoker": true,
@@ -50,8 +50,8 @@
     "beef"
    ],
    "interest": 6.5,
-   "smokeHrs": 9.0,
-   "hours": 8.0,
+   "smokeHrs": 9,
+   "hours": 8,
    "overnight": true,
    "prepDays": null,
    "smoker": true,
@@ -66,10 +66,10 @@
     "pork"
    ],
    "interest": 6.5,
-   "smokeHrs": 9.0,
-   "hours": 8.0,
+   "smokeHrs": 9,
+   "hours": 8,
    "overnight": true,
-   "prepDays": 10.0,
+   "prepDays": 10,
    "smoker": true,
    "leftoversOf": "",
    "notes": ""
@@ -82,8 +82,8 @@
     "beef"
    ],
    "interest": 5.5,
-   "smokeHrs": 7.0,
-   "hours": 7.0,
+   "smokeHrs": 7,
+   "hours": 7,
    "overnight": true,
    "prepDays": null,
    "smoker": true,
@@ -98,8 +98,8 @@
     "chicken"
    ],
    "interest": 7.5,
-   "smokeHrs": 3.0,
-   "hours": 3.0,
+   "smokeHrs": 3,
+   "hours": 3,
    "overnight": false,
    "prepDays": null,
    "smoker": true,
@@ -114,8 +114,8 @@
     "pork"
    ],
    "interest": 5.5,
-   "smokeHrs": 4.0,
-   "hours": 4.0,
+   "smokeHrs": 4,
+   "hours": 4,
    "overnight": false,
    "prepDays": null,
    "smoker": true,
@@ -129,9 +129,9 @@
    "proteins": [
     "pork"
    ],
-   "interest": 7.0,
-   "smokeHrs": 6.0,
-   "hours": 6.0,
+   "interest": 7,
+   "smokeHrs": 6,
+   "hours": 6,
    "overnight": false,
    "prepDays": null,
    "smoker": true,
@@ -145,9 +145,9 @@
    "proteins": [
     "beef"
    ],
-   "interest": 5.0,
-   "smokeHrs": 1.0,
-   "hours": 1.0,
+   "interest": 5,
+   "smokeHrs": 1,
+   "hours": 1,
    "overnight": false,
    "prepDays": null,
    "smoker": true,
@@ -161,9 +161,9 @@
    "proteins": [
     "beef"
    ],
-   "interest": 5.0,
+   "interest": 5,
    "smokeHrs": null,
-   "hours": 2.0,
+   "hours": 2,
    "overnight": false,
    "prepDays": null,
    "smoker": false,
@@ -178,8 +178,8 @@
     "lamb"
    ],
    "interest": 4.5,
-   "smokeHrs": 1.0,
-   "hours": 1.0,
+   "smokeHrs": 1,
+   "hours": 1,
    "overnight": false,
    "prepDays": null,
    "smoker": true,
@@ -194,8 +194,8 @@
     "lamb"
    ],
    "interest": 4.5,
-   "smokeHrs": 8.0,
-   "hours": 8.0,
+   "smokeHrs": 8,
+   "hours": 8,
    "overnight": false,
    "prepDays": null,
    "smoker": true,
@@ -211,7 +211,7 @@
    ],
    "interest": 4.5,
    "smokeHrs": null,
-   "hours": 1.0,
+   "hours": 1,
    "overnight": false,
    "prepDays": null,
    "smoker": false,
@@ -223,9 +223,9 @@
    "name": "Ranch/baked beans",
    "type": "Side",
    "proteins": [],
-   "interest": 4.5,
-   "smokeHrs": 4.0,
-   "hours": 4.0,
+   "interest": 3.5,
+   "smokeHrs": 4,
+   "hours": 4,
    "overnight": false,
    "prepDays": null,
    "smoker": true,
@@ -241,7 +241,7 @@
    ],
    "interest": 4.5,
    "smokeHrs": null,
-   "hours": 1.0,
+   "hours": 1,
    "overnight": false,
    "prepDays": null,
    "smoker": false,
@@ -257,7 +257,7 @@
    ],
    "interest": 4.5,
    "smokeHrs": null,
-   "hours": 2.0,
+   "hours": 2,
    "overnight": false,
    "prepDays": null,
    "smoker": false,
@@ -301,9 +301,9 @@
    "proteins": [
     "chicken"
    ],
-   "interest": 4.0,
-   "smokeHrs": 3.0,
-   "hours": 3.0,
+   "interest": 4,
+   "smokeHrs": 3,
+   "hours": 3,
    "overnight": false,
    "prepDays": null,
    "smoker": true,
@@ -317,9 +317,9 @@
    "proteins": [
     "pork"
    ],
-   "interest": 4.0,
-   "smokeHrs": 7.0,
-   "hours": 7.0,
+   "interest": 4,
+   "smokeHrs": 7,
+   "hours": 7,
    "overnight": false,
    "prepDays": null,
    "smoker": true,
@@ -331,9 +331,9 @@
    "name": "Peanut butter pie",
    "type": "Dessert",
    "proteins": [],
-   "interest": 4.0,
+   "interest": 4,
    "smokeHrs": null,
-   "hours": 1.0,
+   "hours": 1,
    "overnight": false,
    "prepDays": null,
    "smoker": false,
@@ -347,9 +347,9 @@
    "proteins": [
     "duck"
    ],
-   "interest": 4.0,
-   "smokeHrs": 5.0,
-   "hours": 5.0,
+   "interest": 4,
+   "smokeHrs": 5,
+   "hours": 5,
    "overnight": false,
    "prepDays": null,
    "smoker": true,
@@ -361,9 +361,9 @@
    "name": "Collard greens",
    "type": "Side",
    "proteins": [],
-   "interest": 4.0,
+   "interest": 4,
    "smokeHrs": null,
-   "hours": 2.0,
+   "hours": 2,
    "overnight": false,
    "prepDays": null,
    "smoker": false,
@@ -375,7 +375,7 @@
    "name": "Mac and cheese",
    "type": "Side",
    "proteins": [],
-   "interest": 4.0,
+   "interest": 4,
    "smokeHrs": null,
    "hours": 0.5,
    "overnight": false,
@@ -391,9 +391,9 @@
    "proteins": [
     "fish"
    ],
-   "interest": 4.0,
-   "smokeHrs": 1.0,
-   "hours": 1.0,
+   "interest": 4,
+   "smokeHrs": 1,
+   "hours": 1,
    "overnight": false,
    "prepDays": null,
    "smoker": true,
@@ -407,9 +407,9 @@
    "proteins": [
     "pork"
    ],
-   "interest": 4.0,
+   "interest": 4,
    "smokeHrs": null,
-   "hours": 1.0,
+   "hours": 1,
    "overnight": false,
    "prepDays": null,
    "smoker": false,
@@ -423,7 +423,7 @@
    "proteins": [
     "pork"
    ],
-   "interest": 4.0,
+   "interest": 4,
    "smokeHrs": null,
    "hours": 0.5,
    "overnight": false,
@@ -439,7 +439,7 @@
    "proteins": [
     "beef"
    ],
-   "interest": 4.0,
+   "interest": 4,
    "smokeHrs": null,
    "hours": 0.5,
    "overnight": false,
@@ -455,11 +455,11 @@
    "proteins": [
     "beef"
    ],
-   "interest": 4.0,
-   "smokeHrs": 12.0,
-   "hours": 12.0,
+   "interest": 4,
+   "smokeHrs": 12,
+   "hours": 12,
    "overnight": true,
-   "prepDays": 14.0,
+   "prepDays": 14,
    "smoker": true,
    "leftoversOf": "",
    "notes": ""
@@ -472,8 +472,8 @@
     "venison"
    ],
    "interest": 3.5,
-   "smokeHrs": 6.0,
-   "hours": 6.0,
+   "smokeHrs": 6,
+   "hours": 6,
    "overnight": false,
    "prepDays": null,
    "smoker": true,
@@ -488,8 +488,8 @@
     "pork"
    ],
    "interest": 3.5,
-   "smokeHrs": 3.0,
-   "hours": 3.0,
+   "smokeHrs": 3,
+   "hours": 3,
    "overnight": false,
    "prepDays": null,
    "smoker": true,
@@ -519,7 +519,7 @@
    "proteins": [],
    "interest": 3.5,
    "smokeHrs": null,
-   "hours": 1.0,
+   "hours": 1,
    "overnight": false,
    "prepDays": null,
    "smoker": false,
@@ -566,10 +566,10 @@
     "pork"
    ],
    "interest": 3.5,
-   "smokeHrs": 3.0,
-   "hours": 3.0,
+   "smokeHrs": 3,
+   "hours": 3,
    "overnight": false,
-   "prepDays": 1.0,
+   "prepDays": 1,
    "smoker": true,
    "leftoversOf": "",
    "notes": ""
@@ -580,8 +580,8 @@
    "type": "Dessert",
    "proteins": [],
    "interest": 3.5,
-   "smokeHrs": 1.0,
-   "hours": 1.0,
+   "smokeHrs": 1,
+   "hours": 1,
    "overnight": false,
    "prepDays": null,
    "smoker": true,
@@ -595,7 +595,7 @@
    "proteins": [],
    "interest": 3.5,
    "smokeHrs": null,
-   "hours": 1.0,
+   "hours": 1,
    "overnight": false,
    "prepDays": null,
    "smoker": false,
@@ -610,8 +610,8 @@
     "beef"
    ],
    "interest": 3.5,
-   "smokeHrs": 6.0,
-   "hours": 6.0,
+   "smokeHrs": 6,
+   "hours": 6,
    "overnight": false,
    "prepDays": null,
    "smoker": true,
@@ -652,8 +652,8 @@
    "type": "Side",
    "proteins": [],
    "interest": 3.5,
-   "smokeHrs": 1.0,
-   "hours": 1.0,
+   "smokeHrs": 1,
+   "hours": 1,
    "overnight": false,
    "prepDays": null,
    "smoker": true,
@@ -682,8 +682,8 @@
    "type": "Side",
    "proteins": [],
    "interest": 3.5,
-   "smokeHrs": 1.0,
-   "hours": 1.0,
+   "smokeHrs": 1,
+   "hours": 1,
    "overnight": false,
    "prepDays": null,
    "smoker": false,
@@ -713,8 +713,8 @@
     "pork"
    ],
    "interest": 3.5,
-   "smokeHrs": 1.0,
-   "hours": 1.0,
+   "smokeHrs": 1,
+   "hours": 1,
    "overnight": false,
    "prepDays": null,
    "smoker": true,
@@ -728,7 +728,7 @@
    "proteins": [],
    "interest": 3.5,
    "smokeHrs": null,
-   "hours": 1.0,
+   "hours": 1,
    "overnight": false,
    "prepDays": null,
    "smoker": false,
@@ -740,9 +740,9 @@
    "name": "Cole slaw",
    "type": "Side",
    "proteins": [],
-   "interest": 4.0,
+   "interest": 4,
    "smokeHrs": null,
-   "hours": 0.0,
+   "hours": 0,
    "overnight": false,
    "prepDays": null,
    "smoker": false,
@@ -773,9 +773,9 @@
    "proteins": [
     "beef"
    ],
-   "interest": 3.0,
-   "smokeHrs": 3.0,
-   "hours": 3.0,
+   "interest": 3,
+   "smokeHrs": 3,
+   "hours": 3,
    "overnight": false,
    "prepDays": null,
    "smoker": true,
@@ -789,11 +789,11 @@
    "proteins": [
     "pork"
    ],
-   "interest": 3.0,
-   "smokeHrs": 3.0,
-   "hours": 3.0,
+   "interest": 3,
+   "smokeHrs": 3,
+   "hours": 3,
    "overnight": false,
-   "prepDays": 1.0,
+   "prepDays": 1,
    "smoker": true,
    "leftoversOf": "",
    "notes": ""
@@ -803,7 +803,7 @@
    "name": "Fries",
    "type": "Side",
    "proteins": [],
-   "interest": 3.0,
+   "interest": 3,
    "smokeHrs": null,
    "hours": 0.5,
    "overnight": false,
@@ -817,7 +817,7 @@
    "name": "Biscuits",
    "type": "Side",
    "proteins": [],
-   "interest": 3.0,
+   "interest": 3,
    "smokeHrs": null,
    "hours": 0.5,
    "overnight": false,
@@ -831,7 +831,7 @@
    "name": "Dirty rice",
    "type": "Side",
    "proteins": [],
-   "interest": 3.0,
+   "interest": 3,
    "smokeHrs": null,
    "hours": 0.5,
    "overnight": false,
@@ -845,7 +845,7 @@
    "name": "Fried okra",
    "type": "Side",
    "proteins": [],
-   "interest": 3.0,
+   "interest": 3,
    "smokeHrs": null,
    "hours": 0.5,
    "overnight": false,
@@ -861,7 +861,7 @@
    "proteins": [
     "shellfish"
    ],
-   "interest": 3.0,
+   "interest": 3,
    "smokeHrs": 0.5,
    "hours": 0.5,
    "overnight": false,
@@ -879,9 +879,9 @@
     "chicken",
     "pork"
    ],
-   "interest": 3.0,
-   "smokeHrs": 1.0,
-   "hours": 1.0,
+   "interest": 3,
+   "smokeHrs": 1,
+   "hours": 1,
    "overnight": false,
    "prepDays": null,
    "smoker": false,
@@ -897,9 +897,9 @@
     "chicken",
     "pork"
    ],
-   "interest": 3.0,
-   "smokeHrs": 2.0,
-   "hours": 2.0,
+   "interest": 3,
+   "smokeHrs": 2,
+   "hours": 2,
    "overnight": false,
    "prepDays": null,
    "smoker": false,
@@ -911,9 +911,9 @@
    "name": "Mustard/pickle potato salad",
    "type": "Side",
    "proteins": [],
-   "interest": 3.0,
+   "interest": 3,
    "smokeHrs": null,
-   "hours": 0.0,
+   "hours": 0,
    "overnight": false,
    "prepDays": null,
    "smoker": false,
@@ -927,9 +927,9 @@
    "proteins": [
     "fish"
    ],
-   "interest": 3.0,
-   "smokeHrs": 1.0,
-   "hours": 1.0,
+   "interest": 3,
+   "smokeHrs": 1,
+   "hours": 1,
    "overnight": false,
    "prepDays": null,
    "smoker": true,
@@ -941,7 +941,7 @@
    "name": "Black eyed peas",
    "type": "Side",
    "proteins": [],
-   "interest": 3.0,
+   "interest": 3,
    "smokeHrs": null,
    "hours": 0.5,
    "overnight": false,
@@ -955,9 +955,9 @@
    "name": "Peaches",
    "type": "Dessert",
    "proteins": [],
-   "interest": 3.0,
-   "smokeHrs": 1.0,
-   "hours": 1.0,
+   "interest": 3,
+   "smokeHrs": 1,
+   "hours": 1,
    "overnight": false,
    "prepDays": null,
    "smoker": true,
@@ -973,7 +973,7 @@
    ],
    "interest": 4.5,
    "smokeHrs": 1.5,
-   "hours": 1.0,
+   "hours": 1,
    "overnight": false,
    "prepDays": null,
    "smoker": true,
@@ -986,8 +986,8 @@
    "type": "Side",
    "proteins": [],
    "interest": 4.5,
-   "smokeHrs": 2.0,
-   "hours": 2.0,
+   "smokeHrs": 2,
+   "hours": 2,
    "overnight": false,
    "prepDays": null,
    "smoker": true,
@@ -1017,9 +1017,9 @@
    "proteins": [
     "beef"
    ],
-   "interest": 3.0,
+   "interest": 3,
    "smokeHrs": null,
-   "hours": 1.0,
+   "hours": 1,
    "overnight": false,
    "prepDays": null,
    "smoker": false,
@@ -1033,9 +1033,9 @@
    "proteins": [
     "pork"
    ],
-   "interest": 9.0,
-   "smokeHrs": 10.0,
-   "hours": 10.0,
+   "interest": 9,
+   "smokeHrs": 10,
+   "hours": 10,
    "overnight": false,
    "prepDays": null,
    "smoker": true,
@@ -1064,8 +1064,8 @@
    "type": "Side",
    "proteins": [],
    "interest": 2.5,
-   "smokeHrs": 2.0,
-   "hours": 2.0,
+   "smokeHrs": 2,
+   "hours": 2,
    "overnight": false,
    "prepDays": null,
    "smoker": true,
@@ -1080,8 +1080,8 @@
     "cheese"
    ],
    "interest": 2.5,
-   "smokeHrs": 3.0,
-   "hours": 3.0,
+   "smokeHrs": 3,
+   "hours": 3,
    "overnight": false,
    "prepDays": null,
    "smoker": true,
@@ -1109,9 +1109,9 @@
    "proteins": [
     "beef"
    ],
-   "interest": 10.0,
-   "smokeHrs": 16.0,
-   "hours": 12.0,
+   "interest": 10,
+   "smokeHrs": 16,
+   "hours": 12,
    "overnight": true,
    "prepDays": null,
    "smoker": true,
@@ -1125,9 +1125,9 @@
    "proteins": [
     "pork"
    ],
-   "interest": 9.0,
-   "smokeHrs": 5.0,
-   "hours": 6.0,
+   "interest": 9,
+   "smokeHrs": 5,
+   "hours": 6,
    "overnight": false,
    "prepDays": null,
    "smoker": true,
@@ -1141,11 +1141,11 @@
    "proteins": [
     "beef"
    ],
-   "interest": 9.0,
-   "smokeHrs": 3.0,
-   "hours": 3.0,
+   "interest": 9,
+   "smokeHrs": 3,
+   "hours": 3,
    "overnight": false,
-   "prepDays": 1.0,
+   "prepDays": 1,
    "smoker": true,
    "leftoversOf": "",
    "notes": "Texas, beef & turkey, Indian, Italian, boudin, jalapeno cheddar, Dan Dan"
@@ -1158,7 +1158,7 @@
     "beef"
    ],
    "interest": 6.5,
-   "smokeHrs": 1.0,
+   "smokeHrs": 1,
    "hours": 0.5,
    "overnight": false,
    "prepDays": null,
@@ -1171,9 +1171,9 @@
    "name": "Scalloped potatoes",
    "type": "Side",
    "proteins": [],
-   "interest": 5.0,
-   "smokeHrs": 4.0,
-   "hours": 4.0,
+   "interest": 5,
+   "smokeHrs": 4,
+   "hours": 4,
    "overnight": false,
    "prepDays": null,
    "smoker": true,
@@ -1185,9 +1185,9 @@
    "name": "Pineapple",
    "type": "Dessert",
    "proteins": [],
-   "interest": 4.0,
-   "smokeHrs": 1.0,
-   "hours": 1.0,
+   "interest": 4,
+   "smokeHrs": 1,
+   "hours": 1,
    "overnight": false,
    "prepDays": null,
    "smoker": true,
@@ -1204,7 +1204,7 @@
    ],
    "interest": 5.5,
    "smokeHrs": null,
-   "hours": 1.0,
+   "hours": 1,
    "overnight": false,
    "prepDays": null,
    "smoker": false,
@@ -1216,9 +1216,9 @@
    "name": "Cauliflower",
    "type": "Side",
    "proteins": [],
-   "interest": 5.0,
-   "smokeHrs": 4.0,
-   "hours": 2.0,
+   "interest": 5,
+   "smokeHrs": 4,
+   "hours": 2,
    "overnight": false,
    "prepDays": null,
    "smoker": true,
@@ -1232,9 +1232,9 @@
    "proteins": [
     "turkey"
    ],
-   "interest": 6.0,
-   "smokeHrs": 4.0,
-   "hours": 4.0,
+   "interest": 6,
+   "smokeHrs": 4,
+   "hours": 4,
    "overnight": false,
    "prepDays": null,
    "smoker": true,
@@ -1250,7 +1250,7 @@
    ],
    "interest": 4.5,
    "smokeHrs": null,
-   "hours": 2.0,
+   "hours": 2,
    "overnight": false,
    "prepDays": null,
    "smoker": false,
@@ -1264,11 +1264,11 @@
    "proteins": [
     "pork"
    ],
-   "interest": 12.0,
-   "smokeHrs": 18.0,
-   "hours": 18.0,
+   "interest": 12,
+   "smokeHrs": 18,
+   "hours": 18,
    "overnight": false,
-   "prepDays": 30.0,
+   "prepDays": 30,
    "smoker": true,
    "leftoversOf": "",
    "notes": ""
@@ -1620,6 +1620,74 @@
   {
    "id": "steak-and-cheese",
    "name": "Steak & cheese"
+  },
+  {
+   "id": "brined",
+   "name": "Brined"
+  },
+  {
+   "id": "fruit-wood",
+   "name": "Fruit wood"
+  },
+  {
+   "id": "crispy-skin",
+   "name": "Crispy skin"
+  },
+  {
+   "id": "cold-smoked",
+   "name": "Cold smoked"
+  },
+  {
+   "id": "beef-and-turkey",
+   "name": "Beef & turkey"
+  },
+  {
+   "id": "boudin",
+   "name": "Boudin"
+  },
+  {
+   "id": "dan-dan",
+   "name": "Dan Dan"
+  },
+  {
+   "id": "picanha",
+   "name": "Picanha"
+  },
+  {
+   "id": "porterhouse",
+   "name": "Porterhouse"
+  },
+  {
+   "id": "cheese-and-lettuce",
+   "name": "Cheese and lettuce"
+  },
+  {
+   "id": "onion-and-cilantro",
+   "name": "Onion & cilantro"
+  },
+  {
+   "id": "el-dorado-salsa",
+   "name": "El Dorado salsa"
+  },
+  {
+   "id": "la-barbecue",
+   "name": "La Barbecue"
+  },
+  {
+   "id": "distant-relatives",
+   "name": "Distant Relatives"
+  },
+  {
+   "id": "refried",
+   "name": "Refried"
+  },
+  {
+   "id": "cheddar",
+   "name": "Cheddar"
+  },
+  {
+   "id": "raspberry",
+   "name": "Raspberry"
   }
  ],
  "dishes": [
@@ -1752,14 +1820,6 @@
    "parked": false
   },
   {
-   "id": "sandwich",
-   "base": "sandwich",
-   "angle": null,
-   "interest": null,
-   "notes": "",
-   "parked": false
-  },
-  {
    "id": "chicken-sausage",
    "base": "chicken-sausage",
    "angle": null,
@@ -1837,7 +1897,7 @@
    "angle": null,
    "interest": null,
    "notes": "",
-   "parked": false
+   "parked": true
   },
   {
    "id": "pastrami",
@@ -1906,14 +1966,6 @@
   {
    "id": "smoked-cobbler",
    "base": "smoked-cobbler",
-   "angle": null,
-   "interest": null,
-   "notes": "",
-   "parked": false
-  },
-  {
-   "id": "cheesecake",
-   "base": "cheesecake",
    "angle": null,
    "interest": null,
    "notes": "",
@@ -1997,7 +2049,7 @@
    "angle": null,
    "interest": null,
    "notes": "",
-   "parked": false
+   "parked": true
   },
   {
    "id": "tacos",
@@ -2005,7 +2057,7 @@
    "angle": null,
    "interest": null,
    "notes": "",
-   "parked": false
+   "parked": true
   },
   {
    "id": "meatloaf",
@@ -2149,7 +2201,7 @@
    "angle": null,
    "interest": null,
    "notes": "",
-   "parked": false
+   "parked": true
   },
   {
    "id": "oysters",
@@ -2197,7 +2249,7 @@
    "angle": null,
    "interest": null,
    "notes": "",
-   "parked": false
+   "parked": true
   },
   {
    "id": "sausage",
@@ -2218,14 +2270,6 @@
   {
    "id": "scalloped-potatoes",
    "base": "scalloped-potatoes",
-   "angle": null,
-   "interest": null,
-   "notes": "",
-   "parked": false
-  },
-  {
-   "id": "pineapple",
-   "base": "pineapple",
    "angle": null,
    "interest": null,
    "notes": "",
@@ -2293,7 +2337,7 @@
    "angle": null,
    "interest": null,
    "notes": "",
-   "parked": false
+   "parked": true
   },
   {
    "id": "queso",
@@ -2307,7 +2351,7 @@
    "id": "pork-ribs--baby-backs",
    "base": "pork-ribs",
    "angle": "baby-backs",
-   "interest": null,
+   "interest": 3,
    "notes": "",
    "parked": false
   },
@@ -2317,7 +2361,7 @@
    "angle": null,
    "interest": null,
    "notes": "",
-   "parked": false
+   "parked": true
   },
   {
    "id": "whole-turkey",
@@ -2325,7 +2369,7 @@
    "angle": null,
    "interest": null,
    "notes": "",
-   "parked": false
+   "parked": true
   },
   {
    "id": "tuna",
@@ -2365,7 +2409,7 @@
    "angle": "lemon-pepper",
    "interest": null,
    "notes": "",
-   "parked": false
+   "parked": true
   },
   {
    "id": "chicken--szechuan",
@@ -2389,7 +2433,7 @@
    "angle": "chipotle-brown-sugar",
    "interest": null,
    "notes": "",
-   "parked": false
+   "parked": true
   },
   {
    "id": "chicken--nashville-hot",
@@ -2403,7 +2447,7 @@
    "id": "beef-ribs--szechuan",
    "base": "beef-ribs",
    "angle": "szechuan",
-   "interest": null,
+   "interest": 7.5,
    "notes": "",
    "parked": false
   },
@@ -2429,7 +2473,7 @@
    "angle": "sweet-bbq",
    "interest": null,
    "notes": "",
-   "parked": false
+   "parked": true
   },
   {
    "id": "burnt-ends--indian",
@@ -2445,7 +2489,7 @@
    "angle": "asian",
    "interest": null,
    "notes": "",
-   "parked": false
+   "parked": true
   },
   {
    "id": "pork-belly--sweet-bbq",
@@ -2453,7 +2497,7 @@
    "angle": "sweet-bbq",
    "interest": null,
    "notes": "",
-   "parked": false
+   "parked": true
   },
   {
    "id": "pork-belly--szechuan",
@@ -2485,7 +2529,7 @@
    "angle": "cajun",
    "interest": null,
    "notes": "",
-   "parked": false
+   "parked": true
   },
   {
    "id": "pineapple--brown-sugar-cinnamon",
@@ -2501,7 +2545,7 @@
    "angle": "",
    "interest": null,
    "notes": "",
-   "parked": false
+   "parked": true
   },
   {
    "id": "pulled-pork--whole-hog",
@@ -2549,7 +2593,7 @@
    "angle": "alabama-white",
    "interest": null,
    "notes": "",
-   "parked": false
+   "parked": true
   },
   {
    "id": "steak--filet",
@@ -2589,7 +2633,7 @@
    "angle": "honey-chipotle",
    "interest": null,
    "notes": "",
-   "parked": false
+   "parked": true
   },
   {
    "id": "croissant--blue-october",
@@ -2603,6 +2647,590 @@
    "id": "sandwich--steak-and-cheese",
    "base": "sandwich",
    "angle": "steak-and-cheese",
+   "interest": null,
+   "notes": "",
+   "parked": false
+  },
+  {
+   "id": "bacon-ribs--szechuan",
+   "base": "bacon-ribs",
+   "angle": "szechuan",
+   "interest": 6,
+   "notes": "",
+   "parked": false
+  },
+  {
+   "id": "beef-ribs--indian",
+   "base": "beef-ribs",
+   "angle": "indian",
+   "interest": 8,
+   "notes": "",
+   "parked": false
+  },
+  {
+   "id": "chicken--buffalo",
+   "base": "chicken",
+   "angle": "buffalo",
+   "interest": 4,
+   "notes": "",
+   "parked": false
+  },
+  {
+   "id": "chicken--red-chimichurri",
+   "base": "chicken",
+   "angle": "red-chimichurri",
+   "interest": 4.5,
+   "notes": "",
+   "parked": false
+  },
+  {
+   "id": "chicken--hibachi-brown",
+   "base": "chicken",
+   "angle": "hibachi-brown",
+   "interest": 5.5,
+   "notes": "",
+   "parked": false
+  },
+  {
+   "id": "chicken--hibachi-white",
+   "base": "chicken",
+   "angle": "hibachi-white",
+   "interest": 5.5,
+   "notes": "",
+   "parked": false
+  },
+  {
+   "id": "chicken--aji-verde",
+   "base": "chicken",
+   "angle": "aji-verde",
+   "interest": 5,
+   "notes": "",
+   "parked": false
+  },
+  {
+   "id": "chicken--viet-cajun",
+   "base": "chicken",
+   "angle": "viet-cajun",
+   "interest": 3.5,
+   "notes": "",
+   "parked": false
+  },
+  {
+   "id": "chicken--tangy-bbq",
+   "base": "chicken",
+   "angle": "tangy-bbq",
+   "interest": 5.5,
+   "notes": "",
+   "parked": false
+  },
+  {
+   "id": "chicken--deep-smoky-bbq",
+   "base": "chicken",
+   "angle": "deep-smoky-bbq",
+   "interest": 5,
+   "notes": "",
+   "parked": false
+  },
+  {
+   "id": "chicken--au-poivre",
+   "base": "chicken",
+   "angle": "au-poivre",
+   "interest": 4,
+   "notes": "",
+   "parked": false
+  },
+  {
+   "id": "chicken--brined",
+   "base": "chicken",
+   "angle": "brined",
+   "interest": 6.5,
+   "notes": "",
+   "parked": false
+  },
+  {
+   "id": "chicken--fruit-wood",
+   "base": "chicken",
+   "angle": "fruit-wood",
+   "interest": 6.5,
+   "notes": "",
+   "parked": false
+  },
+  {
+   "id": "lamb-shoulder--shawarma",
+   "base": "lamb-shoulder",
+   "angle": "shawarma",
+   "interest": 4,
+   "notes": "",
+   "parked": false
+  },
+  {
+   "id": "lamb-shoulder--indian",
+   "base": "lamb-shoulder",
+   "angle": "indian",
+   "interest": 4,
+   "notes": "",
+   "parked": false
+  },
+  {
+   "id": "pork-belly--crispy-skin",
+   "base": "pork-belly",
+   "angle": "crispy-skin",
+   "interest": 7.5,
+   "notes": "",
+   "parked": false
+  },
+  {
+   "id": "pork-belly--brown-sugar-cinnamon",
+   "base": "pork-belly",
+   "angle": "brown-sugar-cinnamon",
+   "interest": 6,
+   "notes": "",
+   "parked": false
+  },
+  {
+   "id": "pork-belly--hoochie-coochie",
+   "base": "pork-belly",
+   "angle": "hoochie-coochie",
+   "interest": 5,
+   "notes": "",
+   "parked": false
+  },
+  {
+   "id": "pork-belly--deep-smoky-bbq",
+   "base": "pork-belly",
+   "angle": "deep-smoky-bbq",
+   "interest": 6,
+   "notes": "",
+   "parked": false
+  },
+  {
+   "id": "pork-belly--soy-mustard",
+   "base": "pork-belly",
+   "angle": "soy-mustard",
+   "interest": 6.5,
+   "notes": "",
+   "parked": false
+  },
+  {
+   "id": "pork-belly--cochinita",
+   "base": "pork-belly",
+   "angle": "cochinita",
+   "interest": 7,
+   "notes": "",
+   "parked": false
+  },
+  {
+   "id": "pork-belly--indian",
+   "base": "pork-belly",
+   "angle": "indian",
+   "interest": 7.5,
+   "notes": "",
+   "parked": false
+  },
+  {
+   "id": "pork-belly--hibachi-brown",
+   "base": "pork-belly",
+   "angle": "hibachi-brown",
+   "interest": 7,
+   "notes": "",
+   "parked": false
+  },
+  {
+   "id": "pork-ribs--hoochie-coochie",
+   "base": "pork-ribs",
+   "angle": "hoochie-coochie",
+   "interest": 6,
+   "notes": "",
+   "parked": false
+  },
+  {
+   "id": "pork-ribs--tangy-bbq",
+   "base": "pork-ribs",
+   "angle": "tangy-bbq",
+   "interest": 6,
+   "notes": "",
+   "parked": false
+  },
+  {
+   "id": "pork-belly--jeow-som",
+   "base": "pork-belly",
+   "angle": "jeow-som",
+   "interest": 5,
+   "notes": "",
+   "parked": false
+  },
+  {
+   "id": "pork-belly--fruit-jam",
+   "base": "pork-belly",
+   "angle": "fruit-jam",
+   "interest": 6.5,
+   "notes": "",
+   "parked": false
+  },
+  {
+   "id": "pork-steak--cochinita",
+   "base": "pork-steak",
+   "angle": "cochinita",
+   "interest": 7,
+   "notes": "",
+   "parked": false
+  },
+  {
+   "id": "pulled-pork--scott-s",
+   "base": "pulled-pork",
+   "angle": "scott-s",
+   "interest": 9,
+   "notes": "",
+   "parked": false
+  },
+  {
+   "id": "pulled-pork--hoochie-coochie",
+   "base": "pulled-pork",
+   "angle": "hoochie-coochie",
+   "interest": 8,
+   "notes": "",
+   "parked": false
+  },
+  {
+   "id": "salmon--cold-smoked",
+   "base": "salmon",
+   "angle": "cold-smoked",
+   "interest": 5.5,
+   "notes": "",
+   "parked": false
+  },
+  {
+   "id": "sausage--beef-and-turkey",
+   "base": "sausage",
+   "angle": "beef-and-turkey",
+   "interest": 8.5,
+   "notes": "",
+   "parked": false
+  },
+  {
+   "id": "sausage--italian",
+   "base": "sausage",
+   "angle": "italian",
+   "interest": 5,
+   "notes": "",
+   "parked": false
+  },
+  {
+   "id": "sausage--boudin",
+   "base": "sausage",
+   "angle": "boudin",
+   "interest": 7,
+   "notes": "",
+   "parked": false
+  },
+  {
+   "id": "sausage--dan-dan",
+   "base": "sausage",
+   "angle": "dan-dan",
+   "interest": 8,
+   "notes": "",
+   "parked": false
+  },
+  {
+   "id": "steak--picanha",
+   "base": "steak",
+   "angle": "picanha",
+   "interest": 7,
+   "notes": "",
+   "parked": false
+  },
+  {
+   "id": "steak--porterhouse",
+   "base": "steak",
+   "angle": "porterhouse",
+   "interest": 5,
+   "notes": "",
+   "parked": false
+  },
+  {
+   "id": "tri-tip--bordelaise",
+   "base": "tri-tip",
+   "angle": "bordelaise",
+   "interest": 5,
+   "notes": "",
+   "parked": false
+  },
+  {
+   "id": "tri-tip--alabama-white",
+   "base": "tri-tip",
+   "angle": "alabama-white",
+   "interest": 5,
+   "notes": "",
+   "parked": false
+  },
+  {
+   "id": "trout--cold-smoked",
+   "base": "trout",
+   "angle": "cold-smoked",
+   "interest": 4.5,
+   "notes": "",
+   "parked": false
+  },
+  {
+   "id": "turkey-breast--brined",
+   "base": "turkey-breast",
+   "angle": "brined",
+   "interest": 5.5,
+   "notes": "",
+   "parked": false
+  },
+  {
+   "id": "pork-ribs--extra-spicy",
+   "base": "pork-ribs",
+   "angle": "extra-spicy",
+   "interest": 5,
+   "notes": "",
+   "parked": false
+  },
+  {
+   "id": "burnt-ends--brown-sugar-cinnamon",
+   "base": "burnt-ends",
+   "angle": "brown-sugar-cinnamon",
+   "interest": 4,
+   "notes": "",
+   "parked": false
+  },
+  {
+   "id": "burnt-ends--szechuan",
+   "base": "burnt-ends",
+   "angle": "szechuan",
+   "interest": 4,
+   "notes": "",
+   "parked": false
+  },
+  {
+   "id": "burnt-ends--bordelaise",
+   "base": "burnt-ends",
+   "angle": "bordelaise",
+   "interest": 4,
+   "notes": "",
+   "parked": false
+  },
+  {
+   "id": "burnt-ends--italian",
+   "base": "burnt-ends",
+   "angle": "italian",
+   "interest": 3,
+   "notes": "",
+   "parked": false
+  },
+  {
+   "id": "burnt-ends--mexican",
+   "base": "burnt-ends",
+   "angle": "mexican",
+   "interest": 3.5,
+   "notes": "",
+   "parked": false
+  },
+  {
+   "id": "burnt-ends--hibachi-brown",
+   "base": "burnt-ends",
+   "angle": "hibachi-brown",
+   "interest": 4,
+   "notes": "",
+   "parked": false
+  },
+  {
+   "id": "tacos--salsa-macha",
+   "base": "tacos",
+   "angle": "salsa-macha",
+   "interest": 4,
+   "notes": "",
+   "parked": false
+  },
+  {
+   "id": "tacos--cheese-and-lettuce",
+   "base": "tacos",
+   "angle": "cheese-and-lettuce",
+   "interest": 6,
+   "notes": "",
+   "parked": false
+  },
+  {
+   "id": "tacos--onion-and-cilantro",
+   "base": "tacos",
+   "angle": "onion-and-cilantro",
+   "interest": 5,
+   "notes": "",
+   "parked": false
+  },
+  {
+   "id": "tacos--red-chimichurri",
+   "base": "tacos",
+   "angle": "red-chimichurri",
+   "interest": 5,
+   "notes": "",
+   "parked": false
+  },
+  {
+   "id": "tacos--el-dorado-salsa",
+   "base": "tacos",
+   "angle": "el-dorado-salsa",
+   "interest": 6,
+   "notes": "",
+   "parked": false
+  },
+  {
+   "id": "cole-slaw--la-barbecue",
+   "base": "cole-slaw",
+   "angle": "la-barbecue",
+   "interest": 4,
+   "notes": "",
+   "parked": false
+  },
+  {
+   "id": "cole-slaw--distant-relatives",
+   "base": "cole-slaw",
+   "angle": "distant-relatives",
+   "interest": 3,
+   "notes": "",
+   "parked": false
+  },
+  {
+   "id": "collard-greens--extra-spicy",
+   "base": "collard-greens",
+   "angle": "extra-spicy",
+   "interest": 4.5,
+   "notes": "",
+   "parked": false
+  },
+  {
+   "id": "ranch-baked-beans--refried",
+   "base": "ranch-baked-beans",
+   "angle": "refried",
+   "interest": 4,
+   "notes": "",
+   "parked": false
+  },
+  {
+   "id": "sauce--chimichurri",
+   "base": "sauce",
+   "angle": "chimichurri",
+   "interest": 4,
+   "notes": "",
+   "parked": false
+  },
+  {
+   "id": "sauce--hoochie-coochie",
+   "base": "sauce",
+   "angle": "hoochie-coochie",
+   "interest": 4,
+   "notes": "",
+   "parked": false
+  },
+  {
+   "id": "pork-ribs--molotov-serrano",
+   "base": "pork-ribs",
+   "angle": "molotov-serrano",
+   "interest": 7.5,
+   "notes": "",
+   "parked": false
+  },
+  {
+   "id": "sauce--tangy-bbq",
+   "base": "sauce",
+   "angle": "tangy-bbq",
+   "interest": 4,
+   "notes": "",
+   "parked": false
+  },
+  {
+   "id": "sauce--deep-smoky-bbq",
+   "base": "sauce",
+   "angle": "deep-smoky-bbq",
+   "interest": 4,
+   "notes": "",
+   "parked": false
+  },
+  {
+   "id": "sauce--soy-mustard",
+   "base": "sauce",
+   "angle": "soy-mustard",
+   "interest": 4,
+   "notes": "",
+   "parked": false
+  },
+  {
+   "id": "sauce--fruit-jam",
+   "base": "sauce",
+   "angle": "fruit-jam",
+   "interest": 4,
+   "notes": "",
+   "parked": false
+  },
+  {
+   "id": "cheesecake--cheddar",
+   "base": "cheesecake",
+   "angle": "cheddar",
+   "interest": 4,
+   "notes": "",
+   "parked": false
+  },
+  {
+   "id": "cheesecake--raspberry",
+   "base": "cheesecake",
+   "angle": "raspberry",
+   "interest": 4,
+   "notes": "",
+   "parked": false
+  },
+  {
+   "id": "burnt-ends--shawarma",
+   "base": "burnt-ends",
+   "angle": "shawarma",
+   "interest": 3,
+   "notes": "",
+   "parked": false
+  },
+  {
+   "id": "beef-ribs--chimichurri",
+   "base": "beef-ribs",
+   "angle": "chimichurri",
+   "interest": null,
+   "notes": "",
+   "parked": false
+  },
+  {
+   "id": "beef-ribs--au-poivre",
+   "base": "beef-ribs",
+   "angle": "au-poivre",
+   "interest": null,
+   "notes": "",
+   "parked": false
+  },
+  {
+   "id": "beef-ribs--hibachi-white",
+   "base": "beef-ribs",
+   "angle": "hibachi-white",
+   "interest": null,
+   "notes": "",
+   "parked": false
+  },
+  {
+   "id": "burgers--cajun-lemon-ranch",
+   "base": "burgers",
+   "angle": "cajun-lemon-ranch",
+   "interest": null,
+   "notes": "",
+   "parked": false
+  },
+  {
+   "id": "burnt-ends--everything-bagel",
+   "base": "burnt-ends",
+   "angle": "everything-bagel",
+   "interest": null,
+   "notes": "",
+   "parked": false
+  },
+  {
+   "id": "pork-ribs--memphis-rub",
+   "base": "pork-ribs",
+   "angle": "memphis-rub",
    "interest": null,
    "notes": "",
    "parked": false
