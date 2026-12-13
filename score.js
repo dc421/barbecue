@@ -26,7 +26,7 @@
   function scoreDish(d, data, asOf, idx) {
     const dims = data.settings.dims;
     const baseOf = (x) => idx.bases[x.base] || {};
-    const interest = d.parked ? 0 : (d.interest ?? baseOf(d).interest ?? 0);
+    const interest = d.interest ?? baseOf(d).interest ?? 0;   // 0 = off the board
     const T = toDay(asOf);
     // A side sauce ("with Alabama white") counts as a same-angle hit for dishes with that angle.
     const angleSlug = d.angle && idx.angles[d.angle] ? slug(idx.angles[d.angle].name) : null;

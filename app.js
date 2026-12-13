@@ -40,7 +40,7 @@
   const st = {
     data: null, idx: null, cooks: null, dirty: false, sha: null, selected: new Set(),
     route: { view: "pick", id: "", q: {} },
-    f: { asOf: todayISO(), type: "All", maxHours: "", hideOvernight: false, q: "", showParked: false },
+    f: { asOf: todayISO(), type: "All", maxHours: "", hideOvernight: false, q: "" },
     logDate: todayISO(),
     j: { q: "", type: "All" },
     editing: null,   // id of the cook day open for editing in the Journal
@@ -164,7 +164,7 @@
   function ensureDish(baseId, angleId) {
     const id = angleId ? `${baseId}--${angleId}` : baseId;
     if (!st.data.dishes.find((d) => d.id === id))
-      st.data.dishes.push({ id, base: baseId, angle: angleId || null, interest: null, notes: "", parked: false });
+      st.data.dishes.push({ id, base: baseId, angle: angleId || null, interest: null, notes: "" });
     return id;
   }
   // Add dishes to the session on `date` (creating it). If a plain "base only" placeholder from the
@@ -244,12 +244,12 @@
   const chips = (list, cur, attr) => `<div class="chips">${list.map((t) => `<button class="chip ${cur === t ? "on" : ""}" ${attr}="${t}">${t}</button>`).join("")}</div>`;
 
   // Up next
-  function scored({ withParked = false } = {}) {
+  // Interest 0 takes a dish off the board; `all` keeps it (the By interest list).
+  function scored({ all = false } = {}) {
     const f = st.f, q = f.q.trim().toLowerCase();
     return st.data.dishes
       .filter((d) => {
         const b = st.idx.bases[d.base] || {};
-        if (d.parked && !f.showParked && !withParked) return false;
         if (b.type === "Sauce") return false;
         if (f.type !== "All" && b.type !== f.type) return false;
         if (f.maxHours !== "" && b.hours != null && b.hours > +f.maxHours) return false;
@@ -258,13 +258,14 @@
         return true;
       })
       .map((d) => ({ d, ...S.scoreDish(d, st.data, f.asOf, st.idx) }))
+      .filter((r) => all || r.interest > 0)
       .sort((a, b) => b.score - a.score || b.interest - a.interest);
   }
   // Up next: the board sorted by score (recency-decayed interest), or every dish sorted by interest.
   function renderPick() {
     const f = st.f, byInterest = st.route.q.by === "interest";
     const dimWord = { dish: "made it", base: "same base", angle: "same angle", protein: "same protein" };
-    const nFilters = [f.type !== "All", f.maxHours !== "", f.hideOvernight, !byInterest && f.showParked, f.asOf !== todayISO()].filter(Boolean).length;
+    const nFilters = [f.type !== "All", f.maxHours !== "", f.hideOvernight, f.asOf !== todayISO()].filter(Boolean).length;
     const info = (r) => {
       const b = st.idx.bases[r.d.base] || {}, mine = st.cooks.dish[r.d.id] || [];
       const sm = summarize(mine), cover = sm.cover ? sm : summarize(st.cooks.base[r.d.base]);   // this angle's own photo first
@@ -283,7 +284,7 @@
       const why = !showWhy ? "" : r.reasons.slice(0, 3).map((y) => `<span>−${Math.round(y.hit * 100)}% ${dimWord[y.dim]}: ${esc(dishName(st.idx.dishes[y.dish]))}${y.with ? ` with ${esc(y.with)}` : ""}, ${y.ago}d</span>`).join("");
       const num = byInterest ? `<span class="lead"></span><span class="qnum ${own ? "" : "inh"}" title="${own ? "Interest" : `Interest (${esc(x.b.name)}'s default)`}">${fmtI(r.interestRaw)}</span>`
         : `<span class="lead"></span>${scoreHTML(r, x)}`;
-      return `<li class="qrow ${x.sel ? "sel" : ""} ${r.d.parked ? "parked" : ""}" data-pick="${esc(r.d.id)}">
+      return `<li class="qrow ${x.sel ? "sel" : ""} ${r.interest === 0 ? "zero" : ""}" data-pick="${esc(r.d.id)}">
           <button class="qsel" aria-label="${x.sel ? "Unselect" : "Add to a cook"}">${x.sel ? "✓" : n}</button>
           <a class="qthumb" href="${href.dish(r.d.base, r.d.angle)}" tabindex="-1" aria-hidden="true">${coverHTML(x.cover, x.b.name || r.d.base)}</a>
           <div class="qmain">
@@ -303,18 +304,15 @@
           <label class="field">Cooking on <input type="date" data-f="asOf" value="${f.asOf}"></label>
           <label class="field">Max hrs <input type="number" min="0" step="0.5" data-f="maxHours" value="${f.maxHours}" class="num"></label>
           <label class="check"><input type="checkbox" data-f="hideOvernight" ${f.hideOvernight ? "checked" : ""}> No overnight</label>
-          ${byInterest ? "" : `<label class="check"><input type="checkbox" data-f="showParked" ${f.showParked ? "checked" : ""}> Show parked</label>`}
         </div></details>`;
     const ideas = st.data.ideas ? `<p class="ideas"><span class="caps">Other ideas</span> ${esc(st.data.ideas)}</p>` : "";
 
     if (byInterest) {
-      const all = scored({ withParked: true }).map((r) => ({ ...r, interestRaw: r.d.interest ?? st.idx.bases[r.d.base]?.interest ?? null }));
-      const byI = (a, b) => (b.interestRaw ?? -1) - (a.interestRaw ?? -1) || dishName(a.d).localeCompare(dishName(b.d));
-      const live = all.filter((r) => !r.d.parked).sort(byI), parked = all.filter((r) => r.d.parked).sort(byI);
+      const all = scored({ all: true }).map((r) => ({ ...r, interestRaw: r.d.interest ?? st.idx.bases[r.d.base]?.interest ?? null }));
+      all.sort((a, b) => (b.interestRaw ?? -1) - (a.interestRaw ?? -1) || dishName(a.d).localeCompare(dishName(b.d)));
       main(`${tools}
-        <p class="sub">${plural(live.length, "dish", "dishes")}, highest interest first. Dimmed numbers come from the dish's default; set one on the dish page or the rating page.</p>
-        <ol class="queue">${live.map((r, i) => row(r, i + 1, false)).join("")}</ol>
-        ${parked.length ? `<h3 class="sechead">Parked<small>${plural(parked.length, "dish", "dishes")} · off the board</small></h3><ol class="queue">${parked.map((r, i) => row(r, live.length + i + 1, false)).join("")}</ol>` : ""}
+        <p class="sub">${plural(all.length, "dish", "dishes")}, highest interest first. Interest 0 keeps a dish off Up next. Dimmed numbers come from the dish's default; set one on the dish page or the rating page.</p>
+        <ol class="queue">${all.map((r, i) => row(r, i + 1, false)).join("")}</ol>
         ${all.length ? "" : `<div class="empty">Nothing matches those filters.</div>`}${ideas}`);
       return;
     }
@@ -457,7 +455,7 @@
     const queueDish = !isDish ? null : sub ? st.idx.dishes[sub === "_" ? id : `${id}--${sub}`] : ofBase.length === 1 ? ofBase[0] : null;
     const tune = !isDish ? "" : queueDish
       ? `<div class="tune" data-dish="${esc(queueDish.id)}"><label class="field">Interest <input class="num" type="number" step="0.5" data-k="interest" value="${queueDish.interest ?? ""}" placeholder="${subject.interest ?? ""}"></label>
-          <label class="check"><input type="checkbox" data-k="parked" ${queueDish.parked ? "checked" : ""}> Parked (off Up next)</label>
+          <small class="muted">0 keeps it off Up next</small>
           <label class="field nexttime">Next time <textarea data-k="next" rows="1" placeholder="Ideas to try: wood, brine, technique…">${esc(queueDish.next || "")}</textarea></label>
           ${ofBase.length > 1 && subject.next ? `<p class="muted nexttime">Any ${esc(subject.name.toLowerCase())}: ${esc(subject.next)}</p>` : ""}</div>`
       : `<div class="tune" data-base="${esc(id)}"><label class="field">Interest <input class="num" type="number" step="0.5" data-k="interest" value="${subject.interest ?? ""}"></label>
@@ -540,11 +538,10 @@
         <div class="toolbar tight"><button class="btn primary" data-act="bulk">Import</button></div></div>
 
       <div class="card"><h3>Dishes <small class="muted">${dishes.length}</small></h3>
-        <p class="help">Blank interest = use the base's score. Parked dishes score 0 and hide from Up next.</p>
-        <div class="scroll"><table><tr><th>Dish</th><th>Interest</th><th>Parked</th><th>Notes</th><th></th></tr>
+        <p class="help">Blank interest = use the base's score. Interest 0 keeps a dish off Up next.</p>
+        <div class="scroll"><table><tr><th>Dish</th><th>Interest</th><th>Notes</th><th></th></tr>
         ${dishes.map((d) => `<tr data-dish="${esc(d.id)}"><td class="dname">${dishHTML(d)}</td>
           <td><input class="num" type="number" step="0.5" data-k="interest" value="${d.interest ?? ""}" placeholder="${st.idx.bases[d.base]?.interest ?? ""}"></td>
-          <td><input type="checkbox" data-k="parked" ${d.parked ? "checked" : ""}></td>
           <td><input data-k="notes" value="${esc(d.notes)}"></td>
           <td>${used.has(d.id) ? "" : `<button class="btn ghost sm" data-act="delDish" title="Delete" aria-label="Delete">✕</button>`}</td></tr>`).join("")}
         </table></div></div>
@@ -628,30 +625,30 @@
   }
 
   // Fold the rating page's answers (localStorage "sq.ratings") into the catalog.
-  // A number sets interest (creating the dish if new); "x" parks a cooked dish or drops an uncooked one.
+  // A number sets interest (creating the dish if new); "x" sets a cooked dish to 0 or drops an uncooked one.
   // Ratings from the rating page. Rounds before the 12/12/26 cleanup (no "built") were already applied and
   // name dishes that no longer exist, so they're never offered again.
   function ratingsRound() { const R = ls.get("sq.ratings"); return R && R.built ? R : null; }
   function applyRatings() {
     const R = ratingsRound(); if (!R) return;
     const used = new Set(st.data.log.flatMap((s) => s.dishes));
-    const n = { made: 0, set: 0, parked: 0, dropped: 0 };
+    const n = { made: 0, set: 0, zeroed: 0, dropped: 0 };
     const drop = (d) => {
       if (!d) return;
-      if (used.has(d.id) || (!d.angle && !st.data.dishes.some((x) => x.base === d.base && x.angle))) { if (!d.parked) n.parked++; d.parked = true; }
+      if (used.has(d.id) || (!d.angle && !st.data.dishes.some((x) => x.base === d.base && x.angle))) { if (d.interest !== 0) n.zeroed++; d.interest = 0; }
       else { st.data.dishes = st.data.dishes.filter((x) => x !== d); n.dropped++; }
     };
     for (const [k, v] of Object.entries(R.v || {})) {
       const [bid, a] = k.split("|"), b = st.data.bases.find((x) => x.id === bid); if (!b) continue;
       if (a === "_") {
         const d = st.data.dishes.find((x) => x.id === bid);
-        if (v === "x") drop(d); else { b.interest = v; if (d) d.parked = false; n.set++; }
+        if (v === "x") drop(d); else { b.interest = v; if (d) d.interest = null; n.set++; }   // plain follows the base
         continue;
       }
       const aid = st.data.angles.find((x) => slug(x.name) === slug(a))?.id, d = aid && st.data.dishes.find((x) => x.id === `${bid}--${aid}`);
       if (v === "x") { drop(d); continue; }
       const id = ensureDish(bid, ensureAngle(a)); if (!d) n.made++;
-      Object.assign(st.data.dishes.find((x) => x.id === id), { interest: v, parked: false }); n.set++;
+      st.data.dishes.find((x) => x.id === id).interest = v; n.set++;
     }
     for (const k of Object.keys(R.added || {})) {   // added but left unrated: a dish at the base's interest
       if (k in (R.v || {})) continue;
@@ -659,7 +656,7 @@
       const before = st.data.dishes.length; ensureDish(bid, ensureAngle(a)); n.made += st.data.dishes.length - before;
     }
     ls.set("sq.ratings.applied", R.updated); markDirty(); renderSettings();
-    toast(`${n.made} new dishes, ${n.set} interests set, ${n.parked} parked, ${n.dropped} removed`);
+    toast(`${n.made} new dishes, ${n.set} interests set, ${n.zeroed} set to 0, ${n.dropped} removed`);
   }
 
   // Open a cook day as a form in the Journal (switching to it, with filters cleared so it shows).
@@ -817,7 +814,7 @@
     const dishRow = t.closest("[data-dish]"), baseRow = t.closest("[data-base]"), sessRow = t.closest("[data-sess]"), dimBox = t.closest("[data-dim]");
     if (dishRow) {
       const d = st.data.dishes.find((x) => x.id === dishRow.dataset.dish);
-      d[k] = k === "interest" ? numv(t.value) : k === "parked" ? t.checked : t.value;
+      d[k] = k === "interest" ? numv(t.value) : t.value;
       if (k === "next" && !d.next) delete d.next;
     } else if (baseRow) {
       const b = st.data.bases.find((x) => x.id === baseRow.dataset.base);

@@ -104,8 +104,7 @@
    "prepDays": null,
    "smoker": true,
    "leftoversOf": "",
-   "notes": "brined, fruit wood",
-   "next": "Brined · Fruit wood"
+   "notes": ""
   },
   {
    "id": "pork-steak",
@@ -1336,22 +1335,6 @@
    "notes": ""
   },
   {
-   "id": "stuffed-peppers",
-   "name": "Stuffed peppers",
-   "type": "Meat",
-   "proteins": [
-    "beef"
-   ],
-   "interest": 4,
-   "smokeHrs": null,
-   "hours": null,
-   "overnight": false,
-   "prepDays": null,
-   "smoker": true,
-   "leftoversOf": "",
-   "notes": ""
-  },
-  {
    "id": "salami",
    "name": "Salami",
    "type": "Meat",
@@ -1565,7 +1548,6 @@
    "angle": null,
    "interest": null,
    "notes": "",
-   "parked": false,
    "next": "with Chimichurri / Au poivre / Hibachi white"
   },
   {
@@ -1573,136 +1555,119 @@
    "base": "flat-iron",
    "angle": null,
    "interest": null,
-   "notes": "",
-   "parked": false
+   "notes": ""
   },
   {
    "id": "bacon-ribs",
    "base": "bacon-ribs",
    "angle": null,
    "interest": null,
-   "notes": "",
-   "parked": false
+   "notes": ""
   },
   {
    "id": "burnt-ends",
    "base": "burnt-ends",
    "angle": null,
    "interest": null,
-   "notes": "",
-   "parked": false
+   "notes": ""
   },
   {
    "id": "pork-steak",
    "base": "pork-steak",
    "angle": null,
    "interest": null,
-   "notes": "",
-   "parked": false
+   "notes": ""
   },
   {
    "id": "cevapi",
    "base": "cevapi",
    "angle": null,
    "interest": null,
-   "notes": "",
-   "parked": false
+   "notes": ""
   },
   {
    "id": "texas-red-chili",
    "base": "texas-red-chili",
    "angle": null,
    "interest": null,
-   "notes": "",
-   "parked": false
+   "notes": ""
   },
   {
    "id": "rack-of-lamb",
    "base": "rack-of-lamb",
    "angle": null,
    "interest": null,
-   "notes": "",
-   "parked": false
+   "notes": ""
   },
   {
    "id": "lamb-shoulder",
    "base": "lamb-shoulder",
    "angle": null,
    "interest": null,
-   "notes": "",
-   "parked": false
+   "notes": ""
   },
   {
    "id": "chorizo",
    "base": "chorizo",
    "angle": null,
    "interest": null,
-   "notes": "",
-   "parked": false
+   "notes": ""
   },
   {
    "id": "ranch-baked-beans",
    "base": "ranch-baked-beans",
    "angle": null,
    "interest": null,
-   "notes": "",
-   "parked": false
+   "notes": ""
   },
   {
    "id": "brisket-milanesa",
    "base": "brisket-milanesa",
    "angle": null,
    "interest": null,
-   "notes": "",
-   "parked": false
+   "notes": ""
   },
   {
    "id": "pork-chili-verde",
    "base": "pork-chili-verde",
    "angle": null,
    "interest": null,
-   "notes": "",
-   "parked": false
+   "notes": ""
   },
   {
    "id": "hush-puppies",
    "base": "hush-puppies",
    "angle": null,
    "interest": null,
-   "notes": "",
-   "parked": false
+   "notes": ""
   },
   {
    "id": "chicken-sausage",
    "base": "chicken-sausage",
    "angle": null,
    "interest": null,
-   "notes": "",
-   "parked": false
+   "notes": ""
   },
   {
    "id": "porchetta",
    "base": "porchetta",
    "angle": null,
    "interest": null,
-   "notes": "",
-   "parked": false
+   "notes": ""
   },
   {
    "id": "peanut-butter-pie",
    "base": "peanut-butter-pie",
    "angle": null,
    "interest": null,
-   "notes": "",
-   "parked": false
+   "notes": ""
   },
   {
    "id": "duck-breast",
    "base": "duck-breast",
    "angle": null,
    "interest": null,
-   "notes": "",
-   "parked": false
+   "notes": ""
   },
   {
    "id": "collard-greens",
@@ -1710,7 +1675,6 @@
    "angle": null,
    "interest": null,
    "notes": "",
-   "parked": false,
    "next": "Extra spicy"
   },
   {
@@ -1718,184 +1682,161 @@
    "base": "mac-and-cheese",
    "angle": null,
    "interest": null,
-   "notes": "",
-   "parked": false
+   "notes": ""
   },
   {
    "id": "salmon",
    "base": "salmon",
    "angle": null,
    "interest": null,
-   "notes": "",
-   "parked": false
+   "notes": ""
   },
   {
    "id": "pork-hash-and-rice",
    "base": "pork-hash-and-rice",
    "angle": null,
    "interest": null,
-   "notes": "",
-   "parked": false
+   "notes": ""
   },
   {
    "id": "grits",
    "base": "grits",
    "angle": null,
    "interest": null,
-   "notes": "",
-   "parked": false
+   "notes": ""
   },
   {
    "id": "croissant",
    "base": "croissant",
    "angle": null,
    "interest": null,
-   "notes": "",
-   "parked": false
+   "notes": ""
   },
   {
    "id": "pastrami",
    "base": "pastrami",
    "angle": null,
    "interest": null,
-   "notes": "",
-   "parked": false
+   "notes": ""
   },
   {
    "id": "pulled-venison",
    "base": "pulled-venison",
    "angle": null,
    "interest": null,
-   "notes": "",
-   "parked": false
+   "notes": ""
   },
   {
    "id": "pork-loin",
    "base": "pork-loin",
    "angle": null,
    "interest": null,
-   "notes": "",
-   "parked": false
+   "notes": ""
   },
   {
    "id": "lobster",
    "base": "lobster",
    "angle": null,
    "interest": null,
-   "notes": "",
-   "parked": false
+   "notes": ""
   },
   {
    "id": "banana-pudding",
    "base": "banana-pudding",
    "angle": null,
    "interest": null,
-   "notes": "",
-   "parked": false
+   "notes": ""
   },
   {
    "id": "breakfast-sausage",
    "base": "breakfast-sausage",
    "angle": null,
    "interest": null,
-   "notes": "",
-   "parked": false
+   "notes": ""
   },
   {
    "id": "swordfish",
    "base": "swordfish",
    "angle": null,
    "interest": null,
-   "notes": "",
-   "parked": false
+   "notes": ""
   },
   {
    "id": "loukaniko",
    "base": "loukaniko",
    "angle": null,
    "interest": null,
-   "notes": "",
-   "parked": false
+   "notes": ""
   },
   {
    "id": "smoked-cobbler",
    "base": "smoked-cobbler",
    "angle": null,
    "interest": null,
-   "notes": "",
-   "parked": false
+   "notes": ""
   },
   {
    "id": "bologna",
    "base": "bologna",
    "angle": null,
    "interest": null,
-   "notes": "",
-   "parked": false
+   "notes": ""
   },
   {
    "id": "fried-pickles",
    "base": "fried-pickles",
    "angle": null,
    "interest": null,
-   "notes": "",
-   "parked": false
+   "notes": ""
   },
   {
    "id": "fried-green-tomatoes",
    "base": "fried-green-tomatoes",
    "angle": null,
    "interest": null,
-   "notes": "",
-   "parked": false
+   "notes": ""
   },
   {
    "id": "corn-ribs",
    "base": "corn-ribs",
    "angle": null,
    "interest": null,
-   "notes": "",
-   "parked": false
+   "notes": ""
   },
   {
    "id": "runzas",
    "base": "runzas",
    "angle": null,
    "interest": null,
-   "notes": "",
-   "parked": false
+   "notes": ""
   },
   {
    "id": "chile-rellenos",
    "base": "chile-rellenos",
    "angle": null,
    "interest": null,
-   "notes": "",
-   "parked": false
+   "notes": ""
   },
   {
    "id": "green-spaghetti",
    "base": "green-spaghetti",
    "angle": null,
    "interest": null,
-   "notes": "",
-   "parked": false
+   "notes": ""
   },
   {
    "id": "texas-twinkies",
    "base": "texas-twinkies",
    "angle": null,
    "interest": null,
-   "notes": "",
-   "parked": false
+   "notes": ""
   },
   {
    "id": "key-lime-pie",
    "base": "key-lime-pie",
    "angle": null,
    "interest": null,
-   "notes": "",
-   "parked": false
+   "notes": ""
   },
   {
    "id": "cole-slaw",
@@ -1903,7 +1844,6 @@
    "angle": null,
    "interest": null,
    "notes": "",
-   "parked": false,
    "next": "La Barbecue · Distant Relatives"
   },
   {
@@ -1911,104 +1851,91 @@
    "base": "meatloaf",
    "angle": null,
    "interest": null,
-   "notes": "",
-   "parked": false
+   "notes": ""
   },
   {
    "id": "bratwurst",
    "base": "bratwurst",
    "angle": null,
    "interest": null,
-   "notes": "",
-   "parked": false
+   "notes": ""
   },
   {
    "id": "fries",
    "base": "fries",
    "angle": null,
    "interest": null,
-   "notes": "",
-   "parked": false
+   "notes": ""
   },
   {
    "id": "biscuits",
    "base": "biscuits",
    "angle": null,
    "interest": null,
-   "notes": "",
-   "parked": false
+   "notes": ""
   },
   {
    "id": "dirty-rice",
    "base": "dirty-rice",
    "angle": null,
    "interest": null,
-   "notes": "",
-   "parked": false
+   "notes": ""
   },
   {
    "id": "fried-okra",
    "base": "fried-okra",
    "angle": null,
    "interest": null,
-   "notes": "",
-   "parked": false
+   "notes": ""
   },
   {
    "id": "shrimp",
    "base": "shrimp",
    "angle": null,
    "interest": null,
-   "notes": "",
-   "parked": false
+   "notes": ""
   },
   {
    "id": "brunswick-stew",
    "base": "brunswick-stew",
    "angle": null,
    "interest": null,
-   "notes": "",
-   "parked": false
+   "notes": ""
   },
   {
    "id": "burgoo",
    "base": "burgoo",
    "angle": null,
    "interest": null,
-   "notes": "",
-   "parked": false
+   "notes": ""
   },
   {
    "id": "mustard-pickle-potato-salad",
    "base": "mustard-pickle-potato-salad",
    "angle": null,
    "interest": null,
-   "notes": "",
-   "parked": false
+   "notes": ""
   },
   {
    "id": "trout",
    "base": "trout",
    "angle": null,
    "interest": null,
-   "notes": "",
-   "parked": false
+   "notes": ""
   },
   {
    "id": "black-eyed-peas",
    "base": "black-eyed-peas",
    "angle": null,
    "interest": null,
-   "notes": "",
-   "parked": false
+   "notes": ""
   },
   {
    "id": "peaches",
    "base": "peaches",
    "angle": null,
    "interest": null,
-   "notes": "",
-   "parked": false
+   "notes": ""
   },
   {
    "id": "tri-tip",
@@ -2016,7 +1943,6 @@
    "angle": null,
    "interest": null,
    "notes": "",
-   "parked": false,
    "next": "with Bordelaise / Alabama white"
   },
   {
@@ -2024,16 +1950,14 @@
    "base": "loaded-baked-potato-salad",
    "angle": null,
    "interest": null,
-   "notes": "",
-   "parked": false
+   "notes": ""
   },
   {
    "id": "corned-beef-hash",
    "base": "corned-beef-hash",
    "angle": null,
    "interest": null,
-   "notes": "",
-   "parked": false
+   "notes": ""
   },
   {
    "id": "pulled-pork",
@@ -2041,7 +1965,6 @@
    "angle": null,
    "interest": null,
    "notes": "",
-   "parked": false,
    "next": "Scott's · with Hoochie Coochie"
   },
   {
@@ -2049,32 +1972,28 @@
    "base": "oysters",
    "angle": null,
    "interest": null,
-   "notes": "",
-   "parked": false
+   "notes": ""
   },
   {
    "id": "mushrooms",
    "base": "mushrooms",
    "angle": null,
    "interest": null,
-   "notes": "",
-   "parked": false
+   "notes": ""
   },
   {
    "id": "halloumi",
    "base": "halloumi",
    "angle": null,
    "interest": null,
-   "notes": "",
-   "parked": false
+   "notes": ""
   },
   {
    "id": "hoppin-john",
    "base": "hoppin-john",
    "angle": null,
    "interest": null,
-   "notes": "",
-   "parked": false
+   "notes": ""
   },
   {
    "id": "brisket",
@@ -2082,7 +2001,6 @@
    "angle": null,
    "interest": null,
    "notes": "",
-   "parked": false,
    "next": "with Deep smoky BBQ"
   },
   {
@@ -2091,7 +2009,6 @@
    "angle": "memphis",
    "interest": null,
    "notes": "",
-   "parked": false,
    "next": "Memphis rub · with Hoochie Coochie / Tangy BBQ"
   },
   {
@@ -2100,7 +2017,6 @@
    "angle": null,
    "interest": null,
    "notes": "",
-   "parked": false,
    "next": "Beef & turkey"
   },
   {
@@ -2108,8 +2024,7 @@
    "base": "burgers",
    "angle": null,
    "interest": null,
-   "notes": "",
-   "parked": false
+   "notes": ""
   },
   {
    "id": "scalloped-potatoes",
@@ -2117,7 +2032,6 @@
    "angle": null,
    "interest": null,
    "notes": "",
-   "parked": false,
    "next": "Green chile"
   },
   {
@@ -2125,48 +2039,42 @@
    "base": "enchiladas",
    "angle": null,
    "interest": null,
-   "notes": "",
-   "parked": false
+   "notes": ""
   },
   {
    "id": "cauliflower",
    "base": "cauliflower",
    "angle": null,
    "interest": null,
-   "notes": "",
-   "parked": false
+   "notes": ""
   },
   {
    "id": "turkey-breast",
    "base": "turkey-breast",
    "angle": null,
    "interest": null,
-   "notes": "",
-   "parked": false
+   "notes": ""
   },
   {
    "id": "brisket-cornbread",
    "base": "brisket-cornbread",
    "angle": null,
    "interest": null,
-   "notes": "",
-   "parked": false
+   "notes": ""
   },
   {
    "id": "whole-hog",
    "base": "whole-hog",
    "angle": null,
-   "interest": null,
-   "notes": "",
-   "parked": true
+   "interest": 0,
+   "notes": ""
   },
   {
    "id": "sausage--jalapeno-cheddar",
    "base": "sausage",
    "angle": "jalapeno-cheddar",
    "interest": null,
-   "notes": "",
-   "parked": false
+   "notes": ""
   },
   {
    "id": "sliced-pork-belly",
@@ -2174,40 +2082,35 @@
    "angle": null,
    "interest": null,
    "notes": "",
-   "parked": false,
    "next": "with Soy mustard"
   },
   {
    "id": "smoked-onion",
    "base": "smoked-onion",
    "angle": null,
-   "interest": null,
-   "notes": "",
-   "parked": true
+   "interest": 0,
+   "notes": ""
   },
   {
    "id": "queso",
    "base": "queso",
    "angle": null,
    "interest": null,
-   "notes": "",
-   "parked": false
+   "notes": ""
   },
   {
    "id": "salami",
    "base": "salami",
    "angle": null,
-   "interest": null,
-   "notes": "",
-   "parked": true
+   "interest": 0,
+   "notes": ""
   },
   {
    "id": "tuna",
    "base": "tuna",
    "angle": null,
    "interest": null,
-   "notes": "",
-   "parked": false
+   "notes": ""
   },
   {
    "id": "chicken--lemon-pepper",
@@ -2215,96 +2118,84 @@
    "angle": "lemon-pepper",
    "interest": null,
    "notes": "",
-   "parked": false,
-   "next": "with Red chimichurri / Hibachi brown / Hibachi white / Au poivre"
+   "next": "Brined · Fruit wood · with Red chimichurri / Hibachi brown / Hibachi white / Au poivre"
   },
   {
    "id": "chicken--alabama-white",
    "base": "chicken",
    "angle": "alabama-white",
    "interest": null,
-   "notes": "",
-   "parked": false
+   "notes": ""
   },
   {
    "id": "chicken--indian",
    "base": "chicken",
    "angle": "indian",
    "interest": null,
-   "notes": "",
-   "parked": false
+   "notes": ""
   },
   {
    "id": "chicken--szechuan",
    "base": "chicken",
    "angle": "szechuan",
    "interest": null,
-   "notes": "",
-   "parked": false
+   "notes": ""
   },
   {
    "id": "chicken--nando-s",
    "base": "chicken",
    "angle": "nando-s",
    "interest": null,
-   "notes": "",
-   "parked": false
+   "notes": ""
   },
   {
    "id": "chicken--chipotle-brown-sugar",
    "base": "chicken",
    "angle": "chipotle-brown-sugar",
-   "interest": null,
-   "notes": "",
-   "parked": true
+   "interest": 0,
+   "notes": ""
   },
   {
    "id": "chicken--nashville-hot",
    "base": "chicken",
    "angle": "nashville-hot",
    "interest": null,
-   "notes": "",
-   "parked": false
+   "notes": ""
   },
   {
    "id": "beef-ribs--szechuan",
    "base": "beef-ribs",
    "angle": "szechuan",
    "interest": 7.5,
-   "notes": "",
-   "parked": false
+   "notes": ""
   },
   {
    "id": "burnt-ends--deep-smoky-bbq",
    "base": "burnt-ends",
    "angle": "deep-smoky-bbq",
    "interest": null,
-   "notes": "",
-   "parked": false
+   "notes": ""
   },
   {
    "id": "burnt-ends--bryant-s",
    "base": "burnt-ends",
    "angle": "bryant-s",
    "interest": null,
-   "notes": "",
-   "parked": false
+   "notes": ""
   },
   {
    "id": "burnt-ends--indian",
    "base": "burnt-ends",
    "angle": "indian",
    "interest": null,
-   "notes": "",
-   "parked": false
+   "notes": ""
   },
   {
    "id": "pork-belly--asian",
    "base": "pork-belly",
    "angle": "asian",
-   "interest": null,
-   "notes": "",
-   "parked": true
+   "interest": 0,
+   "notes": ""
   },
   {
    "id": "pork-belly--sweet-bbq",
@@ -2312,7 +2203,6 @@
    "angle": "sweet-bbq",
    "interest": null,
    "notes": "",
-   "parked": false,
    "next": "Brown sugar cinnamon · Fruit jam"
   },
   {
@@ -2320,248 +2210,210 @@
    "base": "pork-belly",
    "angle": "szechuan",
    "interest": null,
-   "notes": "",
-   "parked": false
+   "notes": ""
   },
   {
    "id": "pork-belly",
    "base": "pork-belly",
    "angle": null,
    "interest": null,
-   "notes": "",
-   "parked": false
+   "notes": ""
   },
   {
    "id": "pork-belly--new-orleans-bbq",
    "base": "pork-belly",
    "angle": "new-orleans-bbq",
    "interest": null,
-   "notes": "",
-   "parked": false
+   "notes": ""
   },
   {
    "id": "pineapple--brown-sugar-cinnamon",
    "base": "pineapple",
    "angle": "brown-sugar-cinnamon",
    "interest": null,
-   "notes": "",
-   "parked": false
-  },
-  {
-   "id": "stuffed-peppers",
-   "base": "stuffed-peppers",
-   "angle": "",
-   "interest": null,
-   "notes": "",
-   "parked": true
+   "notes": ""
   },
   {
    "id": "pulled-pork--whole-hog",
    "base": "pulled-pork",
    "angle": "whole-hog",
    "interest": null,
-   "notes": "",
-   "parked": false
+   "notes": ""
   },
   {
    "id": "steak--filet",
    "base": "steak",
    "angle": "filet",
    "interest": null,
-   "notes": "",
-   "parked": false
+   "notes": ""
   },
   {
    "id": "steak--ribeye",
    "base": "steak",
    "angle": "ribeye",
    "interest": null,
-   "notes": "",
-   "parked": false
+   "notes": ""
   },
   {
    "id": "sausage--indian",
    "base": "sausage",
    "angle": "indian",
    "interest": null,
-   "notes": "",
-   "parked": false
+   "notes": ""
   },
   {
    "id": "sandwich--steak-and-cheese",
    "base": "sandwich",
    "angle": "steak-and-cheese",
    "interest": null,
-   "notes": "",
-   "parked": false
+   "notes": ""
   },
   {
    "id": "bacon-ribs--szechuan",
    "base": "bacon-ribs",
    "angle": "szechuan",
    "interest": 6,
-   "notes": "",
-   "parked": false
+   "notes": ""
   },
   {
    "id": "beef-ribs--indian",
    "base": "beef-ribs",
    "angle": "indian",
    "interest": 8,
-   "notes": "",
-   "parked": false
+   "notes": ""
   },
   {
    "id": "chicken--buffalo",
    "base": "chicken",
    "angle": "buffalo",
    "interest": 4,
-   "notes": "",
-   "parked": false
+   "notes": ""
   },
   {
    "id": "chicken--viet-cajun",
    "base": "chicken",
    "angle": "viet-cajun",
    "interest": 3.5,
-   "notes": "",
-   "parked": false
+   "notes": ""
   },
   {
    "id": "chicken--tangy-bbq",
    "base": "chicken",
    "angle": "tangy-bbq",
    "interest": 5.5,
-   "notes": "",
-   "parked": false
+   "notes": ""
   },
   {
    "id": "chicken--deep-smoky-bbq",
    "base": "chicken",
    "angle": "deep-smoky-bbq",
    "interest": 5,
-   "notes": "",
-   "parked": false
+   "notes": ""
   },
   {
    "id": "lamb-shoulder--shawarma",
    "base": "lamb-shoulder",
    "angle": "shawarma",
    "interest": 4,
-   "notes": "",
-   "parked": false
+   "notes": ""
   },
   {
    "id": "lamb-shoulder--indian",
    "base": "lamb-shoulder",
    "angle": "indian",
    "interest": 4,
-   "notes": "",
-   "parked": false
+   "notes": ""
   },
   {
    "id": "pork-belly--hoochie-coochie",
    "base": "pork-belly",
    "angle": "hoochie-coochie",
    "interest": 5,
-   "notes": "",
-   "parked": false
+   "notes": ""
   },
   {
    "id": "pork-belly--deep-smoky-bbq",
    "base": "pork-belly",
    "angle": "deep-smoky-bbq",
    "interest": 6,
-   "notes": "",
-   "parked": false
+   "notes": ""
   },
   {
    "id": "pork-belly--soy-mustard",
    "base": "pork-belly",
    "angle": "soy-mustard",
    "interest": 6.5,
-   "notes": "",
-   "parked": false
+   "notes": ""
   },
   {
    "id": "pork-belly--cochinita",
    "base": "pork-belly",
    "angle": "cochinita",
    "interest": 7,
-   "notes": "",
-   "parked": false
+   "notes": ""
   },
   {
    "id": "pork-belly--indian",
    "base": "pork-belly",
    "angle": "indian",
    "interest": 7.5,
-   "notes": "",
-   "parked": false
+   "notes": ""
   },
   {
    "id": "pork-belly--hibachi-brown",
    "base": "pork-belly",
    "angle": "hibachi-brown",
    "interest": 7,
-   "notes": "",
-   "parked": false
+   "notes": ""
   },
   {
    "id": "pork-ribs--tangy-bbq",
    "base": "pork-ribs",
    "angle": "tangy-bbq",
    "interest": 6,
-   "notes": "",
-   "parked": false
+   "notes": ""
   },
   {
    "id": "pork-belly--jeow-som",
    "base": "pork-belly",
    "angle": "jeow-som",
    "interest": 5,
-   "notes": "",
-   "parked": false
+   "notes": ""
   },
   {
    "id": "pork-steak--cochinita",
    "base": "pork-steak",
    "angle": "cochinita",
    "interest": 7,
-   "notes": "",
-   "parked": false
+   "notes": ""
   },
   {
    "id": "salmon--cold-smoked",
    "base": "salmon",
    "angle": "cold-smoked",
    "interest": 5.5,
-   "notes": "",
-   "parked": false
+   "notes": ""
   },
   {
    "id": "sausage--italian",
    "base": "sausage",
    "angle": "italian",
    "interest": 5,
-   "notes": "",
-   "parked": false
+   "notes": ""
   },
   {
    "id": "sausage--boudin",
    "base": "sausage",
    "angle": "boudin",
    "interest": 7,
-   "notes": "",
-   "parked": false
+   "notes": ""
   },
   {
    "id": "sausage--dan-dan",
    "base": "sausage",
    "angle": "dan-dan",
    "interest": 8,
-   "notes": "",
-   "parked": false
+   "notes": ""
   },
   {
    "id": "steak--picanha",
@@ -2569,7 +2421,6 @@
    "angle": "picanha",
    "interest": 7,
    "notes": "",
-   "parked": false,
    "next": "with Chimichurri"
   },
   {
@@ -2577,144 +2428,126 @@
    "base": "steak",
    "angle": "porterhouse",
    "interest": 5,
-   "notes": "",
-   "parked": false
+   "notes": ""
   },
   {
    "id": "trout--cold-smoked",
    "base": "trout",
    "angle": "cold-smoked",
    "interest": 4.5,
-   "notes": "",
-   "parked": false
+   "notes": ""
   },
   {
    "id": "pork-ribs--extra-spicy",
    "base": "pork-ribs",
    "angle": "extra-spicy",
    "interest": 5,
-   "notes": "",
-   "parked": false
+   "notes": ""
   },
   {
    "id": "burnt-ends--brown-sugar-cinnamon",
    "base": "burnt-ends",
    "angle": "brown-sugar-cinnamon",
    "interest": 4,
-   "notes": "",
-   "parked": false
+   "notes": ""
   },
   {
    "id": "burnt-ends--szechuan",
    "base": "burnt-ends",
    "angle": "szechuan",
    "interest": 4,
-   "notes": "",
-   "parked": false
+   "notes": ""
   },
   {
    "id": "burnt-ends--bordelaise",
    "base": "burnt-ends",
    "angle": "bordelaise",
    "interest": 4,
-   "notes": "",
-   "parked": false
+   "notes": ""
   },
   {
    "id": "burnt-ends--italian",
    "base": "burnt-ends",
    "angle": "italian",
    "interest": 3,
-   "notes": "",
-   "parked": false
+   "notes": ""
   },
   {
    "id": "burnt-ends--mexican",
    "base": "burnt-ends",
    "angle": "mexican",
    "interest": 3.5,
-   "notes": "",
-   "parked": false
+   "notes": ""
   },
   {
    "id": "burnt-ends--hibachi-brown",
    "base": "burnt-ends",
    "angle": "hibachi-brown",
    "interest": 4,
-   "notes": "",
-   "parked": false
+   "notes": ""
   },
   {
    "id": "ranch-baked-beans--refried",
    "base": "ranch-baked-beans",
    "angle": "refried",
    "interest": 4,
-   "notes": "",
-   "parked": false
+   "notes": ""
   },
   {
    "id": "pork-ribs--molotov-serrano",
    "base": "pork-ribs",
    "angle": "molotov-serrano",
    "interest": 7.5,
-   "notes": "",
-   "parked": false
+   "notes": ""
   },
   {
    "id": "cheesecake--cheddar",
    "base": "cheesecake",
    "angle": "cheddar",
    "interest": 4,
-   "notes": "",
-   "parked": false
+   "notes": ""
   },
   {
    "id": "cheesecake--raspberry",
    "base": "cheesecake",
    "angle": "raspberry",
    "interest": 4,
-   "notes": "",
-   "parked": false
+   "notes": ""
   },
   {
    "id": "burnt-ends--shawarma",
    "base": "burnt-ends",
    "angle": "shawarma",
    "interest": 3,
-   "notes": "",
-   "parked": false
+   "notes": ""
   },
   {
    "id": "burgers--cajun-lemon-ranch",
    "base": "burgers",
    "angle": "cajun-lemon-ranch",
    "interest": null,
-   "notes": "",
-   "parked": false
+   "notes": ""
   },
   {
    "id": "burnt-ends--everything-bagel",
    "base": "burnt-ends",
    "angle": "everything-bagel",
    "interest": null,
-   "notes": "",
-   "parked": false
+   "notes": ""
   },
   {
    "id": "pork-ribs--indian",
    "base": "pork-ribs",
    "angle": "indian",
    "interest": null,
-   "notes": "",
-   "parked": false
+   "notes": ""
   },
   {
    "id": "chicken--mala-hot",
    "base": "chicken",
    "angle": "mala-hot",
    "interest": null,
-   "notes": "",
-   "parked": false
+   "notes": ""
   },
   {
    "id": "chicken--peruvian",
@@ -2722,7 +2555,6 @@
    "angle": "peruvian",
    "interest": null,
    "notes": "",
-   "parked": false,
    "next": "with Aji verde"
   },
   {
@@ -2731,7 +2563,6 @@
    "angle": "street",
    "interest": null,
    "notes": "",
-   "parked": false,
    "next": "with Salsa macha / Red chimichurri"
   },
   {
@@ -2740,7 +2571,6 @@
    "angle": "tex-mex",
    "interest": null,
    "notes": "",
-   "parked": false,
    "next": "with El Dorado salsa"
   }
  ],
@@ -3079,7 +2909,7 @@
    "dishes": [
     "chicken--alabama-white",
     "turkey-breast",
-    "stuffed-peppers"
+    "texas-twinkies"
    ],
    "note": "Was making chicken, then friends were coming over, then more friends, so got more stuff.",
    "items": {
@@ -3087,13 +2917,13 @@
      "grade": "A",
      "notes": "Just keeps getting cold too fast. Still not quite the crispy skin I want"
     },
-    "stuffed-peppers": {
-     "grade": "B",
-     "notes": "Basically wound up being little beef and cheese hamburgers in a jalapeño which is not the worst thing but was not really the intention"
-    },
     "turkey-breast": {
      "grade": "A-",
      "notes": "Whole turkey. Honestly very strong, not sure I believe in A+ level turkey existing. A little uneven doneness wise"
+    },
+    "texas-twinkies": {
+     "grade": "B",
+     "notes": "Stuffed peppers. Basically wound up being little beef and cheese hamburgers in a jalapeño which is not the worst thing but was not really the intention"
     }
    },
    "photos": [
@@ -3105,10 +2935,10 @@
    ],
    "photoTags": {
     "IMG_4265.jpg": [
-     "stuffed-peppers"
+     "texas-twinkies"
     ],
     "IMG_4266.jpg": [
-     "stuffed-peppers"
+     "texas-twinkies"
     ],
     "IMG_4267.jpg": [
      "turkey-breast"
