@@ -2082,7 +2082,8 @@
    "angle": null,
    "interest": null,
    "notes": "",
-   "parked": false
+   "parked": false,
+   "next": "with Deep smoky BBQ"
   },
   {
    "id": "pork-ribs--memphis",
@@ -2091,7 +2092,7 @@
    "interest": null,
    "notes": "",
    "parked": false,
-   "next": "Memphis rub · with Hoochie Coochie"
+   "next": "Memphis rub · with Hoochie Coochie / Tangy BBQ"
   },
   {
    "id": "sausage",
@@ -2173,7 +2174,8 @@
    "angle": null,
    "interest": null,
    "notes": "",
-   "parked": false
+   "parked": false,
+   "next": "with Soy mustard"
   },
   {
    "id": "smoked-onion",
@@ -2567,7 +2569,8 @@
    "angle": "picanha",
    "interest": 7,
    "notes": "",
-   "parked": false
+   "parked": false,
+   "next": "with Chimichurri"
   },
   {
    "id": "steak--porterhouse",
@@ -4800,6 +4803,5 @@
     ]
    }
   }
- ],
- "ideas": "Side sauces to make: Chimichurri, Hoochie Coochie, Tangy BBQ, Deep smoky BBQ, Soy mustard, Fruit jam"
+ ]
 }

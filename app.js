@@ -520,7 +520,7 @@
         ${nR ? `<button class="btn" data-act="applyRatings">${applied ? "Apply again" : "Apply ratings"} (${nR})</button>` : ""}</div>
         ${nR && applied ? `<p class="help" style="margin-top:8px">Applied. Press Save to GitHub to keep them.</p>` : ""}</div>
       <div class="card"><h3>Other ideas</h3>
-        <p class="help">Things to try that don't belong to one dish (a sauce to make, a wood to try). Shown under Up next. Ideas for one dish go on its page, under Next time.</p>
+        <p class="help">Things to try that don't belong to any dish (a wood, a new piece of equipment). Shown under Up next. A side sauce or a tweak always goes on the dishes it's for: their page, under Next time.</p>
         <textarea id="ideas" rows="2" class="full" placeholder="e.g. make a soy mustard sauce · try post oak">${esc(st.data.ideas || "")}</textarea></div>
       <div class="card"><h3>Add a dish</h3>
         <p class="help">A dish is a base plus an optional angle. It starts at the base's interest score; override it in the table below.</p>
