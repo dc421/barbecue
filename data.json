@@ -1462,10 +1462,6 @@
    "name": "Buffalo"
   },
   {
-   "id": "aji-verde",
-   "name": "Aji verde"
-  },
-  {
    "id": "new-orleans-bbq",
    "name": "New Orleans BBQ"
   },
@@ -1488,10 +1484,6 @@
   {
    "id": "asian",
    "name": "Asian"
-  },
-  {
-   "id": "classic-bbq",
-   "name": "Classic BBQ"
   },
   {
    "id": "sweet-bbq",
@@ -1560,6 +1552,10 @@
   {
    "id": "tex-mex",
    "name": "Tex-Mex"
+  },
+  {
+   "id": "memphis",
+   "name": "Memphis"
   }
  ],
  "dishes": [
@@ -2089,9 +2085,9 @@
    "parked": false
   },
   {
-   "id": "pork-ribs",
+   "id": "pork-ribs--memphis",
    "base": "pork-ribs",
-   "angle": null,
+   "angle": "memphis",
    "interest": null,
    "notes": "",
    "parked": false,
@@ -2326,9 +2322,9 @@
    "parked": false
   },
   {
-   "id": "pork-belly--classic-bbq",
+   "id": "pork-belly",
    "base": "pork-belly",
-   "angle": "classic-bbq",
+   "angle": null,
    "interest": null,
    "notes": "",
    "parked": false
@@ -2418,14 +2414,6 @@
    "base": "chicken",
    "angle": "buffalo",
    "interest": 4,
-   "notes": "",
-   "parked": false
-  },
-  {
-   "id": "chicken--aji-verde",
-   "base": "chicken",
-   "angle": "aji-verde",
-   "interest": 5,
    "notes": "",
    "parked": false
   },
@@ -2731,7 +2719,8 @@
    "angle": "peruvian",
    "interest": null,
    "notes": "",
-   "parked": false
+   "parked": false,
+   "next": "with Aji verde"
   },
   {
    "id": "tacos--street",
@@ -2740,7 +2729,7 @@
    "interest": null,
    "notes": "",
    "parked": false,
-   "next": "Onion & cilantro · with Salsa macha / Red chimichurri"
+   "next": "with Salsa macha / Red chimichurri"
   },
   {
    "id": "tacos--tex-mex",
@@ -2749,7 +2738,7 @@
    "interest": null,
    "notes": "",
    "parked": false,
-   "next": "Cheese and lettuce · with El Dorado salsa"
+   "next": "with El Dorado salsa"
   }
  ],
  "log": [
@@ -2780,7 +2769,7 @@
    "date": "2024-06-01",
    "dishes": [
     "pulled-pork",
-    "pork-ribs",
+    "pork-ribs--memphis",
     "beef-ribs",
     "mac-and-cheese"
    ],
@@ -2790,15 +2779,15 @@
      "grade": "A",
      "notes": "Kept temps up better, pulled great. Super solid. Little crispy on the bark, sauce still coming together, didn’t mix with sauce pre serving"
     },
-    "pork-ribs": {
-     "grade": "B+",
-     "notes": "Solid, didn’t quite nail the rub (?)"
-    },
     "beef-ribs": {
      "grade": "B-",
      "notes": "Burned on the edges, didn’t fully render"
     },
-    "mac-and-cheese": {}
+    "mac-and-cheese": {},
+    "pork-ribs--memphis": {
+     "grade": "B+",
+     "notes": "Solid, didn’t quite nail the rub (?)"
+    }
    },
    "photos": [
     "SLACK_2024-06-01.jpg"
@@ -2806,7 +2795,7 @@
    "photoTags": {
     "SLACK_2024-06-01.jpg": [
      "pulled-pork",
-     "pork-ribs",
+     "pork-ribs--memphis",
      "beef-ribs",
      "mac-and-cheese"
     ]
@@ -2869,18 +2858,18 @@
    "id": "s-2024-07-06",
    "date": "2024-07-06",
    "dishes": [
-    "pork-ribs",
+    "pork-ribs--memphis",
     "beef-ribs"
    ],
    "note": "Friend over, played Balatro.",
    "items": {
-    "pork-ribs": {
-     "grade": "B+",
-     "notes": "Cooked too hot, burned them, mediocre texture because of it, very limited smoke flavor"
-    },
     "beef-ribs": {
      "grade": "B-",
      "notes": "Cooked too hot, burned it, didn’t quite render everything"
+    },
+    "pork-ribs--memphis": {
+     "grade": "B+",
+     "notes": "Cooked too hot, burned them, mediocre texture because of it, very limited smoke flavor"
     }
    },
    "photos": [
@@ -2889,7 +2878,7 @@
    ],
    "photoTags": {
     "IMG_3615.jpg": [
-     "pork-ribs"
+     "pork-ribs--memphis"
     ],
     "IMG_3617.jpg": [
      "beef-ribs"
@@ -2902,7 +2891,7 @@
    "dishes": [
     "pulled-pork",
     "brisket",
-    "pork-ribs",
+    "pork-ribs--memphis",
     "burnt-ends"
    ],
    "note": "Big group, BBQ outside.",
@@ -2915,13 +2904,13 @@
      "grade": "B",
      "notes": "Just undercooked - temp checks too close to the edges, up to B+ after holding overnight"
     },
-    "pork-ribs": {
-     "grade": "A",
-     "notes": "Really good, just gotta pack on some more rub pre smoker"
-    },
     "burnt-ends": {
      "grade": "B-",
      "notes": "Just undercooked, temp check too close to the edges, up to B+ after holding overnight"
+    },
+    "pork-ribs--memphis": {
+     "grade": "A",
+     "notes": "Really good, just gotta pack on some more rub pre smoker"
     }
    },
    "photos": [
@@ -2932,7 +2921,7 @@
    ],
    "photoTags": {
     "IMG_3690.jpg": [
-     "pork-ribs"
+     "pork-ribs--memphis"
     ],
     "IMG_3691.jpg": [
      "burnt-ends"
@@ -2983,7 +2972,7 @@
    "date": "2024-08-25",
    "dishes": [
     "pulled-pork",
-    "pork-ribs",
+    "pork-ribs--memphis",
     "beef-ribs"
    ],
    "note": "Celtics BBQ.",
@@ -2992,13 +2981,13 @@
      "grade": "A",
      "notes": "Another really good pork, sauce still not perfect"
     },
-    "pork-ribs": {
-     "grade": "A",
-     "notes": "Pretty nailed, rub just not quite what I have in my head yet"
-    },
     "beef-ribs": {
      "grade": "A-",
      "notes": "Really great beef ribs for the most part, although a little uneven\n\nWas still trimming off fat cap at this point"
+    },
+    "pork-ribs--memphis": {
+     "grade": "A",
+     "notes": "Pretty nailed, rub just not quite what I have in my head yet"
     }
    },
    "photos": [
@@ -3014,7 +3003,7 @@
      "pulled-pork"
     ],
     "IMG_4065.jpg": [
-     "pork-ribs"
+     "pork-ribs--memphis"
     ]
    }
   },
@@ -3134,7 +3123,7 @@
    "date": "2024-10-06",
    "dishes": [
     "brisket",
-    "pork-ribs"
+    "pork-ribs--memphis"
    ],
    "note": "Long-hold brisket by ourselves, plus pork ribs in the meantime.",
    "items": {
@@ -3142,7 +3131,7 @@
      "grade": "A",
      "notes": "Overnight hold brisket, left fat cap on and didn’t separate muscles. Great, still shredded though. Final push to 205 with the oven at 325, but then takes awhile for it to get down to 170 (and then seems like 170 is actually 200 for this oven)"
     },
-    "pork-ribs": {
+    "pork-ribs--memphis": {
      "grade": "B+",
      "notes": "Seemed like I did everything right but this piece of meat was just a little weird, cartilage in unexpected places…still not exactly where I want to be on the rub, a little too sweet this time"
     }
@@ -3157,7 +3146,7 @@
    ],
    "photoTags": {
     "IMG_4302.jpg": [
-     "pork-ribs"
+     "pork-ribs--memphis"
     ],
     "IMG_4305.jpg": [
      "brisket"
@@ -3215,7 +3204,7 @@
    "date": "2024-11-16",
    "dishes": [
     "brisket",
-    "pork-ribs"
+    "pork-ribs--memphis"
    ],
    "note": "Pregame dinner with family and a friend.",
    "items": {
@@ -3223,7 +3212,7 @@
      "grade": "A-",
      "notes": "Was going super slow so I double wrapped it to get it finished on time, lost basically all its bark (I think it was so slow to get going because it was smushed into the top of the smoker door). Was nearly fully rendered though and most of the collagen broken down, cut in from the edges and put the rest into the oven for tomorrow. Beef bouillon addition is a home run\n\nLittle slice the butcher gave me finished with plenty of time and was an A+."
     },
-    "pork-ribs": {
+    "pork-ribs--memphis": {
      "grade": "F",
      "notes": "Spoiled ribs, really felt like I had it down perfect though"
     }
@@ -3235,10 +3224,10 @@
    ],
    "photoTags": {
     "IMG_4529.jpg": [
-     "pork-ribs"
+     "pork-ribs--memphis"
     ],
     "IMG_4534.jpg": [
-     "pork-ribs"
+     "pork-ribs--memphis"
     ],
     "IMG_4535.jpg": [
      "brisket"
@@ -3313,7 +3302,7 @@
    "dishes": [
     "chicken--lemon-pepper",
     "pork-belly--szechuan",
-    "pork-belly--classic-bbq",
+    "pork-belly",
     "pork-belly--sweet-bbq"
    ],
    "note": "Christmas dinner with family and a friend.",
@@ -3326,13 +3315,13 @@
      "grade": "A",
      "notes": "Szechuan A / “original bbq” A- / sweet bbq version A\n\nSzechaun in a pan/foil boat by itself and finished quicker, super rendered. Just sort of cooked all three sets to death, temped at 300 and then 325 for awhile, no downsides really experienced to cooking super long\n\nBBQ versions I put in two foil boats in one pan, a little stacked on top of each other and some rub came off, took longer to finish\n\nBBQ rub was just salt/pepper/garlic/paprika, sweet I just added a ton of turbinado sugar and some chipotle powder. Wound up pouring some maple syrup on sweet at the end because it wasn’t really that sweet still"
     },
-    "pork-belly--classic-bbq": {
-     "grade": "A-",
-     "notes": "Szechuan A / “original bbq” A- / sweet bbq version A\n\nSzechaun in a pan/foil boat by itself and finished quicker, super rendered. Just sort of cooked all three sets to death, temped at 300 and then 325 for awhile, no downsides really experienced to cooking super long\n\nBBQ versions I put in two foil boats in one pan, a little stacked on top of each other and some rub came off, took longer to finish\n\nBBQ rub was just salt/pepper/garlic/paprika, sweet I just added a ton of turbinado sugar and some chipotle powder. Wound up pouring some maple syrup on sweet at the end because it wasn’t really that sweet still"
-    },
     "pork-belly--sweet-bbq": {
      "grade": "A",
      "notes": "Szechuan A / “original bbq” A- / sweet bbq version A\n\nSzechaun in a pan/foil boat by itself and finished quicker, super rendered. Just sort of cooked all three sets to death, temped at 300 and then 325 for awhile, no downsides really experienced to cooking super long\n\nBBQ versions I put in two foil boats in one pan, a little stacked on top of each other and some rub came off, took longer to finish\n\nBBQ rub was just salt/pepper/garlic/paprika, sweet I just added a ton of turbinado sugar and some chipotle powder. Wound up pouring some maple syrup on sweet at the end because it wasn’t really that sweet still"
+    },
+    "pork-belly": {
+     "grade": "A-",
+     "notes": "Classic BBQ. Szechuan A / “original bbq” A- / sweet bbq version A\n\nSzechaun in a pan/foil boat by itself and finished quicker, super rendered. Just sort of cooked all three sets to death, temped at 300 and then 325 for awhile, no downsides really experienced to cooking super long\n\nBBQ versions I put in two foil boats in one pan, a little stacked on top of each other and some rub came off, took longer to finish\n\nBBQ rub was just salt/pepper/garlic/paprika, sweet I just added a ton of turbinado sugar and some chipotle powder. Wound up pouring some maple syrup on sweet at the end because it wasn’t really that sweet still"
     }
    },
    "photos": [
@@ -3346,12 +3335,12 @@
     ],
     "IMG_4680.jpg": [
      "pork-belly--szechuan",
-     "pork-belly--classic-bbq",
+     "pork-belly",
      "pork-belly--sweet-bbq"
     ],
     "IMG_4681.jpg": [
      "pork-belly--szechuan",
-     "pork-belly--classic-bbq",
+     "pork-belly",
      "pork-belly--sweet-bbq"
     ]
    }
@@ -3541,7 +3530,7 @@
    "date": "2025-04-19",
    "dishes": [
     "brisket",
-    "pork-ribs",
+    "pork-ribs--memphis",
     "sausage"
    ],
    "note": "Friend over, first nice weekend day of the year. Overnight brisket, and threw on some ribs and sausage for dinner in the meantime. Got delivered baby backs instead of St. Louis and figured it was as good a day to try it as any.",
@@ -3551,7 +3540,7 @@
      "notes": "Burned the brisket a bit, especially on the bottom, just barely falling apart but sliceable. I think my issue was temping in the middle of the grate, behind the brisket. Overnight rested. Bark was not quite as exciting as last time, I assume just because it was cooked too hot. Had a couple of big fat blobs and the flat was a little dry but I think that was just the piece of meat. In the future if it’s looking a little crispy post foil boat it’s worth doing the Goldee’s overnight wrapped rest. I’m losing confidence that overnight resting is fully necessary. Good stuff though."
     },
     "sausage": {},
-    "pork-ribs": {
+    "pork-ribs--memphis": {
      "grade": "A-",
      "notes": "I do think baby backs are just worse. Put way too much seasoning on. Research is suggesting there’s more vinegar mopping involved in Memphis dry ribs than I understood, gonna try that next time."
     }
@@ -3567,11 +3556,11 @@
    ],
    "photoTags": {
     "IMG_5292.jpg": [
-     "pork-ribs",
+     "pork-ribs--memphis",
      "sausage"
     ],
     "IMG_5293.jpg": [
-     "pork-ribs",
+     "pork-ribs--memphis",
      "sausage"
     ],
     "IMG_5294.jpg": [
@@ -3710,17 +3699,13 @@
    "id": "s-2025-06-15",
    "date": "2025-06-15",
    "dishes": [
-    "pork-ribs",
+    "pork-ribs--memphis",
     "beef-ribs",
     "sliced-pork-belly",
     "loaded-baked-potato-salad"
    ],
    "note": "Father's Day with friends. First run on the Workhorse, took a bit to figure out how big fires needed to be and how the heat was distributed.",
    "items": {
-    "pork-ribs": {
-     "grade": "A",
-     "notes": "Spritzed with ACV again. Thought I did a really good job with the rub, heavier brown sugar than usual and didn’t force the acid since I was spritzing. Wrapped for an hour or two with lard. Kurobuta ribs from Snake River Farms were just beautiful and pre-butchered. Didn’t realize membrane was still on and it didn’t quite crisp up, otherwise A+"
-    },
     "beef-ribs": {
      "grade": "A",
      "notes": "Maybe a tiny bit over crispy, bark was just really good not special…really light quibbles, just didn’t quite get to special"
@@ -3732,6 +3717,10 @@
     "loaded-baked-potato-salad": {
      "grade": "A+",
      "notes": "Lock A+, it’s so good"
+    },
+    "pork-ribs--memphis": {
+     "grade": "A",
+     "notes": "Spritzed with ACV again. Thought I did a really good job with the rub, heavier brown sugar than usual and didn’t force the acid since I was spritzing. Wrapped for an hour or two with lard. Kurobuta ribs from Snake River Farms were just beautiful and pre-butchered. Didn’t realize membrane was still on and it didn’t quite crisp up, otherwise A+"
     }
    },
    "photos": [
@@ -3741,7 +3730,7 @@
    "photoTags": {
     "IMG_5599.jpg": [
      "beef-ribs",
-     "pork-ribs"
+     "pork-ribs--memphis"
     ],
     "IMG_5600.jpg": [
      "sliced-pork-belly"
@@ -3753,7 +3742,7 @@
    "date": "2025-07-26",
    "dishes": [
     "brisket",
-    "pork-ribs",
+    "pork-ribs--memphis",
     "chicken--lemon-pepper",
     "chicken--chipotle-brown-sugar",
     "loaded-baked-potato-salad",
@@ -3764,10 +3753,6 @@
     "brisket": {
      "grade": "A+",
      "notes": "Finally got one to slice. I think a lot of what I was struggling with was actually just burning the bottom of the brisket. Focused hard this time on not getting anything too crispy, kept it far from the fire, only a few minutes above 305 altogether (spiked it to like 350 for five minutes late in the cook). This was the Wagyu brisket I got from Snake River Farms so I’m sure that made the flat juicier, but it was all fantastic. Still got some tiny crispy edges here and there but pretty great stuff. Foil boat at 180ish. I pulled at 195 and held at 160 overnight, there was one spot right in the center that was feeling tight still and it made me nervous to go lower. At 8am it was still feeling tight so I bumped to 170, by lunch it was totally gone. Sliced at like 165 and it was fine, foil boat crispy top definitely makes it a little harder to slice"
-    },
-    "pork-ribs": {
-     "grade": "A+",
-     "notes": "Great stuff. Maybe a tiny bit overcooked, a tiny bit dry, a tiny bit sweet, but really nitpicking, feel like we’ve maxed out this exact style of ribs. Spritzed a couple times, wrapped in butcher paper for hours 4 & 5."
     },
     "chicken--lemon-pepper": {
      "grade": "A",
@@ -3784,6 +3769,10 @@
     "pineapple--brown-sugar-cinnamon": {
      "grade": "A+",
      "notes": "Kept it simple, threw it on for like an hour. Quartered it and cut the core out of each quarter. Brown sugar and cinnamon on two quarters and cayenne on the others, I lean sugar style"
+    },
+    "pork-ribs--memphis": {
+     "grade": "A+",
+     "notes": "Great stuff. Maybe a tiny bit overcooked, a tiny bit dry, a tiny bit sweet, but really nitpicking, feel like we’ve maxed out this exact style of ribs. Spritzed a couple times, wrapped in butcher paper for hours 4 & 5."
     }
    },
    "photos": [
@@ -3808,7 +3797,7 @@
      "loaded-baked-potato-salad"
     ],
     "IMG_5740.jpg": [
-     "pork-ribs"
+     "pork-ribs--memphis"
     ],
     "IMG_5741.jpg": [
      "pineapple--brown-sugar-cinnamon"
@@ -4171,7 +4160,7 @@
    "date": "2026-03-09",
    "dishes": [
     "pulled-pork--whole-hog",
-    "pork-ribs",
+    "pork-ribs--memphis",
     "cole-slaw"
    ],
    "note": "",
@@ -4181,7 +4170,7 @@
      "notes": "\"Whole hog\" here meaning pulled pork made out of a pork belly, then chop up the crispy skin and mix it in, Skylight Inn style. That tweak is pretty awesome. Pork belly vs shoulder doesn't really matter much to me; maybe if I chopped it I'd be more partial to the pork belly side.\n\nUsed Scott's BBQ sauce, which is pretty awesome, but I'll probably wind up making my own again; a little light on vinegar today.\n\nThis version works best on sandwiches, which with some cole slaw were pretty outstanding.\n\nNext time: cook the skin separately in the oven from the jump, and keep it separate until serving so it doesn't get soggy."
     },
     "cole-slaw": {},
-    "pork-ribs": {
+    "pork-ribs--memphis": {
      "grade": "A",
      "notes": "Just used Rendezvous rib rub and I don't think I can beat that. Lots of nitpicks: should've spritzed more, should've salted a little more, should've removed the membrane. Shredded them to pieces when I sliced them."
     }
@@ -4195,7 +4184,7 @@
      "pulled-pork--whole-hog"
     ],
     "IMG_0082.jpg": [
-     "pork-ribs"
+     "pork-ribs--memphis"
     ]
    }
   },
@@ -4377,7 +4366,7 @@
    "dishes": [
     "pulled-pork",
     "brisket",
-    "pork-ribs",
+    "pork-ribs--memphis",
     "sausage",
     "cole-slaw"
    ],
@@ -4391,13 +4380,13 @@
      "notes": "Continues to be inconsistently spicy and inconsistently ground; found a piece of bone in there today, that's not good. But I keep being hard on myself thinking about it, and then when I eat it, it's still really good."
     },
     "cole-slaw": {},
-    "pork-ribs": {
-     "grade": "A-",
-     "notes": "Rendezvous rub, solid. Burnt one end a bit, slightly weird rack. Getting a little bored of the straightforward Memphis style."
-    },
     "pulled-pork": {
      "grade": "A+",
      "notes": "NC vinegar. The giant Japanese break pork shoulder (Snake River Farms Kurobuta, minus the pork steaks I cut out). Wound up with so much pork that I panicked and didn't chop it up like I usually want it, and there was so much that it was still a little dry even after pouring like a whole bottle of sauce on.\n\nEven so, that with some cole slaw and chopped-up pork skin on a sandwich was pretty unbelievable. My other eaters all preferred the brisket, though."
+    },
+    "pork-ribs--memphis": {
+     "grade": "A-",
+     "notes": "Rendezvous rub, solid. Burnt one end a bit, slightly weird rack. Getting a little bored of the straightforward Memphis style."
     }
    },
    "photos": [
@@ -4410,7 +4399,7 @@
    ],
    "photoTags": {
     "IMG_0368.jpg": [
-     "pork-ribs",
+     "pork-ribs--memphis",
      "sausage"
     ],
     "IMG_0369.jpg": [
@@ -4523,14 +4512,11 @@
    "date": "2026-09-06",
    "dishes": [
     "sliced-pork-belly",
-    "pork-ribs",
+    "pork-ribs--memphis",
     "chicken--alabama-white"
    ],
    "note": "",
    "items": {
-    "pork-ribs": {
-     "grade": "A"
-    },
     "chicken--alabama-white": {
      "grade": "B+"
     },
@@ -4539,6 +4525,9 @@
      "with": [
       "Apricot jam"
      ]
+    },
+    "pork-ribs--memphis": {
+     "grade": "A"
     }
    },
    "photos": [
@@ -4551,7 +4540,7 @@
     ],
     "IMG_0770b.jpg": [
      "sliced-pork-belly",
-     "pork-ribs"
+     "pork-ribs--memphis"
     ]
    }
   },
@@ -4701,7 +4690,7 @@
    "date": "2026-11-21",
    "dishes": [
     "brisket",
-    "pork-ribs",
+    "pork-ribs--memphis",
     "sausage",
     "scalloped-potatoes",
     "pineapple--brown-sugar-cinnamon"
@@ -4712,10 +4701,6 @@
      "grade": "A+",
      "notes": "Incredible. Was a little worried they got so dark, but shouldn't have been. Cooked them in a pot in the cream for a few minutes first, mixed in some Monterey Jack, freeze-dried shallots and rosemary, and it was just fantastic."
     },
-    "pork-ribs": {
-     "grade": "A",
-     "notes": "Great ribs. Too frozen to take the membranes off, and I should've done it anyway; crisping them up doesn't really solve anything if you foil wrap."
-    },
     "pineapple--brown-sugar-cinnamon": {
      "grade": "A-",
      "notes": "Same as ever, maybe a little too much time wrapped up, texture-wise."
@@ -4723,6 +4708,10 @@
     "brisket": {
      "grade": "B+",
      "notes": "Distressingly mediocre given that everything went according to plan. Got a little too dried out/crispy on the edges and way too dried out on the interior. My best theory is that the mid-cook overnight hold should never go as high as the 170 I held it at. Still nothing wrong with some brisket, but I really thought I nailed this one at every stage and it was pretty weak."
+    },
+    "pork-ribs--memphis": {
+     "grade": "A",
+     "notes": "Great ribs. Too frozen to take the membranes off, and I should've done it anyway; crisping them up doesn't really solve anything if you foil wrap."
     }
    },
    "photos": [
@@ -4737,7 +4726,7 @@
      "scalloped-potatoes"
     ],
     "IMG_1083.jpg": [
-     "pork-ribs"
+     "pork-ribs--memphis"
     ],
     "IMG_1084.jpg": [
      "sausage"
