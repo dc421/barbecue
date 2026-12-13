@@ -213,6 +213,16 @@
   .item { display: grid; grid-template-columns: minmax(140px, 220px) 92px 1fr auto; gap: 10px; align-items: start; }
   .item .dname { padding-top: 7px; }
   .item textarea { width: 100%; min-height: 36px; font-size: 14px; resize: vertical; }
+  .iname { display: grid; gap: 6px; min-width: 0; }
+  .iname input { font-size: 13.5px; padding: 5px 8px; width: 100%; }
+  .dname .with { color: var(--muted); font-size: .86em; font-style: italic; font-weight: 400; }
+  .next { font-size: 12.5px; color: var(--ink2); margin-top: 5px; }
+  .next::before { content: "↻ "; color: var(--ember); }
+  .qhero .next { color: #e6dfd3; }
+  .ideas { margin-top: 22px; color: var(--ink2); font-size: 13.5px; }
+  .ideas .caps { color: var(--muted); margin-right: 8px; }
+  .tune .nexttime { flex: 1 1 100%; margin: 0; flex-direction: column; align-items: stretch; gap: 0; }
+  .tune .nexttime textarea { width: 100%; min-height: 36px; font-size: 14px; resize: vertical; margin-top: 4px; }
   .adddish { display: flex; color: var(--muted); }
   .day.editing { border-color: var(--ember); }
   .day.editing .dayhead { justify-content: flex-start; margin-bottom: 10px; }

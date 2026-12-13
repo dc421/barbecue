@@ -2596,14 +2596,6 @@
    "parked": false
   },
   {
-   "id": "sauce--alabama-white",
-   "base": "sauce",
-   "angle": "alabama-white",
-   "interest": null,
-   "notes": "",
-   "parked": true
-  },
-  {
    "id": "steak--filet",
    "base": "steak",
    "angle": "filet",
@@ -3363,17 +3355,16 @@
    "id": "s-2024-07-02",
    "date": "2024-07-02",
    "dishes": [
-    "chicken--lemon-pepper",
-    "sauce--alabama-white"
+    "chicken--lemon-pepper"
    ],
    "note": "Weeknight family dinner.",
    "items": {
     "chicken--lemon-pepper": {
      "grade": "A-",
-     "notes": "Super good right off the bat, lemon pepper chicken and Alabama white sauce. Pulled everything, got a little cold quickly\n\nSkin was super rubbery"
-    },
-    "sauce--alabama-white": {
-     "notes": "On the side with the lemon pepper chicken."
+     "notes": "Super good right off the bat, lemon pepper chicken and Alabama white sauce. Pulled everything, got a little cold quickly\n\nSkin was super rubbery",
+     "with": [
+      "Alabama white"
+     ]
     }
    },
    "photos": [
@@ -4436,8 +4427,7 @@
     "brisket",
     "burnt-ends--sweet-bbq",
     "burnt-ends--indian",
-    "sausage--jalapeno-cheddar",
-    "sauce--alabama-white"
+    "sausage--jalapeno-cheddar"
    ],
    "note": "Vertex barbecue, big group. Tried a new style of brisket cook: smoked it for a few hours the night before, went to bed with the brisket/pork shoulder in the oven overnight at 185, then finished in the morning. Far as I can tell this worked perfectly with zero downsides.",
    "items": {
@@ -4459,14 +4449,14 @@
     },
     "burnt-ends": {
      "grade": "A-",
-     "notes": "Burnt ends I did a couple experiments...one with tandoori masala spice, one I tried pairing with Alabama white sauce, one non-experimental brown sugar & butter. White sauce just doesn't quite pair right, just sort of overpowers the brisket. I still have high hopes for Indian burnt ends but this wasn't quite the right one...I keep finding that burnt ends just don't respond that much to seasoning after they're cooked."
+     "notes": "Burnt ends I did a couple experiments...one with tandoori masala spice, one I tried pairing with Alabama white sauce, one non-experimental brown sugar & butter. White sauce just doesn't quite pair right, just sort of overpowers the brisket. I still have high hopes for Indian burnt ends but this wasn't quite the right one...I keep finding that burnt ends just don't respond that much to seasoning after they're cooked.",
+     "with": [
+      "Alabama white"
+     ]
     },
     "sausage--jalapeno-cheddar": {
      "grade": "A",
      "notes": "Pretty straight down the middle but no complaints. Maybe a little more casing trouble than I could’ve had, a looser link or two, different sizes, casings not quite perfect bite through, but strong. Stale panko binder"
-    },
-    "sauce--alabama-white": {
-     "notes": "Served with one batch of the burnt ends."
     }
    },
    "photos": [
@@ -5086,17 +5076,16 @@
    "date": "2026-09-18",
    "dishes": [
     "tri-tip",
-    "loaded-baked-potato-salad",
-    "sauce--alabama-white"
+    "loaded-baked-potato-salad"
    ],
    "note": "",
    "items": {
     "tri-tip": {
      "grade": "A-",
-     "notes": "Definitely need to slice thin or it gets chewy, but the thin pieces were really good. Definitely felt like a rookie trying to cowboy grill a crust on."
-    },
-    "sauce--alabama-white": {
-     "notes": "On the side with the tri tip. Alabama white sauce has been weird for me lately; I think I need a break."
+     "notes": "Definitely need to slice thin or it gets chewy, but the thin pieces were really good. Definitely felt like a rookie trying to cowboy grill a crust on. Alabama white sauce has been weird for me lately; I think I need a break.",
+     "with": [
+      "Alabama white"
+     ]
     },
     "loaded-baked-potato-salad": {
      "grade": "A",

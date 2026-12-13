@@ -2,6 +2,7 @@
 (function (root) {
   const DAY = 86400000;
   const toDay = (iso) => Math.round(Date.parse(iso + "T12:00:00Z") / DAY);
+  const slug = (s) => String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
   // Which ways is past dish `o` similar to candidate dish `d`?
   function matches(d, o, baseOf, leftoversCount) {
@@ -27,6 +28,8 @@
     const baseOf = (x) => idx.bases[x.base] || {};
     const interest = d.parked ? 0 : (d.interest ?? baseOf(d).interest ?? 0);
     const T = toDay(asOf);
+    // A side sauce ("with Alabama white") counts as a same-angle hit for dishes with that angle.
+    const angleSlug = d.angle && idx.angles[d.angle] ? slug(idx.angles[d.angle].name) : null;
     let mult = 1, last = null;
     const reasons = [];
     for (const s of data.log) {
@@ -42,6 +45,11 @@
           if (!w || !tau) continue;
           const hit = w * Math.exp(-ago / tau);
           if (hit > best) { best = hit; why = { dim, dish: o.id, ago, hit }; }
+        }
+        const sauces = ((s.items || {})[oid] || {}).with || [], ad = dims.angle;
+        if (angleSlug && ad && ad.weight && ad.tau && o.id !== d.id && sauces.some((w) => slug(w) === angleSlug)) {
+          const hit = ad.weight * Math.exp(-ago / ad.tau);
+          if (hit > best) { best = hit; why = { dim: "angle", dish: o.id, ago, hit, with: sauces.find((w) => slug(w) === angleSlug) }; }
         }
       }
       if (best > 0) {
