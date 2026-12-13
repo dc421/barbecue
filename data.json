@@ -5048,7 +5048,10 @@
      "grade": "B+"
     },
     "sliced-pork-belly": {
-     "grade": "A+"
+     "grade": "A+",
+     "with": [
+      "Apricot jam"
+     ]
     }
    },
    "photos": [
