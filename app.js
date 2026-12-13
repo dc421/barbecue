@@ -14,7 +14,7 @@
     set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} },
     del(k) { try { localStorage.removeItem(k); } catch {} },
   };
-  const TYPES = ["Meat", "Side", "Sauce", "Dessert", "Leftovers"];
+  const TYPES = ["Meat", "Side", "Dessert", "Leftovers"];
   const TYPE_PLURAL = { Meat: "Meat", Side: "Sides", Sauce: "Sauces", Dessert: "Desserts", Leftovers: "Leftovers" };
   const PICK_TYPES = TYPES.filter((t) => t !== "Sauce");   // side sauces count for recency but aren't picks
   const GRADES = ["A+", "A", "A-", "B+", "B", "B-", "C+", "C", "C-", "D", "F", "N/A"];
@@ -90,7 +90,13 @@
   };
   const withHTML = (it) => (it.with || []).length ? `<span class="with">with ${esc(it.with.join(" & "))}</span>` : "";
   const nextOf = (d) => [st.idx.bases[d.base]?.next, d.next].filter(Boolean).join(" · ");
-  const sauceNames = () => [...new Set([...st.data.log.flatMap((s) => Object.values(s.items || {}).flatMap((it) => it.with || [])), ...st.data.angles.map((a) => a.name)])].sort((a, b) => a.localeCompare(b));
+  // Side-sauce suggestions: every "with" so far, sauces named in Next time ("with A / B") and Other ideas, and the angles.
+  const sauceNames = () => {
+    const fromText = [st.data.ideas, ...st.data.dishes.map((d) => d.next), ...st.data.bases.map((b) => b.next)].filter(Boolean)
+      .flatMap((t) => [...t.matchAll(/(?:\bwith|sauces to make:)\s+([^·]+)/gi)].flatMap((m) => m[1].split(/\s*[\/,]\s*/)))
+      .map((x) => x.trim()).filter(Boolean);
+    return [...new Set([...st.data.log.flatMap((s) => Object.values(s.items || {}).flatMap((it) => it.with || [])), ...fromText, ...st.data.angles.map((a) => a.name)])].sort((a, b) => a.localeCompare(b));
+  };
   const gradeHTML = (g) => g ? `<span class="grade ${gradeClass(g)}" title="Grade">${esc(g)}</span>` : `<span class="grade none" title="Not graded">–</span>`;
   // Photos belong to a cook day; s.photoTags = {photo: [dish ids it shows]}. Untagged photos count for every dish that day.
   const photosFor = (s, ids) => { const t = s.photoTags || {}; return (s.photos || []).filter((p) => !t[p] || t[p].some((x) => ids.includes(x))); };
@@ -488,12 +494,12 @@
     const angles = [...st.data.angles].sort((a, b) => a.name.localeCompare(b.name));
     const dishes = [...st.data.dishes].sort((a, b) => dishName(a).localeCompare(dishName(b)));
     const used = new Set(st.data.log.flatMap((s) => s.dishes));
-    const R = ls.get("sq.ratings"), nR = Object.keys(R?.v || {}).length + Object.keys(R?.added || {}).filter((k) => !(k in (R?.v || {}))).length;
+    const R = ratingsRound(), nR = Object.keys(R?.v || {}).length + Object.keys(R?.added || {}).filter((k) => !(k in (R?.v || {}))).length;
     const applied = R && ls.get("sq.ratings.applied") === R.updated;
     return `<h3 class="sechead" id="dishes">Dishes</h3>
       <div class="card"><h3>Rate every dish</h3>
         <p class="help">Go through every dish and style, decide what's its own idea, and set interest. Works offline once you've opened it.</p>
-        <div class="toolbar tight"><a class="btn" href="cleanup.html">Sort dishes first</a><a class="btn primary" href="rate.html">Open the rating page</a>
+        <div class="toolbar tight"><a class="btn primary" href="rate.html">Open the rating page</a>
         ${nR ? `<button class="btn" data-act="applyRatings">${applied ? "Apply again" : "Apply ratings"} (${nR})</button>` : ""}</div>
         ${nR && applied ? `<p class="help" style="margin-top:8px">Applied. Press Save to GitHub to keep them.</p>` : ""}</div>
       <div class="card"><h3>Other ideas</h3>
@@ -602,8 +608,11 @@
 
   // Fold the rating page's answers (localStorage "sq.ratings") into the catalog.
   // A number sets interest (creating the dish if new); "x" parks a cooked dish or drops an uncooked one.
+  // Ratings from the rating page. Rounds before the 12/12/26 cleanup (no "built") were already applied and
+  // name dishes that no longer exist, so they're never offered again.
+  function ratingsRound() { const R = ls.get("sq.ratings"); return R && R.built ? R : null; }
   function applyRatings() {
-    const R = ls.get("sq.ratings"); if (!R) return;
+    const R = ratingsRound(); if (!R) return;
     const used = new Set(st.data.log.flatMap((s) => s.dishes));
     const n = { made: 0, set: 0, parked: 0, dropped: 0 };
     const drop = (d) => {

@@ -1,5 +1,5 @@
-// Keeps the rating and cleanup pages working offline. Nothing else on the site is touched.
-const CACHE = "bbq-rate-v2", PAGES = ["rate.html", "cleanup.html"];
+// Keeps the rating page working offline. Nothing else on the site is touched.
+const CACHE = "bbq-rate-v3", PAGES = ["rate.html"];
 self.addEventListener("install", (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(PAGES))); self.skipWaiting(); });
 self.addEventListener("activate", (e) => e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener("fetch", (e) => {

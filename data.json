@@ -104,7 +104,8 @@
    "prepDays": null,
    "smoker": true,
    "leftoversOf": "",
-   "notes": "brined, fruit wood"
+   "notes": "brined, fruit wood",
+   "next": "Brined · Fruit wood"
   },
   {
    "id": "pork-steak",
@@ -124,7 +125,7 @@
   },
   {
    "id": "pork-belly",
-   "name": "Pork belly",
+   "name": "Pork belly burnt ends",
    "type": "Meat",
    "proteins": [
     "pork"
@@ -1028,7 +1029,7 @@
   },
   {
    "id": "pulled-pork",
-   "name": "Pulled pork",
+   "name": "Chopped NC pork",
    "type": "Meat",
    "proteins": [
     "pork"
@@ -1227,7 +1228,7 @@
   },
   {
    "id": "turkey-breast",
-   "name": "Turkey breast",
+   "name": "Turkey",
    "type": "Meat",
    "proteins": [
     "turkey"
@@ -1239,7 +1240,8 @@
    "prepDays": null,
    "smoker": true,
    "leftoversOf": "white chili?",
-   "notes": "Brined"
+   "notes": "Brined",
+   "next": "Brined"
   },
   {
    "id": "brisket-cornbread",
@@ -1275,40 +1277,10 @@
   },
   {
    "id": "sliced-pork-belly",
-   "name": "Sliced pork belly",
+   "name": "Crispy pork belly",
    "type": "Meat",
    "proteins": [
     "pork"
-   ],
-   "interest": 4,
-   "smokeHrs": null,
-   "hours": null,
-   "overnight": false,
-   "prepDays": null,
-   "smoker": true,
-   "leftoversOf": "",
-   "notes": ""
-  },
-  {
-   "id": "sauce",
-   "name": "Sauce",
-   "type": "Sauce",
-   "proteins": [],
-   "interest": 4,
-   "smokeHrs": null,
-   "hours": null,
-   "overnight": false,
-   "prepDays": null,
-   "smoker": true,
-   "leftoversOf": "",
-   "notes": ""
-  },
-  {
-   "id": "whole-turkey",
-   "name": "Whole turkey",
-   "type": "Meat",
-   "proteins": [
-    "turkey"
    ],
    "interest": 4,
    "smokeHrs": null,
@@ -1364,22 +1336,6 @@
    "notes": ""
   },
   {
-   "id": "drumsticks",
-   "name": "Drumsticks",
-   "type": "Meat",
-   "proteins": [
-    "chicken"
-   ],
-   "interest": 4,
-   "smokeHrs": null,
-   "hours": null,
-   "overnight": false,
-   "prepDays": null,
-   "smoker": true,
-   "leftoversOf": "",
-   "notes": ""
-  },
-  {
    "id": "stuffed-peppers",
    "name": "Stuffed peppers",
    "type": "Meat",
@@ -1418,20 +1374,8 @@
    "name": "Szechuan"
   },
   {
-   "id": "chimichurri",
-   "name": "Chimichurri"
-  },
-  {
-   "id": "rendezvous",
-   "name": "Rendezvous"
-  },
-  {
    "id": "extra-spicy",
    "name": "Extra spicy"
-  },
-  {
-   "id": "memphis-rub",
-   "name": "Memphis rub"
   },
   {
    "id": "hoochie-coochie",
@@ -1498,14 +1442,6 @@
    "name": "Everything bagel"
   },
   {
-   "id": "au-poivre",
-   "name": "Au poivre"
-  },
-  {
-   "id": "hibachi-white",
-   "name": "Hibachi white"
-  },
-  {
    "id": "hibachi-brown",
    "name": "Hibachi brown"
   },
@@ -1522,10 +1458,6 @@
    "name": "Viet Cajun"
   },
   {
-   "id": "red-chimichurri",
-   "name": "Red chimichurri"
-  },
-  {
    "id": "buffalo",
    "name": "Buffalo"
   },
@@ -1534,24 +1466,8 @@
    "name": "Aji verde"
   },
   {
-   "id": "fruit-jam",
-   "name": "Fruit jam"
-  },
-  {
    "id": "new-orleans-bbq",
    "name": "New Orleans BBQ"
-  },
-  {
-   "id": "salsa-macha",
-   "name": "Salsa macha"
-  },
-  {
-   "id": "scott-s",
-   "name": "Scott's"
-  },
-  {
-   "id": "nc-vinegar",
-   "name": "NC vinegar"
   },
   {
    "id": "cajun-lemon-ranch",
@@ -1560,10 +1476,6 @@
   {
    "id": "jalapeno-cheddar",
    "name": "Jalapeño cheddar"
-  },
-  {
-   "id": "baby-backs",
-   "name": "Baby backs"
   },
   {
    "id": "nashville-hot",
@@ -1586,16 +1498,8 @@
    "name": "Sweet BBQ"
   },
   {
-   "id": "cajun",
-   "name": "Cajun"
-  },
-  {
    "id": "whole-hog",
    "name": "Whole hog"
-  },
-  {
-   "id": "lemon-butter",
-   "name": "Lemon butter"
   },
   {
    "id": "filet",
@@ -1606,40 +1510,12 @@
    "name": "Ribeye"
   },
   {
-   "id": "sage-rosemary",
-   "name": "Sage & rosemary"
-  },
-  {
-   "id": "honey-chipotle",
-   "name": "Honey chipotle"
-  },
-  {
-   "id": "blue-october",
-   "name": "Blue October"
-  },
-  {
    "id": "steak-and-cheese",
    "name": "Steak & cheese"
   },
   {
-   "id": "brined",
-   "name": "Brined"
-  },
-  {
-   "id": "fruit-wood",
-   "name": "Fruit wood"
-  },
-  {
-   "id": "crispy-skin",
-   "name": "Crispy skin"
-  },
-  {
    "id": "cold-smoked",
    "name": "Cold smoked"
-  },
-  {
-   "id": "beef-and-turkey",
-   "name": "Beef & turkey"
   },
   {
    "id": "boudin",
@@ -1658,26 +1534,6 @@
    "name": "Porterhouse"
   },
   {
-   "id": "cheese-and-lettuce",
-   "name": "Cheese and lettuce"
-  },
-  {
-   "id": "onion-and-cilantro",
-   "name": "Onion & cilantro"
-  },
-  {
-   "id": "el-dorado-salsa",
-   "name": "El Dorado salsa"
-  },
-  {
-   "id": "la-barbecue",
-   "name": "La Barbecue"
-  },
-  {
-   "id": "distant-relatives",
-   "name": "Distant Relatives"
-  },
-  {
    "id": "refried",
    "name": "Refried"
   },
@@ -1694,8 +1550,16 @@
    "name": "Mala hot"
   },
   {
-   "id": "green-chile",
-   "name": "Green chile"
+   "id": "peruvian",
+   "name": "Peruvian"
+  },
+  {
+   "id": "street",
+   "name": "Street"
+  },
+  {
+   "id": "tex-mex",
+   "name": "Tex-Mex"
   }
  ],
  "dishes": [
@@ -1705,7 +1569,8 @@
    "angle": null,
    "interest": null,
    "notes": "",
-   "parked": false
+   "parked": false,
+   "next": "with Chimichurri / Au poivre / Hibachi white"
   },
   {
    "id": "flat-iron",
@@ -1732,24 +1597,8 @@
    "parked": false
   },
   {
-   "id": "chicken",
-   "base": "chicken",
-   "angle": null,
-   "interest": null,
-   "notes": "",
-   "parked": false
-  },
-  {
    "id": "pork-steak",
    "base": "pork-steak",
-   "angle": null,
-   "interest": null,
-   "notes": "",
-   "parked": false
-  },
-  {
-   "id": "pork-belly",
-   "base": "pork-belly",
    "angle": null,
    "interest": null,
    "notes": "",
@@ -1865,7 +1714,8 @@
    "angle": null,
    "interest": null,
    "notes": "",
-   "parked": false
+   "parked": false,
+   "next": "Extra spicy"
   },
   {
    "id": "mac-and-cheese",
@@ -1905,7 +1755,7 @@
    "angle": null,
    "interest": null,
    "notes": "",
-   "parked": true
+   "parked": false
   },
   {
    "id": "pastrami",
@@ -2057,15 +1907,8 @@
    "angle": null,
    "interest": null,
    "notes": "",
-   "parked": true
-  },
-  {
-   "id": "tacos",
-   "base": "tacos",
-   "angle": null,
-   "interest": null,
-   "notes": "",
-   "parked": true
+   "parked": false,
+   "next": "La Barbecue · Distant Relatives"
   },
   {
    "id": "meatloaf",
@@ -2177,19 +2020,12 @@
    "angle": null,
    "interest": null,
    "notes": "",
-   "parked": false
+   "parked": false,
+   "next": "with Bordelaise / Alabama white"
   },
   {
    "id": "loaded-baked-potato-salad",
    "base": "loaded-baked-potato-salad",
-   "angle": null,
-   "interest": null,
-   "notes": "",
-   "parked": false
-  },
-  {
-   "id": "steak",
-   "base": "steak",
    "angle": null,
    "interest": null,
    "notes": "",
@@ -2209,7 +2045,8 @@
    "angle": null,
    "interest": null,
    "notes": "",
-   "parked": true
+   "parked": false,
+   "next": "Scott's · with Hoochie Coochie"
   },
   {
    "id": "oysters",
@@ -2257,7 +2094,8 @@
    "angle": null,
    "interest": null,
    "notes": "",
-   "parked": true
+   "parked": false,
+   "next": "Memphis rub · with Hoochie Coochie"
   },
   {
    "id": "sausage",
@@ -2265,7 +2103,8 @@
    "angle": null,
    "interest": null,
    "notes": "",
-   "parked": false
+   "parked": false,
+   "next": "Beef & turkey"
   },
   {
    "id": "burgers",
@@ -2281,7 +2120,8 @@
    "angle": null,
    "interest": null,
    "notes": "",
-   "parked": false
+   "parked": false,
+   "next": "Green chile"
   },
   {
    "id": "enchiladas",
@@ -2356,24 +2196,8 @@
    "parked": false
   },
   {
-   "id": "pork-ribs--baby-backs",
-   "base": "pork-ribs",
-   "angle": "baby-backs",
-   "interest": 3,
-   "notes": "",
-   "parked": false
-  },
-  {
    "id": "salami",
    "base": "salami",
-   "angle": null,
-   "interest": null,
-   "notes": "",
-   "parked": true
-  },
-  {
-   "id": "whole-turkey",
-   "base": "whole-turkey",
    "angle": null,
    "interest": null,
    "notes": "",
@@ -2393,7 +2217,8 @@
    "angle": "lemon-pepper",
    "interest": null,
    "notes": "",
-   "parked": false
+   "parked": false,
+   "next": "with Red chimichurri / Hibachi brown / Hibachi white / Au poivre"
   },
   {
    "id": "chicken--alabama-white",
@@ -2410,14 +2235,6 @@
    "interest": null,
    "notes": "",
    "parked": false
-  },
-  {
-   "id": "drumsticks--lemon-pepper",
-   "base": "drumsticks",
-   "angle": "lemon-pepper",
-   "interest": null,
-   "notes": "",
-   "parked": true
   },
   {
    "id": "chicken--szechuan",
@@ -2476,14 +2293,6 @@
    "parked": false
   },
   {
-   "id": "burnt-ends--sweet-bbq",
-   "base": "burnt-ends",
-   "angle": "sweet-bbq",
-   "interest": null,
-   "notes": "",
-   "parked": true
-  },
-  {
    "id": "burnt-ends--indian",
    "base": "burnt-ends",
    "angle": "indian",
@@ -2505,7 +2314,8 @@
    "angle": "sweet-bbq",
    "interest": null,
    "notes": "",
-   "parked": true
+   "parked": false,
+   "next": "Brown sugar cinnamon · Fruit jam"
   },
   {
    "id": "pork-belly--szechuan",
@@ -2532,14 +2342,6 @@
    "parked": false
   },
   {
-   "id": "whole-turkey--cajun",
-   "base": "whole-turkey",
-   "angle": "cajun",
-   "interest": null,
-   "notes": "",
-   "parked": true
-  },
-  {
    "id": "pineapple--brown-sugar-cinnamon",
    "base": "pineapple",
    "angle": "brown-sugar-cinnamon",
@@ -2564,38 +2366,6 @@
    "parked": false
   },
   {
-   "id": "pork-ribs--rendezvous",
-   "base": "pork-ribs",
-   "angle": "rendezvous",
-   "interest": null,
-   "notes": "",
-   "parked": false
-  },
-  {
-   "id": "turkey-breast--cajun",
-   "base": "turkey-breast",
-   "angle": "cajun",
-   "interest": null,
-   "notes": "",
-   "parked": false
-  },
-  {
-   "id": "pulled-pork--nc-vinegar",
-   "base": "pulled-pork",
-   "angle": "nc-vinegar",
-   "interest": null,
-   "notes": "",
-   "parked": false
-  },
-  {
-   "id": "chicken--lemon-butter",
-   "base": "chicken",
-   "angle": "lemon-butter",
-   "interest": null,
-   "notes": "",
-   "parked": false
-  },
-  {
    "id": "steak--filet",
    "base": "steak",
    "angle": "filet",
@@ -2615,30 +2385,6 @@
    "id": "sausage--indian",
    "base": "sausage",
    "angle": "indian",
-   "interest": null,
-   "notes": "",
-   "parked": false
-  },
-  {
-   "id": "turkey-breast--sage-rosemary",
-   "base": "turkey-breast",
-   "angle": "sage-rosemary",
-   "interest": null,
-   "notes": "",
-   "parked": false
-  },
-  {
-   "id": "turkey-breast--honey-chipotle",
-   "base": "turkey-breast",
-   "angle": "honey-chipotle",
-   "interest": null,
-   "notes": "",
-   "parked": true
-  },
-  {
-   "id": "croissant--blue-october",
-   "base": "croissant",
-   "angle": "blue-october",
    "interest": null,
    "notes": "",
    "parked": false
@@ -2676,30 +2422,6 @@
    "parked": false
   },
   {
-   "id": "chicken--red-chimichurri",
-   "base": "chicken",
-   "angle": "red-chimichurri",
-   "interest": 4.5,
-   "notes": "",
-   "parked": false
-  },
-  {
-   "id": "chicken--hibachi-brown",
-   "base": "chicken",
-   "angle": "hibachi-brown",
-   "interest": 5.5,
-   "notes": "",
-   "parked": false
-  },
-  {
-   "id": "chicken--hibachi-white",
-   "base": "chicken",
-   "angle": "hibachi-white",
-   "interest": 5.5,
-   "notes": "",
-   "parked": false
-  },
-  {
    "id": "chicken--aji-verde",
    "base": "chicken",
    "angle": "aji-verde",
@@ -2732,30 +2454,6 @@
    "parked": false
   },
   {
-   "id": "chicken--au-poivre",
-   "base": "chicken",
-   "angle": "au-poivre",
-   "interest": 4,
-   "notes": "",
-   "parked": false
-  },
-  {
-   "id": "chicken--brined",
-   "base": "chicken",
-   "angle": "brined",
-   "interest": 6.5,
-   "notes": "",
-   "parked": false
-  },
-  {
-   "id": "chicken--fruit-wood",
-   "base": "chicken",
-   "angle": "fruit-wood",
-   "interest": 6.5,
-   "notes": "",
-   "parked": false
-  },
-  {
    "id": "lamb-shoulder--shawarma",
    "base": "lamb-shoulder",
    "angle": "shawarma",
@@ -2768,22 +2466,6 @@
    "base": "lamb-shoulder",
    "angle": "indian",
    "interest": 4,
-   "notes": "",
-   "parked": false
-  },
-  {
-   "id": "pork-belly--crispy-skin",
-   "base": "pork-belly",
-   "angle": "crispy-skin",
-   "interest": 7.5,
-   "notes": "",
-   "parked": false
-  },
-  {
-   "id": "pork-belly--brown-sugar-cinnamon",
-   "base": "pork-belly",
-   "angle": "brown-sugar-cinnamon",
-   "interest": 6,
    "notes": "",
    "parked": false
   },
@@ -2836,14 +2518,6 @@
    "parked": false
   },
   {
-   "id": "pork-ribs--hoochie-coochie",
-   "base": "pork-ribs",
-   "angle": "hoochie-coochie",
-   "interest": 6,
-   "notes": "",
-   "parked": false
-  },
-  {
    "id": "pork-ribs--tangy-bbq",
    "base": "pork-ribs",
    "angle": "tangy-bbq",
@@ -2860,14 +2534,6 @@
    "parked": false
   },
   {
-   "id": "pork-belly--fruit-jam",
-   "base": "pork-belly",
-   "angle": "fruit-jam",
-   "interest": 6.5,
-   "notes": "",
-   "parked": false
-  },
-  {
    "id": "pork-steak--cochinita",
    "base": "pork-steak",
    "angle": "cochinita",
@@ -2876,34 +2542,10 @@
    "parked": false
   },
   {
-   "id": "pulled-pork--scott-s",
-   "base": "pulled-pork",
-   "angle": "scott-s",
-   "interest": 9,
-   "notes": "",
-   "parked": false
-  },
-  {
-   "id": "pulled-pork--hoochie-coochie",
-   "base": "pulled-pork",
-   "angle": "hoochie-coochie",
-   "interest": 8,
-   "notes": "",
-   "parked": false
-  },
-  {
    "id": "salmon--cold-smoked",
    "base": "salmon",
    "angle": "cold-smoked",
    "interest": 5.5,
-   "notes": "",
-   "parked": false
-  },
-  {
-   "id": "sausage--beef-and-turkey",
-   "base": "sausage",
-   "angle": "beef-and-turkey",
-   "interest": 8.5,
    "notes": "",
    "parked": false
   },
@@ -2948,34 +2590,10 @@
    "parked": false
   },
   {
-   "id": "tri-tip--bordelaise",
-   "base": "tri-tip",
-   "angle": "bordelaise",
-   "interest": 5,
-   "notes": "",
-   "parked": false
-  },
-  {
-   "id": "tri-tip--alabama-white",
-   "base": "tri-tip",
-   "angle": "alabama-white",
-   "interest": 5,
-   "notes": "",
-   "parked": false
-  },
-  {
    "id": "trout--cold-smoked",
    "base": "trout",
    "angle": "cold-smoked",
    "interest": 4.5,
-   "notes": "",
-   "parked": false
-  },
-  {
-   "id": "turkey-breast--brined",
-   "base": "turkey-breast",
-   "angle": "brined",
-   "interest": 5.5,
    "notes": "",
    "parked": false
   },
@@ -3036,89 +2654,9 @@
    "parked": false
   },
   {
-   "id": "tacos--salsa-macha",
-   "base": "tacos",
-   "angle": "salsa-macha",
-   "interest": 4,
-   "notes": "",
-   "parked": false
-  },
-  {
-   "id": "tacos--cheese-and-lettuce",
-   "base": "tacos",
-   "angle": "cheese-and-lettuce",
-   "interest": 6,
-   "notes": "",
-   "parked": false
-  },
-  {
-   "id": "tacos--onion-and-cilantro",
-   "base": "tacos",
-   "angle": "onion-and-cilantro",
-   "interest": 5,
-   "notes": "",
-   "parked": false
-  },
-  {
-   "id": "tacos--red-chimichurri",
-   "base": "tacos",
-   "angle": "red-chimichurri",
-   "interest": 5,
-   "notes": "",
-   "parked": false
-  },
-  {
-   "id": "tacos--el-dorado-salsa",
-   "base": "tacos",
-   "angle": "el-dorado-salsa",
-   "interest": 6,
-   "notes": "",
-   "parked": false
-  },
-  {
-   "id": "cole-slaw--la-barbecue",
-   "base": "cole-slaw",
-   "angle": "la-barbecue",
-   "interest": 4,
-   "notes": "",
-   "parked": false
-  },
-  {
-   "id": "cole-slaw--distant-relatives",
-   "base": "cole-slaw",
-   "angle": "distant-relatives",
-   "interest": 3,
-   "notes": "",
-   "parked": false
-  },
-  {
-   "id": "collard-greens--extra-spicy",
-   "base": "collard-greens",
-   "angle": "extra-spicy",
-   "interest": 4.5,
-   "notes": "",
-   "parked": false
-  },
-  {
    "id": "ranch-baked-beans--refried",
    "base": "ranch-baked-beans",
    "angle": "refried",
-   "interest": 4,
-   "notes": "",
-   "parked": false
-  },
-  {
-   "id": "sauce--chimichurri",
-   "base": "sauce",
-   "angle": "chimichurri",
-   "interest": 4,
-   "notes": "",
-   "parked": false
-  },
-  {
-   "id": "sauce--hoochie-coochie",
-   "base": "sauce",
-   "angle": "hoochie-coochie",
    "interest": 4,
    "notes": "",
    "parked": false
@@ -3128,38 +2666,6 @@
    "base": "pork-ribs",
    "angle": "molotov-serrano",
    "interest": 7.5,
-   "notes": "",
-   "parked": false
-  },
-  {
-   "id": "sauce--tangy-bbq",
-   "base": "sauce",
-   "angle": "tangy-bbq",
-   "interest": 4,
-   "notes": "",
-   "parked": false
-  },
-  {
-   "id": "sauce--deep-smoky-bbq",
-   "base": "sauce",
-   "angle": "deep-smoky-bbq",
-   "interest": 4,
-   "notes": "",
-   "parked": false
-  },
-  {
-   "id": "sauce--soy-mustard",
-   "base": "sauce",
-   "angle": "soy-mustard",
-   "interest": 4,
-   "notes": "",
-   "parked": false
-  },
-  {
-   "id": "sauce--fruit-jam",
-   "base": "sauce",
-   "angle": "fruit-jam",
-   "interest": 4,
    "notes": "",
    "parked": false
   },
@@ -3188,30 +2694,6 @@
    "parked": false
   },
   {
-   "id": "beef-ribs--chimichurri",
-   "base": "beef-ribs",
-   "angle": "chimichurri",
-   "interest": null,
-   "notes": "",
-   "parked": false
-  },
-  {
-   "id": "beef-ribs--au-poivre",
-   "base": "beef-ribs",
-   "angle": "au-poivre",
-   "interest": null,
-   "notes": "",
-   "parked": false
-  },
-  {
-   "id": "beef-ribs--hibachi-white",
-   "base": "beef-ribs",
-   "angle": "hibachi-white",
-   "interest": null,
-   "notes": "",
-   "parked": false
-  },
-  {
    "id": "burgers--cajun-lemon-ranch",
    "base": "burgers",
    "angle": "cajun-lemon-ranch",
@@ -3223,14 +2705,6 @@
    "id": "burnt-ends--everything-bagel",
    "base": "burnt-ends",
    "angle": "everything-bagel",
-   "interest": null,
-   "notes": "",
-   "parked": false
-  },
-  {
-   "id": "pork-ribs--memphis-rub",
-   "base": "pork-ribs",
-   "angle": "memphis-rub",
    "interest": null,
    "notes": "",
    "parked": false
@@ -3252,12 +2726,30 @@
    "parked": false
   },
   {
-   "id": "scalloped-potatoes--green-chile",
-   "base": "scalloped-potatoes",
-   "angle": "green-chile",
+   "id": "chicken--peruvian",
+   "base": "chicken",
+   "angle": "peruvian",
    "interest": null,
    "notes": "",
    "parked": false
+  },
+  {
+   "id": "tacos--street",
+   "base": "tacos",
+   "angle": "street",
+   "interest": null,
+   "notes": "",
+   "parked": false,
+   "next": "Onion & cilantro · with Salsa macha / Red chimichurri"
+  },
+  {
+   "id": "tacos--tex-mex",
+   "base": "tacos",
+   "angle": "tex-mex",
+   "interest": null,
+   "notes": "",
+   "parked": false,
+   "next": "Cheese and lettuce · with El Dorado salsa"
   }
  ],
  "log": [
@@ -3594,7 +3086,7 @@
    "date": "2024-09-28",
    "dishes": [
     "chicken--alabama-white",
-    "whole-turkey",
+    "turkey-breast",
     "stuffed-peppers"
    ],
    "note": "Was making chicken, then friends were coming over, then more friends, so got more stuff.",
@@ -3603,13 +3095,13 @@
      "grade": "A",
      "notes": "Just keeps getting cold too fast. Still not quite the crispy skin I want"
     },
-    "whole-turkey": {
-     "grade": "A-",
-     "notes": "Honestly very strong, not sure I believe in A+ level turkey existing. A little uneven doneness wise"
-    },
     "stuffed-peppers": {
      "grade": "B",
      "notes": "Basically wound up being little beef and cheese hamburgers in a jalapeño which is not the worst thing but was not really the intention"
+    },
+    "turkey-breast": {
+     "grade": "A-",
+     "notes": "Whole turkey. Honestly very strong, not sure I believe in A+ level turkey existing. A little uneven doneness wise"
     }
    },
    "photos": [
@@ -3627,13 +3119,13 @@
      "stuffed-peppers"
     ],
     "IMG_4267.jpg": [
-     "whole-turkey"
+     "turkey-breast"
     ],
     "IMG_4268.jpg": [
      "chicken--alabama-white"
     ],
     "IMG_4269.jpg": [
-     "whole-turkey"
+     "turkey-breast"
     ]
    }
   },
@@ -3770,13 +3262,13 @@
    "id": "s-2024-11-28",
    "date": "2024-11-28",
    "dishes": [
-    "whole-turkey--cajun"
+    "turkey-breast"
    ],
    "note": "Thanksgiving with family.",
    "items": {
-    "whole-turkey--cajun": {
+    "turkey-breast": {
      "grade": "B+",
-     "notes": "Good solid turkey, nothing wrong with a B+ turkey. Tried to go a little cajun on the herb butter and probably could’ve taken it another notch more cajun. Skin didn’t crisp up at all. Dark meat was really good, white meat was great when there was enough butter and got dry by the end of the slicing when I’d mostly run out\n\nOn the whole probably a hair overcooked, dark meat was up to 190 by the time the deepest part of the white meat was like 155"
+     "notes": "Whole turkey, Cajun. Good solid turkey, nothing wrong with a B+ turkey. Tried to go a little cajun on the herb butter and probably could’ve taken it another notch more cajun. Skin didn’t crisp up at all. Dark meat was really good, white meat was great when there was enough butter and got dry by the end of the slicing when I’d mostly run out\n\nOn the whole probably a hair overcooked, dark meat was up to 190 by the time the deepest part of the white meat was like 155"
     }
    },
    "photos": [
@@ -3784,7 +3276,7 @@
    ],
    "photoTags": {
     "IMG_4581.jpg": [
-     "whole-turkey--cajun"
+     "turkey-breast"
     ]
    }
   },
@@ -3976,24 +3468,19 @@
    "id": "s-2025-03-07",
    "date": "2025-03-07",
    "dishes": [
-    "drumsticks--lemon-pepper",
     "chicken--szechuan",
     "chicken--lemon-pepper",
     "peaches"
    ],
    "note": "Big group. Like 35° and super windy, had a really hard time getting the temp to even 250.",
    "items": {
-    "drumsticks--lemon-pepper": {
-     "grade": "B+",
-     "notes": "Did some drumsticks by themselves and way overcooked them on the top rack, came out mushy, B+.\n\nWeird accidental cold smoke didn’t really help things."
-    },
     "chicken--szechuan": {
      "grade": "A",
      "notes": "Szechuan whole chicken was great, A, but still didn’t really taste like what I intended…struggling to get another step toward the like Din Tai Fung flavor I’m aiming at\n\nWeird accidental cold smoke didn’t really help things."
     },
     "chicken--lemon-pepper": {
      "grade": "A-",
-     "notes": "Lemon pepper whole chicken A-, crisped up nice, something not quite up to par with chicken flavor/doneness but close, I assume due to cold smoking? Still need to hit it harder with lemon pepper or push white sauce more. I think lemon pepper wet sauce is probably the answer for the white meat\n\nWeird accidental cold smoke didn’t really help things."
+     "notes": "Lemon pepper whole chicken A-, crisped up nice, something not quite up to par with chicken flavor/doneness but close, I assume due to cold smoking? Still need to hit it harder with lemon pepper or push white sauce more. I think lemon pepper wet sauce is probably the answer for the white meat\n\nWeird accidental cold smoke didn’t really help things.\n\nDrumsticks (B+): Did some drumsticks by themselves and way overcooked them on the top rack, came out mushy, B+.\n\nWeird accidental cold smoke didn’t really help things."
     },
     "peaches": {
      "grade": "B+",
@@ -4010,7 +3497,7 @@
      "peaches"
     ],
     "IMG_5025.jpg": [
-     "drumsticks--lemon-pepper"
+     "chicken--lemon-pepper"
     ],
     "IMG_5026.jpg": [
      "chicken--szechuan",
@@ -4054,7 +3541,7 @@
    "date": "2025-04-19",
    "dishes": [
     "brisket",
-    "pork-ribs--baby-backs",
+    "pork-ribs",
     "sausage"
    ],
    "note": "Friend over, first nice weekend day of the year. Overnight brisket, and threw on some ribs and sausage for dinner in the meantime. Got delivered baby backs instead of St. Louis and figured it was as good a day to try it as any.",
@@ -4063,11 +3550,11 @@
      "grade": "A-",
      "notes": "Burned the brisket a bit, especially on the bottom, just barely falling apart but sliceable. I think my issue was temping in the middle of the grate, behind the brisket. Overnight rested. Bark was not quite as exciting as last time, I assume just because it was cooked too hot. Had a couple of big fat blobs and the flat was a little dry but I think that was just the piece of meat. In the future if it’s looking a little crispy post foil boat it’s worth doing the Goldee’s overnight wrapped rest. I’m losing confidence that overnight resting is fully necessary. Good stuff though."
     },
-    "pork-ribs--baby-backs": {
+    "sausage": {},
+    "pork-ribs": {
      "grade": "A-",
      "notes": "I do think baby backs are just worse. Put way too much seasoning on. Research is suggesting there’s more vinegar mopping involved in Memphis dry ribs than I understood, gonna try that next time."
-    },
-    "sausage": {}
+    }
    },
    "photos": [
     "IMG_5292.jpg",
@@ -4080,11 +3567,11 @@
    ],
    "photoTags": {
     "IMG_5292.jpg": [
-     "pork-ribs--baby-backs",
+     "pork-ribs",
      "sausage"
     ],
     "IMG_5293.jpg": [
-     "pork-ribs--baby-backs",
+     "pork-ribs",
      "sausage"
     ],
     "IMG_5294.jpg": [
@@ -4338,11 +3825,11 @@
    "id": "s-2025-08-17",
    "date": "2025-08-17",
    "dishes": [
-    "croissant--blue-october"
+    "croissant"
    ],
    "note": "",
    "items": {
-    "croissant--blue-october": {
+    "croissant": {
      "notes": "Brisket breakfast sandwich, my take on the Blue October from Burnt Bean."
     }
    },
@@ -4351,7 +3838,7 @@
    ],
    "photoTags": {
     "IMG_5908.jpg": [
-     "croissant--blue-october"
+     "croissant"
     ]
    }
   },
@@ -4360,15 +3847,11 @@
    "date": "2025-08-23",
    "dishes": [
     "pork-hash-and-rice",
-    "chicken",
+    "chicken--lemon-pepper",
     "pineapple--brown-sugar-cinnamon"
    ],
    "note": "",
    "items": {
-    "chicken": {
-     "grade": "A",
-     "notes": "Burned it pretty good when I tried to finish on the cowboy grill, still pretty great though."
-    },
     "pork-hash-and-rice": {
      "grade": "A",
      "notes": "SC pork hash. Really strong for a first try."
@@ -4376,6 +3859,10 @@
     "pineapple--brown-sugar-cinnamon": {
      "grade": "B+",
      "notes": "Mesquite is a little strong for pineapple. I kind of undertrimmed it; it gets weird and dry on the edges if you let it. But still hard to be mad about hot pineapple."
+    },
+    "chicken--lemon-pepper": {
+     "grade": "A",
+     "notes": "Burned it pretty good when I tried to finish on the cowboy grill, still pretty great though."
     }
    },
    "photos": [
@@ -4387,7 +3874,7 @@
      "pork-hash-and-rice"
     ],
     "IMG_5917.jpg": [
-     "chicken"
+     "chicken--lemon-pepper"
     ]
    }
   },
@@ -4425,7 +3912,7 @@
     "burnt-ends",
     "pulled-pork",
     "brisket",
-    "burnt-ends--sweet-bbq",
+    "burnt-ends--brown-sugar-cinnamon",
     "burnt-ends--indian",
     "sausage--jalapeno-cheddar"
    ],
@@ -4438,10 +3925,6 @@
     "brisket": {
      "grade": "A-",
      "notes": "Flat cooked just as a leftover of burnt ends...sliced nicely, rendered nicely, but hardened up some edges, just had the fires getting too big at times (hardened up some burnt ends edges too). Not sure there's a true A+ flat by itself anyway, probably why they put it on sandwiches in KC."
-    },
-    "burnt-ends--sweet-bbq": {
-     "grade": "A-",
-     "notes": "Burnt ends I did a couple experiments...one with tandoori masala spice, one I tried pairing with Alabama white sauce, one non-experimental brown sugar & butter. White sauce just doesn't quite pair right, just sort of overpowers the brisket. I still have high hopes for Indian burnt ends but this wasn't quite the right one...I keep finding that burnt ends just don't respond that much to seasoning after they're cooked."
     },
     "burnt-ends--indian": {
      "grade": "A-",
@@ -4457,6 +3940,10 @@
     "sausage--jalapeno-cheddar": {
      "grade": "A",
      "notes": "Pretty straight down the middle but no complaints. Maybe a little more casing trouble than I could’ve had, a looser link or two, different sizes, casings not quite perfect bite through, but strong. Stale panko binder"
+    },
+    "burnt-ends--brown-sugar-cinnamon": {
+     "grade": "A-",
+     "notes": "Burnt ends I did a couple experiments...one with tandoori masala spice, one I tried pairing with Alabama white sauce, one non-experimental brown sugar & butter. White sauce just doesn't quite pair right, just sort of overpowers the brisket. I still have high hopes for Indian burnt ends but this wasn't quite the right one...I keep finding that burnt ends just don't respond that much to seasoning after they're cooked."
     }
    },
    "photos": [
@@ -4467,13 +3954,13 @@
    "photoTags": {
     "IMG_6096.jpg": [
      "pulled-pork",
-     "burnt-ends--sweet-bbq",
+     "burnt-ends--brown-sugar-cinnamon",
      "burnt-ends--indian",
      "burnt-ends"
     ],
     "IMG_6097.jpg": [
      "burnt-ends",
-     "burnt-ends--sweet-bbq",
+     "burnt-ends--brown-sugar-cinnamon",
      "burnt-ends--indian",
      "pulled-pork"
     ],
@@ -4684,7 +4171,7 @@
    "date": "2026-03-09",
    "dishes": [
     "pulled-pork--whole-hog",
-    "pork-ribs--rendezvous",
+    "pork-ribs",
     "cole-slaw"
    ],
    "note": "",
@@ -4693,11 +4180,11 @@
      "grade": "A",
      "notes": "\"Whole hog\" here meaning pulled pork made out of a pork belly, then chop up the crispy skin and mix it in, Skylight Inn style. That tweak is pretty awesome. Pork belly vs shoulder doesn't really matter much to me; maybe if I chopped it I'd be more partial to the pork belly side.\n\nUsed Scott's BBQ sauce, which is pretty awesome, but I'll probably wind up making my own again; a little light on vinegar today.\n\nThis version works best on sandwiches, which with some cole slaw were pretty outstanding.\n\nNext time: cook the skin separately in the oven from the jump, and keep it separate until serving so it doesn't get soggy."
     },
-    "pork-ribs--rendezvous": {
+    "cole-slaw": {},
+    "pork-ribs": {
      "grade": "A",
      "notes": "Just used Rendezvous rib rub and I don't think I can beat that. Lots of nitpicks: should've spritzed more, should've salted a little more, should've removed the membrane. Shredded them to pieces when I sliced them."
-    },
-    "cole-slaw": {}
+    }
    },
    "photos": [
     "IMG_0081.jpg",
@@ -4708,7 +4195,7 @@
      "pulled-pork--whole-hog"
     ],
     "IMG_0082.jpg": [
-     "pork-ribs--rendezvous"
+     "pork-ribs"
     ]
    }
   },
@@ -4757,7 +4244,7 @@
    "date": "2026-04-04",
    "dishes": [
     "pastrami",
-    "turkey-breast--cajun",
+    "turkey-breast",
     "beef-ribs",
     "sausage"
    ],
@@ -4767,15 +4254,15 @@
      "grade": "A",
      "notes": "Probably my best ever pure brisket cook, really went great. Maybe a hair unexciting on bark, maybe a hair under-rendered on the fat cap, but nitpicks. Definitely works best as sandwiches."
     },
-    "turkey-breast--cajun": {
-     "grade": "A",
-     "notes": "Got an A+ vote at the table, but I think I just don't believe in it. Very low effort for me: just dry brined it and threw some black pepper and Cajun seasoning on it."
-    },
     "beef-ribs": {
      "grade": "A-",
      "notes": "Finally figured out that I've been using beef chuck ribs instead of the short plate, which turned out to have more intramuscular fat than I realized; didn't need to hit it with tallow at the end.\n\nLost some rub on the smoker lid and tried to pour on extra a few hours in; probably overdid it and the bark got flaky. I think I oversalted a bit too, which seemed a little true even before the second round of rub."
     },
-    "sausage": {}
+    "sausage": {},
+    "turkey-breast": {
+     "grade": "A",
+     "notes": "Got an A+ vote at the table, but I think I just don't believe in it. Very low effort for me: just dry brined it and threw some black pepper and Cajun seasoning on it."
+    }
    },
    "photos": [
     "IMG_0183.jpg",
@@ -4789,7 +4276,7 @@
      "beef-ribs"
     ],
     "IMG_0184.jpg": [
-     "turkey-breast--cajun",
+     "turkey-breast",
      "sausage"
     ],
     "IMG_0187.jpg": [
@@ -4838,15 +4325,11 @@
    "date": "2026-04-25",
    "dishes": [
     "pork-steak",
-    "chicken--lemon-butter",
+    "chicken--lemon-pepper",
     "scalloped-potatoes"
    ],
    "note": "",
    "items": {
-    "chicken--lemon-butter": {
-     "grade": "A",
-     "notes": "Very strong. White meat excellent, dark meat a hair overdone. Bite-through skin, not crispy. Tried again to do lemon butter and again it just didn't move the needle much."
-    },
     "pork-steak": {
      "grade": "A-",
      "notes": "Cut from the 20 lb Japanese break pork shoulder (Snake River Farms Kurobuta), which is just like the wildest meat cut I have ever had. Harder to cut than expected, so pretty variable. Not totally sure if the fat is supposed to be steak fat or brisket fat (melted or not); had some chewy spots, pulled at 185. But pretty great on the high end."
@@ -4854,6 +4337,10 @@
     "scalloped-potatoes": {
      "grade": "B+",
      "notes": "Stolen from Interstellar. A great proof of concept but just solid: a little soupy, potatoes a little underdone, but should be very good. Honestly a lot like the loaded baked potato salad."
+    },
+    "chicken--lemon-pepper": {
+     "grade": "A",
+     "notes": "Very strong. White meat excellent, dark meat a hair overdone. Bite-through skin, not crispy. Tried again to do lemon butter and again it just didn't move the needle much."
     }
    },
    "photos": [
@@ -4866,7 +4353,7 @@
      "scalloped-potatoes"
     ],
     "IMG_0263.jpg": [
-     "chicken--lemon-butter"
+     "chicken--lemon-pepper"
     ],
     "IMG_0264.jpg": [
      "pork-steak"
@@ -4888,30 +4375,30 @@
    "id": "s-2026-05-23",
    "date": "2026-05-23",
    "dishes": [
-    "pulled-pork--nc-vinegar",
+    "pulled-pork",
     "brisket",
-    "pork-ribs--rendezvous",
+    "pork-ribs",
     "sausage",
     "cole-slaw"
    ],
    "note": "Two obstacles: I set the oven to hold overnight at 160 and woke up to the meats in the high 130s, so we were racing a bit to make dinner time. And I melted the hub of my main set of smoker thermometers about halfway through. Brisket and pork both cooled off more than I'd like at serving time.",
    "items": {
-    "pulled-pork--nc-vinegar": {
-     "grade": "A+",
-     "notes": "The giant Japanese break pork shoulder (Snake River Farms Kurobuta, minus the pork steaks I cut out). Wound up with so much pork that I panicked and didn't chop it up like I usually want it, and there was so much that it was still a little dry even after pouring like a whole bottle of sauce on.\n\nEven so, that with some cole slaw and chopped-up pork skin on a sandwich was pretty unbelievable. My other eaters all preferred the brisket, though."
-    },
     "brisket": {
      "grade": "A",
      "notes": "Awfully close to an A+. Left some biggish fat chunks, bark was flaky, missing a little something in the bark also. Wagyu brisket flat does make life pretty easy. Hard to eat more than a couple pieces, just very intense."
     },
-    "pork-ribs--rendezvous": {
-     "grade": "A-",
-     "notes": "Rendezvous rub, solid. Burnt one end a bit, slightly weird rack. Getting a little bored of the straightforward Memphis style."
-    },
     "sausage": {
      "notes": "Continues to be inconsistently spicy and inconsistently ground; found a piece of bone in there today, that's not good. But I keep being hard on myself thinking about it, and then when I eat it, it's still really good."
     },
-    "cole-slaw": {}
+    "cole-slaw": {},
+    "pork-ribs": {
+     "grade": "A-",
+     "notes": "Rendezvous rub, solid. Burnt one end a bit, slightly weird rack. Getting a little bored of the straightforward Memphis style."
+    },
+    "pulled-pork": {
+     "grade": "A+",
+     "notes": "NC vinegar. The giant Japanese break pork shoulder (Snake River Farms Kurobuta, minus the pork steaks I cut out). Wound up with so much pork that I panicked and didn't chop it up like I usually want it, and there was so much that it was still a little dry even after pouring like a whole bottle of sauce on.\n\nEven so, that with some cole slaw and chopped-up pork skin on a sandwich was pretty unbelievable. My other eaters all preferred the brisket, though."
+    }
    },
    "photos": [
     "IMG_0368.jpg",
@@ -4923,11 +4410,11 @@
    ],
    "photoTags": {
     "IMG_0368.jpg": [
-     "pork-ribs--rendezvous",
+     "pork-ribs",
      "sausage"
     ],
     "IMG_0369.jpg": [
-     "pulled-pork--nc-vinegar"
+     "pulled-pork"
     ],
     "IMG_0370.jpg": [
      "brisket"
@@ -4939,7 +4426,7 @@
      "brisket"
     ],
     "IMG_0373.jpg": [
-     "pulled-pork--nc-vinegar"
+     "pulled-pork"
     ]
    }
   },
@@ -5072,7 +4559,7 @@
    "id": "s-2026-09-07",
    "date": "2026-09-07",
    "dishes": [
-    "tacos"
+    "tacos--street"
    ],
    "note": "",
    "items": {},
@@ -5286,19 +4773,10 @@
    "dishes": [
     "cauliflower",
     "brisket-cornbread",
-    "turkey-breast--sage-rosemary",
-    "turkey-breast--honey-chipotle"
+    "turkey-breast"
    ],
    "note": "",
    "items": {
-    "turkey-breast--sage-rosemary": {
-     "grade": "A-",
-     "notes": "Got some monster turkey breasts and they're just harder to not dry out."
-    },
-    "turkey-breast--honey-chipotle": {
-     "grade": "B+",
-     "notes": "I don't really love honey chipotle but thought it would be a crowd pleaser; nobody really cared, so probably a waste."
-    },
     "brisket-cornbread": {
      "grade": "A+",
      "notes": "Jalapeño brisket cornbread muffins. Unbelievable. (Got an A- vote at the table, but haters give me fuel.)"
@@ -5306,6 +4784,10 @@
     "cauliflower": {
      "grade": "A-",
      "notes": "I think I fully nailed it on the first try, but I misunderstood and put a bunch more mustard sauce on at the end when it was supposed to be on the side. Probably deserved a B+, but I'm boosting myself because I'm annoyed that it was such a small issue."
+    },
+    "turkey-breast": {
+     "grade": "A-",
+     "notes": "Sage & rosemary. Got some monster turkey breasts and they're just harder to not dry out.\n\nHoney chipotle (B+): I don't really love honey chipotle but thought it would be a crowd pleaser; nobody really cared, so probably a waste."
     }
    },
    "photos": [
@@ -5316,7 +4798,7 @@
    ],
    "photoTags": {
     "IMG_1111.jpg": [
-     "turkey-breast--honey-chipotle"
+     "turkey-breast"
     ],
     "IMG_1113.jpg": [
      "cauliflower"
@@ -5325,9 +4807,10 @@
      "brisket-cornbread"
     ],
     "SLACK_2026-11-26.jpg": [
-     "turkey-breast--sage-rosemary"
+     "turkey-breast"
     ]
    }
   }
- ]
+ ],
+ "ideas": "Side sauces to make: Chimichurri, Hoochie Coochie, Tangy BBQ, Deep smoky BBQ, Soy mustard, Fruit jam"
 }
