@@ -5035,28 +5035,33 @@
    "id": "s-2026-09-06",
    "date": "2026-09-06",
    "dishes": [
-    "pork-belly",
+    "sliced-pork-belly",
     "pork-ribs",
     "chicken--alabama-white"
    ],
    "note": "",
    "items": {
-    "pork-belly": {
-     "grade": "A+"
-    },
     "pork-ribs": {
      "grade": "A"
     },
     "chicken--alabama-white": {
      "grade": "B+"
+    },
+    "sliced-pork-belly": {
+     "grade": "A+"
     }
    },
    "photos": [
+    "IMG_0770b.jpg",
     "IMG_0770.jpg"
    ],
    "photoTags": {
     "IMG_0770.jpg": [
      "chicken--alabama-white"
+    ],
+    "IMG_0770b.jpg": [
+     "sliced-pork-belly",
+     "pork-ribs"
     ]
    }
   },
