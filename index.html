@@ -43,7 +43,8 @@
   .pill.ok::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: #6fbf73; margin-right: 6px; vertical-align: 1px; }
   .dirty { color: var(--ember); font-weight: 600; font-size: 13px; }
 
-  main { padding: 40px 0 140px; }
+  /* .wrap sets side padding; top/bottom need main.wrap to win over it */
+  main.wrap { padding-top: 36px; padding-bottom: 140px; }
   .pagehead { display: flex; gap: 16px; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; margin-bottom: 18px; }
   .pagehead h2 { font: 600 34px/1 var(--display); margin: 0; text-transform: uppercase; letter-spacing: .02em; }
   .pagehead p { margin: 8px 0 0; color: var(--muted); font-size: 14px; max-width: 60ch; }
@@ -125,9 +126,8 @@
   .qhero .name { font-size: 28px; }
   .qhero .angle { font-size: 16px; }
   .qhero .meta { color: #c9c0b2; }
-  .qhero .grade { font-size: 32px; text-align: right; min-width: 0; }
   .qhero.sel { box-shadow: 0 0 0 2px var(--ember); }
-  .qhead { display: flex; justify-content: space-between; margin-bottom: 6px; }
+  .qhead { margin: 0 0 4px; font-weight: 500; }
   .queue { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
   .qrow { display: grid; grid-template-columns: 22px 60px 1fr; gap: 14px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line); cursor: pointer; }
   .qrow:last-child { border-bottom: 0; }
@@ -142,7 +142,9 @@
   .qline { display: flex; align-items: baseline; gap: 8px; }
   .qline .dname { flex: 0 1 auto; min-width: 0; }
   .qline .lead { flex: 1 1 12px; min-width: 12px; border-bottom: 2px dotted var(--dots); transform: translateY(-5px); }
-  .qline .grade { flex: none; text-align: right; min-width: 0; font-size: 19px; }
+  .qnum { flex: none; font: 600 19px/1 var(--display); font-variant-numeric: tabular-nums; color: var(--ink); }
+  .qnum.inh { color: var(--muted); font-weight: 500; }
+  .qrow.parked .dname, .qrow.parked .qthumb { opacity: .55; }
   .meta { font-size: 12.5px; color: var(--muted); margin-top: 4px; display: flex; flex-wrap: wrap; gap: 2px 10px; align-items: center; }
   .meta a { color: var(--ink2); text-decoration: none; }
   .meta a:hover { color: var(--ember); }
@@ -230,6 +232,7 @@
   .dayhead .edit { margin-left: auto; }
   .sub { color: var(--muted); font-size: 13.5px; margin: 2px 0 0; }
   .sub + .year > .sechead { margin-top: 22px; }
+  .sub + .queue { margin-top: 8px; }
   .seg .chip { border-radius: var(--r); }
   .tune { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
   .tune .num { width: 70px; }
@@ -277,7 +280,7 @@
     .status { width: 100%; justify-content: flex-end; }
     .dayhead .edit { margin-left: 0; }
     .status:not(:has(.dirty)) { display: none; }
-    main { padding-top: 28px; }
+    main.wrap { padding-top: 24px; }
     .pagehead h2 { font-size: 28px; }
     .qhero { height: 240px; margin: 0 -18px 22px; border-radius: 0; }
     .qhero .name { font-size: 24px; }

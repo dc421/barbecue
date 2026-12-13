@@ -244,12 +244,12 @@
   const chips = (list, cur, attr) => `<div class="chips">${list.map((t) => `<button class="chip ${cur === t ? "on" : ""}" ${attr}="${t}">${t}</button>`).join("")}</div>`;
 
   // Up next
-  function scored() {
+  function scored({ withParked = false } = {}) {
     const f = st.f, q = f.q.trim().toLowerCase();
     return st.data.dishes
       .filter((d) => {
         const b = st.idx.bases[d.base] || {};
-        if (d.parked && !f.showParked) return false;
+        if (d.parked && !f.showParked && !withParked) return false;
         if (b.type === "Sauce") return false;
         if (f.type !== "All" && b.type !== f.type) return false;
         if (f.maxHours !== "" && b.hours != null && b.hours > +f.maxHours) return false;
@@ -260,56 +260,73 @@
       .map((d) => ({ d, ...S.scoreDish(d, st.data, f.asOf, st.idx) }))
       .sort((a, b) => b.score - a.score || b.interest - a.interest);
   }
+  // Up next: the board sorted by score (recency-decayed interest), or every dish sorted by interest.
   function renderPick() {
-    const f = st.f, rows = scored();
+    const f = st.f, byInterest = st.route.q.by === "interest";
     const dimWord = { dish: "made it", base: "same base", angle: "same angle", protein: "same protein" };
-    const nFilters = [f.type !== "All", f.maxHours !== "", f.hideOvernight, f.showParked, f.asOf !== todayISO()].filter(Boolean).length;
+    const nFilters = [f.type !== "All", f.maxHours !== "", f.hideOvernight, !byInterest && f.showParked, f.asOf !== todayISO()].filter(Boolean).length;
     const info = (r) => {
       const b = st.idx.bases[r.d.base] || {}, mine = st.cooks.dish[r.d.id] || [];
       const sm = summarize(mine), cover = sm.cover ? sm : summarize(st.cooks.base[r.d.base]);   // this angle's own photo first
-      const lastGrade = mine.find((e) => e.it.grade)?.it.grade;
       const last = r.lastAgo == null ? "Never made" : r.lastAgo === 0 ? "Made today" : `${ago(r.lastAgo)}`;
       const facts = [b.hours != null ? `${b.hours}h` : null, b.overnight ? "overnight" : null, b.smoker ? null : "no smoker"].filter(Boolean);
       const meta = `<span>${last}</span>${mine.length ? `<a href="${href.dish(r.d.base, r.d.angle || "_")}">${plural(mine.length, "cook")}</a>` : ""}${facts.map((x) => `<span>${esc(x)}</span>`).join("")}`;
-      return { b, cover, lastGrade, meta, sel: st.selected.has(r.d.id) };
+      return { b, cover, meta, sel: st.selected.has(r.d.id) };
     };
-    const [top, ...rest] = rows;
-    let hero = "";
-    if (top) {
-      const x = info(top);
-      hero = `<div class="qhero ${x.sel ? "sel" : ""}" data-pick="${esc(top.d.id)}">
-        <a class="img" href="${href.dish(top.d.base, top.d.angle)}" tabindex="-1" aria-hidden="true">${x.cover.cover ? `<img src="photos/${enc(x.cover.cover)}" alt="">` : `<span class="ph">${esc((x.b.name || "?")[0])}</span>`}</a>
-        <button class="qsel" aria-label="${x.sel ? "Unselect" : "Add to a cook"}">${x.sel ? "✓" : "+"}</button>
-        <div class="over"><div><div class="kicker">Top of the board</div><div class="dname">${dishHTML(top.d)}</div><div class="meta">${x.meta}</div>${nextOf(top.d) ? `<div class="next">Next time: ${esc(nextOf(top.d))}</div>` : ""}</div>
-          ${x.lastGrade ? gradeHTML(x.lastGrade) : ""}</div></div>`;
-    }
-    main(`<div class="toolbar"><input type="search" placeholder="Search dishes" data-f="q" value="${esc(f.q)}" class="grow"></div>
+    const nextHTML = (d) => nextOf(d) ? `<div class="next">Next time: ${esc(nextOf(d))}</div>` : "";
+    const fmtI = (v) => String(v ?? "–");
+    const row = (r, n, showWhy) => {
+      const x = info(r), own = r.d.interest != null;
+      const why = !showWhy ? "" : r.reasons.slice(0, 3).map((y) => `<span>−${Math.round(y.hit * 100)}% ${dimWord[y.dim]}: ${esc(dishName(st.idx.dishes[y.dish]))}${y.with ? ` with ${esc(y.with)}` : ""}, ${y.ago}d</span>`).join("");
+      const num = byInterest ? `<span class="lead"></span><span class="qnum ${own ? "" : "inh"}" title="${own ? "Interest" : `Interest (${esc(x.b.name)}'s default)`}">${fmtI(r.interestRaw)}</span>` : "";
+      return `<li class="qrow ${x.sel ? "sel" : ""} ${r.d.parked ? "parked" : ""}" data-pick="${esc(r.d.id)}">
+          <button class="qsel" aria-label="${x.sel ? "Unselect" : "Add to a cook"}">${x.sel ? "✓" : n}</button>
+          <a class="qthumb" href="${href.dish(r.d.base, r.d.angle)}" tabindex="-1" aria-hidden="true">${coverHTML(x.cover, x.b.name || r.d.base)}</a>
+          <div class="qmain">
+            <div class="qline"><div class="dname">${dishHTML(r.d)}</div>${num}</div>
+            <div class="meta">${x.meta}</div>
+            ${nextHTML(r.d)}
+            ${why ? `<div class="why">${why}</div>` : ""}
+          </div>
+        </li>`;
+    };
+    const tools = `<div class="toolbar">
+        <div class="chips seg"><a class="chip ${byInterest ? "" : "on"}" href="#/">Up next</a><a class="chip ${byInterest ? "on" : ""}" href="#/?by=interest">By interest</a></div>
+        <input type="search" placeholder="Search dishes" data-f="q" value="${esc(f.q)}" class="grow"></div>
       <details class="filters" data-filters ${nFilters || st.filtersOpen ? "open" : ""}><summary>Filters${nFilters ? ` <b>${nFilters}</b>` : ""}</summary>
         <div class="toolbar">${chips(["All", ...PICK_TYPES], f.type, "data-type")}</div>
         <div class="toolbar">
           <label class="field">Cooking on <input type="date" data-f="asOf" value="${f.asOf}"></label>
           <label class="field">Max hrs <input type="number" min="0" step="0.5" data-f="maxHours" value="${f.maxHours}" class="num"></label>
           <label class="check"><input type="checkbox" data-f="hideOvernight" ${f.hideOvernight ? "checked" : ""}> No overnight</label>
-          <label class="check"><input type="checkbox" data-f="showParked" ${f.showParked ? "checked" : ""}> Show parked</label>
-        </div></details>
-      ${hero}
-      ${rest.length ? `<div class="qhead caps"><span>Also on the board</span><span>Last grade</span></div>` : ""}
-      <ol class="queue">${rest.map((r, i) => {
-        const x = info(r);
-        const why = r.reasons.slice(0, 3).map((y) => `<span>−${Math.round(y.hit * 100)}% ${dimWord[y.dim]}: ${esc(dishName(st.idx.dishes[y.dish]))}${y.with ? ` with ${esc(y.with)}` : ""}, ${y.ago}d</span>`).join("");
-        return `<li class="qrow ${x.sel ? "sel" : ""}" data-pick="${esc(r.d.id)}">
-          <button class="qsel" aria-label="${x.sel ? "Unselect" : "Add to a cook"}">${x.sel ? "✓" : i + 2}</button>
-          <a class="qthumb" href="${href.dish(r.d.base, r.d.angle)}" tabindex="-1" aria-hidden="true">${coverHTML(x.cover, x.b.name || r.d.base)}</a>
-          <div class="qmain">
-            <div class="qline"><div class="dname">${dishHTML(r.d)}${r.d.parked ? ` <small class="muted">(parked)</small>` : ""}</div><span class="lead"></span>${gradeHTML(x.lastGrade)}</div>
-            <div class="meta">${x.meta}</div>
-            ${nextOf(r.d) ? `<div class="next">Next time: ${esc(nextOf(r.d))}</div>` : ""}
-            ${why ? `<div class="why">${why}</div>` : ""}
-          </div>
-        </li>`;
-      }).join("")}</ol>
-      ${rows.length ? "" : `<div class="empty">Nothing matches those filters.</div>`}
-      ${st.data.ideas ? `<p class="ideas"><span class="caps">Other ideas</span> ${esc(st.data.ideas)}</p>` : ""}`);
+          ${byInterest ? "" : `<label class="check"><input type="checkbox" data-f="showParked" ${f.showParked ? "checked" : ""}> Show parked</label>`}
+        </div></details>`;
+    const ideas = st.data.ideas ? `<p class="ideas"><span class="caps">Other ideas</span> ${esc(st.data.ideas)}</p>` : "";
+
+    if (byInterest) {
+      const all = scored({ withParked: true }).map((r) => ({ ...r, interestRaw: r.d.interest ?? st.idx.bases[r.d.base]?.interest ?? null }));
+      const byI = (a, b) => (b.interestRaw ?? -1) - (a.interestRaw ?? -1) || dishName(a.d).localeCompare(dishName(b.d));
+      const live = all.filter((r) => !r.d.parked).sort(byI), parked = all.filter((r) => r.d.parked).sort(byI);
+      main(`${tools}
+        <p class="sub">${plural(live.length, "dish", "dishes")}, highest interest first. Dimmed numbers come from the dish's default; set one on the dish page or the rating page.</p>
+        <ol class="queue">${live.map((r, i) => row(r, i + 1, false)).join("")}</ol>
+        ${parked.length ? `<h3 class="sechead">Parked<small>${plural(parked.length, "dish", "dishes")} · off the board</small></h3><ol class="queue">${parked.map((r, i) => row(r, live.length + i + 1, false)).join("")}</ol>` : ""}
+        ${all.length ? "" : `<div class="empty">Nothing matches those filters.</div>`}${ideas}`);
+      return;
+    }
+    const rows = scored(), [top, ...rest] = rows;
+    let hero = "";
+    if (top) {
+      const x = info(top);
+      hero = `<div class="qhero ${x.sel ? "sel" : ""}" data-pick="${esc(top.d.id)}">
+        <a class="img" href="${href.dish(top.d.base, top.d.angle)}" tabindex="-1" aria-hidden="true">${x.cover.cover ? `<img src="photos/${enc(x.cover.cover)}" alt="">` : `<span class="ph">${esc((x.b.name || "?")[0])}</span>`}</a>
+        <button class="qsel" aria-label="${x.sel ? "Unselect" : "Add to a cook"}">${x.sel ? "✓" : "+"}</button>
+        <div class="over"><div><div class="kicker">Top of the board</div><div class="dname">${dishHTML(top.d)}</div><div class="meta">${x.meta}</div>${nextHTML(top.d)}</div></div></div>`;
+    }
+    main(`${tools}${hero}
+      ${rest.length ? `<h3 class="qhead caps">Also on the board</h3>` : ""}
+      <ol class="queue">${rest.map((r, i) => row(r, i + 2, true)).join("")}</ol>
+      ${rows.length ? "" : `<div class="empty">Nothing matches those filters.</div>`}${ideas}`);
   }
   function renderTray() {
     const t = $("#tray");
