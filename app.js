@@ -275,10 +275,14 @@
     };
     const nextHTML = (d) => nextOf(d) ? `<div class="next">Next time: ${esc(nextOf(d))}</div>` : "";
     const fmtI = (v) => String(v ?? "–");
+    // Score (interest after recency) over interest; a dim interest is the base's default.
+    const scoreHTML = (r, x) => `<span class="qscore" title="Score ${r.score.toFixed(2)}: interest ${r.interest} × ${Math.round(r.mult * 100)}% fresh">
+      <span class="qnum">${r.score.toFixed(1)}</span><span class="qof ${r.d.interest != null ? "" : "inh"}" title="${r.d.interest != null ? "Interest" : `Interest (${esc(x.b.name)}'s default)`}">/ ${fmtI(r.interest)}</span></span>`;
     const row = (r, n, showWhy) => {
       const x = info(r), own = r.d.interest != null;
       const why = !showWhy ? "" : r.reasons.slice(0, 3).map((y) => `<span>−${Math.round(y.hit * 100)}% ${dimWord[y.dim]}: ${esc(dishName(st.idx.dishes[y.dish]))}${y.with ? ` with ${esc(y.with)}` : ""}, ${y.ago}d</span>`).join("");
-      const num = byInterest ? `<span class="lead"></span><span class="qnum ${own ? "" : "inh"}" title="${own ? "Interest" : `Interest (${esc(x.b.name)}'s default)`}">${fmtI(r.interestRaw)}</span>` : "";
+      const num = byInterest ? `<span class="lead"></span><span class="qnum ${own ? "" : "inh"}" title="${own ? "Interest" : `Interest (${esc(x.b.name)}'s default)`}">${fmtI(r.interestRaw)}</span>`
+        : `<span class="lead"></span>${scoreHTML(r, x)}`;
       return `<li class="qrow ${x.sel ? "sel" : ""} ${r.d.parked ? "parked" : ""}" data-pick="${esc(r.d.id)}">
           <button class="qsel" aria-label="${x.sel ? "Unselect" : "Add to a cook"}">${x.sel ? "✓" : n}</button>
           <a class="qthumb" href="${href.dish(r.d.base, r.d.angle)}" tabindex="-1" aria-hidden="true">${coverHTML(x.cover, x.b.name || r.d.base)}</a>
@@ -321,10 +325,10 @@
       hero = `<div class="qhero ${x.sel ? "sel" : ""}" data-pick="${esc(top.d.id)}">
         <a class="img" href="${href.dish(top.d.base, top.d.angle)}" tabindex="-1" aria-hidden="true">${x.cover.cover ? `<img src="photos/${enc(x.cover.cover)}" alt="">` : `<span class="ph">${esc((x.b.name || "?")[0])}</span>`}</a>
         <button class="qsel" aria-label="${x.sel ? "Unselect" : "Add to a cook"}">${x.sel ? "✓" : "+"}</button>
-        <div class="over"><div><div class="kicker">Top of the board</div><div class="dname">${dishHTML(top.d)}</div><div class="meta">${x.meta}</div>${nextHTML(top.d)}</div></div></div>`;
+        <div class="over"><div><div class="kicker">Top of the board</div><div class="dname">${dishHTML(top.d)}</div><div class="meta">${x.meta}</div>${nextHTML(top.d)}</div>${scoreHTML(top, x)}</div></div>`;
     }
     main(`${tools}${hero}
-      ${rest.length ? `<h3 class="qhead caps">Also on the board</h3>` : ""}
+      ${rest.length ? `<h3 class="qhead caps"><span>Also on the board</span><span>Score / interest</span></h3>` : ""}
       <ol class="queue">${rest.map((r, i) => row(r, i + 2, true)).join("")}</ol>
       ${rows.length ? "" : `<div class="empty">Nothing matches those filters.</div>`}${ideas}`);
   }
