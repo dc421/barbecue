@@ -487,7 +487,7 @@
     return `<h3 class="sechead" id="dishes">Dishes</h3>
       <div class="card"><h3>Rate every dish</h3>
         <p class="help">Go through every dish and style, decide what's its own idea, and set interest. Works offline once you've opened it.</p>
-        <div class="toolbar tight"><a class="btn primary" href="rate.html">Open the rating page</a>
+        <div class="toolbar tight"><a class="btn" href="cleanup.html">Sort dishes first</a><a class="btn primary" href="rate.html">Open the rating page</a>
         ${nR ? `<button class="btn" data-act="applyRatings">${applied ? "Apply again" : "Apply ratings"} (${nR})</button>` : ""}</div>
         ${nR && applied ? `<p class="help" style="margin-top:8px">Applied. Press Save to GitHub to keep them.</p>` : ""}</div>
       <div class="card"><h3>Add a dish</h3>

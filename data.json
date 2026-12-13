@@ -1688,6 +1688,14 @@
   {
    "id": "raspberry",
    "name": "Raspberry"
+  },
+  {
+   "id": "mala-hot",
+   "name": "Mala hot"
+  },
+  {
+   "id": "green-chile",
+   "name": "Green chile"
   }
  ],
  "dishes": [
@@ -3231,6 +3239,30 @@
    "id": "pork-ribs--memphis-rub",
    "base": "pork-ribs",
    "angle": "memphis-rub",
+   "interest": null,
+   "notes": "",
+   "parked": false
+  },
+  {
+   "id": "pork-ribs--indian",
+   "base": "pork-ribs",
+   "angle": "indian",
+   "interest": null,
+   "notes": "",
+   "parked": false
+  },
+  {
+   "id": "chicken--mala-hot",
+   "base": "chicken",
+   "angle": "mala-hot",
+   "interest": null,
+   "notes": "",
+   "parked": false
+  },
+  {
+   "id": "scalloped-potatoes--green-chile",
+   "base": "scalloped-potatoes",
+   "angle": "green-chile",
    "interest": null,
    "notes": "",
    "parked": false
