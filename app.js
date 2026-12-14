@@ -72,11 +72,12 @@
     const mean = gs.length ? gs.reduce((t, g) => t + GP[g], 0) / gs.length : null;
     const avg = mean == null ? null : Object.keys(GP).reduce((b, g) => (Math.abs(GP[g] - mean) < Math.abs(GP[b] - mean) ? g : b));
     const best = gs.length ? gs.reduce((b, g) => (GP[g] > GP[b] ? g : b)) : null;
-    // Cover: the most recent photo that shows this dish alone (or with the fewest other dishes).
-    let cover = null, coverRank = Infinity;
+    // Cover: a photo from the best-graded cook (ungraded cooks last); among those, the one that shows this
+    // dish alone (or with the fewest other dishes), then the most recent.
+    let cover = null, coverRank = null;
     for (const e of es) for (const p of photosFor(e.s, [e.d.id])) {
-      const r = (e.s.photoTags || {})[p]?.length ?? e.s.dishes.length;
-      if (r < coverRank) { cover = p; coverRank = r; }
+      const r = [-(GP[e.it.grade] ?? -1), (e.s.photoTags || {})[p]?.length ?? e.s.dishes.length];
+      if (!coverRank || r[0] < coverRank[0] || (r[0] === coverRank[0] && r[1] < coverRank[1])) { cover = p; coverRank = r; }
     }
     return { n: days.length, last: days[0], first: days[days.length - 1], avg, best, graded: gs.length, cover };
   }
