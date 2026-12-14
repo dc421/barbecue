@@ -1465,10 +1465,6 @@
    "name": "Chipotle brown sugar"
   },
   {
-   "id": "asian",
-   "name": "Asian"
-  },
-  {
    "id": "sweet-bbq",
    "name": "Sweet BBQ"
   },
@@ -2191,13 +2187,6 @@
    "notes": ""
   },
   {
-   "id": "pork-belly--asian",
-   "base": "pork-belly",
-   "angle": "asian",
-   "interest": 0,
-   "notes": ""
-  },
-  {
    "id": "pork-belly--sweet-bbq",
    "base": "pork-belly",
    "angle": "sweet-bbq",
@@ -2845,7 +2834,7 @@
    "date": "2024-09-14",
    "dishes": [
     "chicken--alabama-white",
-    "pork-belly--asian",
+    "pork-belly--szechuan",
     "pork-belly--sweet-bbq",
     "sliced-pork-belly",
     "sausage"
@@ -2856,10 +2845,6 @@
      "grade": "A",
      "notes": "Super strong. One verdict: it tasted too much like fake lemon juice, hard to keep it hot. Left the legs and wings out from pulling which people liked"
     },
-    "pork-belly--asian": {
-     "grade": "A-",
-     "notes": "Did an Asian version and a “BBQ peanuts spice” version, both awesome from a tenderness perspective but not quite right sauce wise"
-    },
     "pork-belly--sweet-bbq": {
      "grade": "A-",
      "notes": "Did an Asian version and a “BBQ peanuts spice” version, both awesome from a tenderness perspective but not quite right sauce wise"
@@ -2868,7 +2853,11 @@
      "grade": "C+",
      "notes": "Didn’t quite get things as crispy as I wanted and probably could’ve gone a little longer. Edible but didn’t feel bad throwing out the extras"
     },
-    "sausage": {}
+    "sausage": {},
+    "pork-belly--szechuan": {
+     "grade": "A-",
+     "notes": "Did an Asian version and a “BBQ peanuts spice” version, both awesome from a tenderness perspective but not quite right sauce wise"
+    }
    },
    "photos": [
     "IMG_4166.jpg",
@@ -2886,12 +2875,12 @@
      "chicken--alabama-white"
     ],
     "IMG_4168.jpg": [
-     "pork-belly--asian",
+     "pork-belly--szechuan",
      "chicken--alabama-white",
      "sausage"
     ],
     "IMG_4169.jpg": [
-     "pork-belly--asian",
+     "pork-belly--szechuan",
      "chicken--alabama-white",
      "sausage"
     ],

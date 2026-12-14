@@ -646,6 +646,7 @@
         continue;
       }
       const aid = st.data.angles.find((x) => slug(x.name) === slug(a))?.id, d = aid && st.data.dishes.find((x) => x.id === `${bid}--${aid}`);
+      if (!aid && !(k in (R.added || {}))) continue;   // a style merged away since the rating page was built
       if (v === "x") { drop(d); continue; }
       const id = ensureDish(bid, ensureAngle(a)); if (!d) n.made++;
       st.data.dishes.find((x) => x.id === id).interest = v; n.set++;
