@@ -115,6 +115,13 @@
   const fingerprint = (d) => { const x = JSON.stringify(d); let h = 5381; for (let i = 0; i < x.length; i++) h = (h * 33 + x.charCodeAt(i)) | 0; return x.length + ":" + h; };
   // It also keeps that copy (orig), so if data.json changes on GitHub meanwhile, the edits can be carried over.
   function markDirty() { st.dirty = true; reindex(); ls.set("sq.draft", { base: st.base, orig: st.remote, data: st.data }); renderStatus(); }
+  // A draft set aside (or merged) is kept as a backup; earlier backups are kept too, the last few of them.
+  function stash(draft) {
+    const prev = ls.get("sq.draft.stale"); if (prev) ls.set("sq.draft.stale." + Date.now(), prev);
+    const old = []; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && k.startsWith("sq.draft.stale.")) old.push(k); }
+    old.sort().slice(0, -4).forEach((k) => ls.del(k));
+    ls.set("sq.draft.stale", draft);
+  }
   const clone = (x) => (x === undefined ? x : JSON.parse(JSON.stringify(x)));
   // Three-way merge: what `mine` changed since `orig`, carried onto `theirs` (a newer copy of data.json).
   // Dishes, bases and angles merge field by field, cook days whole. Where both changed the same thing,
@@ -725,7 +732,9 @@
       if (r && (Object.keys(r.v || {}).length || Object.keys(r.added || {}).length)) out.ratings[k] = { built: r.built, updated: r.updated, v: r.v, added: r.added };
     }
     const ref = st.remote || st.data;
-    for (const [name, k] of [["unsaved", "sq.draft"], ["setAside", "sq.draft.stale"]]) {
+    const keys = [];
+    for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && k.startsWith("sq.draft.stale")) keys.push(k); }
+    for (const [name, k] of [["unsaved", "sq.draft"], ...keys.sort().map((k) => ["setAside" + k.slice(14), k])]) {
       const dr = ls.get(k); if (dr?.data) out.drafts[name] = diffData(dr.orig || ref, dr.data);
     }
     const nR = Object.values(out.ratings).reduce((t, r) => t + Object.keys(r.v || {}).length, 0);
@@ -929,14 +938,14 @@
       if (draft.data && (!remote || draft.base === st.base)) { st.data = draft.data; st.base = draft.base; st.dirty = true; if (draft.orig) st.remote = clone(draft.orig); }
       else if (draft.data && draft.orig) {
         // Made on an older copy: carry the edits onto this one (a backup of the draft is kept too).
-        ls.set("sq.draft.stale", draft);
+        stash(draft);
         const r = rebase(draft.orig, draft.data, remote);
         st.data = r.data; st.dirty = r.moved > 0;
         if (st.dirty) ls.set("sq.draft", { base: st.base, orig: st.remote, data: st.data }); else ls.del("sq.draft");
         setTimeout(() => toast(carriedMsg(r)), 300);
       } else {
         // Made on an older copy (or by an older version of the app): keep a backup, don't let it win.
-        ls.set("sq.draft.stale", draft); ls.del("sq.draft");
+        stash(draft); ls.del("sq.draft");
         toast("Unsaved edits were from an older copy of the log; dropped them");
       }
     }
