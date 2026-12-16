@@ -1276,6 +1276,22 @@
   },
   {
    "id": "sliced-pork-belly",
+   "name": "Sliced pork belly",
+   "type": "Meat",
+   "proteins": [
+    "pork"
+   ],
+   "interest": 4,
+   "smokeHrs": null,
+   "hours": null,
+   "overnight": false,
+   "prepDays": null,
+   "smoker": true,
+   "leftoversOf": "",
+   "notes": ""
+  },
+  {
+   "id": "crispy-pork-belly",
    "name": "Crispy pork belly",
    "type": "Meat",
    "proteins": [
@@ -2074,6 +2090,13 @@
    "base": "sliced-pork-belly",
    "angle": null,
    "interest": null,
+   "notes": ""
+  },
+  {
+   "id": "crispy-pork-belly",
+   "base": "crispy-pork-belly",
+   "angle": null,
+   "interest": null,
    "notes": "",
    "next": "with Soy mustard"
   },
@@ -2826,7 +2849,7 @@
     "chicken--alabama-white",
     "pork-belly--szechuan",
     "pork-belly--sweet-bbq",
-    "sliced-pork-belly",
+    "crispy-pork-belly",
     "sausage"
    ],
    "note": "Birthday lunch with family; made everyone rank everything.",
@@ -2839,14 +2862,14 @@
      "grade": "A-",
      "notes": "Did an Asian version and a “BBQ peanuts spice” version, both awesome from a tenderness perspective but not quite right sauce wise"
     },
-    "sliced-pork-belly": {
-     "grade": "C+",
-     "notes": "Didn’t quite get things as crispy as I wanted and probably could’ve gone a little longer. Edible but didn’t feel bad throwing out the extras"
-    },
     "sausage": {},
     "pork-belly--szechuan": {
      "grade": "A-",
      "notes": "Did an Asian version and a “BBQ peanuts spice” version, both awesome from a tenderness perspective but not quite right sauce wise"
+    },
+    "crispy-pork-belly": {
+     "grade": "C+",
+     "notes": "Didn’t quite get things as crispy as I wanted and probably could’ve gone a little longer. Edible but didn’t feel bad throwing out the extras"
     }
    },
    "photos": [
@@ -2875,10 +2898,10 @@
      "sausage"
     ],
     "IMG_4170.jpg": [
-     "sliced-pork-belly"
+     "crispy-pork-belly"
     ],
     "IMG_4171.jpg": [
-     "sliced-pork-belly"
+     "crispy-pork-belly"
     ]
    }
   },
@@ -3513,7 +3536,7 @@
    "dishes": [
     "pork-ribs--memphis",
     "beef-ribs",
-    "sliced-pork-belly",
+    "crispy-pork-belly",
     "loaded-baked-potato-salad"
    ],
    "note": "Father's Day with friends. First run on the Workhorse, took a bit to figure out how big fires needed to be and how the heat was distributed.",
@@ -3522,10 +3545,6 @@
      "grade": "A",
      "notes": "Maybe a tiny bit over crispy, bark was just really good not special…really light quibbles, just didn’t quite get to special"
     },
-    "sliced-pork-belly": {
-     "grade": "B",
-     "notes": "Tried the oven @ 350 convection finishing method, accidentally turned it off at some point in the process but not sure for how long. Wound up in the oven for like an hour total, still not quite crispy enough in spots (could it be that I was holding it at 170 and that let it get way below 185?). There were some good crispy slices, but needed more seasoning or a sauce or something too"
-    },
     "loaded-baked-potato-salad": {
      "grade": "A+",
      "notes": "Lock A+, it’s so good"
@@ -3533,6 +3552,10 @@
     "pork-ribs--memphis": {
      "grade": "A",
      "notes": "Spritzed with ACV again. Thought I did a really good job with the rub, heavier brown sugar than usual and didn’t force the acid since I was spritzing. Wrapped for an hour or two with lard. Kurobuta ribs from Snake River Farms were just beautiful and pre-butchered. Didn’t realize membrane was still on and it didn’t quite crisp up, otherwise A+"
+    },
+    "crispy-pork-belly": {
+     "grade": "B",
+     "notes": "Tried the oven @ 350 convection finishing method, accidentally turned it off at some point in the process but not sure for how long. Wound up in the oven for like an hour total, still not quite crispy enough in spots (could it be that I was holding it at 170 and that let it get way below 185?). There were some good crispy slices, but needed more seasoning or a sauce or something too"
     }
    },
    "photos": [
@@ -3545,7 +3568,7 @@
      "pork-ribs--memphis"
     ],
     "IMG_5600.jpg": [
-     "sliced-pork-belly"
+     "crispy-pork-belly"
     ]
    }
   },
