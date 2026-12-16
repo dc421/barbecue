@@ -927,7 +927,7 @@
    "proteins": [
     "fish"
    ],
-   "interest": 3,
+   "interest": 3.5,
    "smokeHrs": 1,
    "hours": 1,
    "overnight": false,
@@ -1716,14 +1716,14 @@
    "id": "pulled-venison",
    "base": "pulled-venison",
    "angle": null,
-   "interest": null,
+   "interest": 3.5,
    "notes": ""
   },
   {
    "id": "pork-loin",
    "base": "pork-loin",
    "angle": null,
-   "interest": null,
+   "interest": 2.5,
    "notes": ""
   },
   {
@@ -1751,21 +1751,21 @@
    "id": "swordfish",
    "base": "swordfish",
    "angle": null,
-   "interest": null,
+   "interest": 2.5,
    "notes": ""
   },
   {
    "id": "loukaniko",
    "base": "loukaniko",
    "angle": null,
-   "interest": null,
+   "interest": 3,
    "notes": ""
   },
   {
    "id": "smoked-cobbler",
    "base": "smoked-cobbler",
    "angle": null,
-   "interest": null,
+   "interest": 2.5,
    "notes": ""
   },
   {
@@ -1800,7 +1800,7 @@
    "id": "runzas",
    "base": "runzas",
    "angle": null,
-   "interest": null,
+   "interest": 2.5,
    "notes": ""
   },
   {
@@ -1843,70 +1843,70 @@
    "id": "meatloaf",
    "base": "meatloaf",
    "angle": null,
-   "interest": null,
+   "interest": 3,
    "notes": ""
   },
   {
    "id": "bratwurst",
    "base": "bratwurst",
    "angle": null,
-   "interest": null,
+   "interest": 3.5,
    "notes": ""
   },
   {
    "id": "fries",
    "base": "fries",
    "angle": null,
-   "interest": null,
+   "interest": 2.5,
    "notes": ""
   },
   {
    "id": "biscuits",
    "base": "biscuits",
    "angle": null,
-   "interest": null,
+   "interest": 3,
    "notes": ""
   },
   {
    "id": "dirty-rice",
    "base": "dirty-rice",
    "angle": null,
-   "interest": null,
+   "interest": 2.5,
    "notes": ""
   },
   {
    "id": "fried-okra",
    "base": "fried-okra",
    "angle": null,
-   "interest": null,
+   "interest": 3.5,
    "notes": ""
   },
   {
    "id": "shrimp",
    "base": "shrimp",
    "angle": null,
-   "interest": null,
+   "interest": 3,
    "notes": ""
   },
   {
    "id": "brunswick-stew",
    "base": "brunswick-stew",
    "angle": null,
-   "interest": null,
+   "interest": 2.5,
    "notes": ""
   },
   {
    "id": "burgoo",
    "base": "burgoo",
    "angle": null,
-   "interest": null,
+   "interest": 2,
    "notes": ""
   },
   {
    "id": "mustard-pickle-potato-salad",
    "base": "mustard-pickle-potato-salad",
    "angle": null,
-   "interest": null,
+   "interest": 2.5,
    "notes": ""
   },
   {
@@ -1920,14 +1920,14 @@
    "id": "black-eyed-peas",
    "base": "black-eyed-peas",
    "angle": null,
-   "interest": null,
+   "interest": 2,
    "notes": ""
   },
   {
    "id": "peaches",
    "base": "peaches",
    "angle": null,
-   "interest": null,
+   "interest": 3.5,
    "notes": ""
   },
   {
@@ -1949,7 +1949,7 @@
    "id": "corned-beef-hash",
    "base": "corned-beef-hash",
    "angle": null,
-   "interest": null,
+   "interest": 2,
    "notes": ""
   },
   {
@@ -1964,28 +1964,28 @@
    "id": "oysters",
    "base": "oysters",
    "angle": null,
-   "interest": null,
+   "interest": 3,
    "notes": ""
   },
   {
    "id": "mushrooms",
    "base": "mushrooms",
    "angle": null,
-   "interest": null,
+   "interest": 1,
    "notes": ""
   },
   {
    "id": "halloumi",
    "base": "halloumi",
    "angle": null,
-   "interest": null,
+   "interest": 1.5,
    "notes": ""
   },
   {
    "id": "hoppin-john",
    "base": "hoppin-john",
    "angle": null,
-   "interest": null,
+   "interest": 2,
    "notes": ""
   },
   {
@@ -2059,7 +2059,7 @@
    "id": "whole-hog",
    "base": "whole-hog",
    "angle": null,
-   "interest": 0,
+   "interest": 12,
    "notes": ""
   },
   {
@@ -2455,7 +2455,7 @@
    "id": "burnt-ends--italian",
    "base": "burnt-ends",
    "angle": "italian",
-   "interest": 3,
+   "interest": 2.5,
    "notes": ""
   },
   {
@@ -2497,7 +2497,7 @@
    "id": "burnt-ends--shawarma",
    "base": "burnt-ends",
    "angle": "shawarma",
-   "interest": 3,
+   "interest": 5,
    "notes": ""
   },
   {
