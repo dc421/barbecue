@@ -1811,7 +1811,7 @@
    "id": "corn-ribs",
    "base": "corn-ribs",
    "angle": null,
-   "interest": null,
+   "interest": 2.5,
    "notes": ""
   },
   {
@@ -1825,14 +1825,14 @@
    "id": "chile-rellenos",
    "base": "chile-rellenos",
    "angle": null,
-   "interest": null,
+   "interest": 4,
    "notes": ""
   },
   {
    "id": "green-spaghetti",
    "base": "green-spaghetti",
    "angle": null,
-   "interest": null,
+   "interest": 4,
    "notes": ""
   },
   {
@@ -1846,7 +1846,7 @@
    "id": "key-lime-pie",
    "base": "key-lime-pie",
    "angle": null,
-   "interest": null,
+   "interest": 4,
    "notes": ""
   },
   {
@@ -1896,7 +1896,7 @@
    "id": "fried-okra",
    "base": "fried-okra",
    "angle": null,
-   "interest": 3.5,
+   "interest": 4,
    "notes": ""
   },
   {
@@ -2305,7 +2305,7 @@
    "id": "chicken--viet-cajun",
    "base": "chicken",
    "angle": "viet-cajun",
-   "interest": 3.5,
+   "interest": 2.5,
    "notes": ""
   },
   {
@@ -2495,7 +2495,7 @@
    "id": "burnt-ends--mexican",
    "base": "burnt-ends",
    "angle": "mexican",
-   "interest": 3.5,
+   "interest": 2.5,
    "notes": ""
   },
   {
