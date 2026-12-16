@@ -1008,7 +1008,8 @@
    "prepDays": null,
    "smoker": true,
    "leftoversOf": "",
-   "notes": "Picanha, porterhouse, ribeye"
+   "notes": "Picanha, porterhouse, ribeye",
+   "next": "New Orleans BBQ · Cajun lemon ranch"
   },
   {
    "id": "corned-beef-hash",
@@ -1747,7 +1748,8 @@
    "base": "lobster",
    "angle": null,
    "interest": null,
-   "notes": ""
+   "notes": "",
+   "next": "Viet Cajun · New Orleans BBQ"
   },
   {
    "id": "banana-pudding",
@@ -1902,7 +1904,8 @@
    "base": "shrimp",
    "angle": null,
    "interest": 3,
-   "notes": ""
+   "notes": "",
+   "next": "Viet Cajun · New Orleans BBQ"
   },
   {
    "id": "brunswick-stew",
@@ -2390,6 +2393,13 @@
    "notes": ""
   },
   {
+   "id": "pork-belly--bryant-s",
+   "base": "pork-belly",
+   "angle": "bryant-s",
+   "interest": null,
+   "notes": ""
+  },
+  {
    "id": "pork-steak--cochinita",
    "base": "pork-steak",
    "angle": "cochinita",
@@ -2538,9 +2548,23 @@
    "notes": ""
   },
   {
+   "id": "burnt-ends--sweet-bbq",
+   "base": "burnt-ends",
+   "angle": "sweet-bbq",
+   "interest": null,
+   "notes": ""
+  },
+  {
    "id": "pork-ribs--indian",
    "base": "pork-ribs",
    "angle": "indian",
+   "interest": null,
+   "notes": ""
+  },
+  {
+   "id": "pork-ribs--bryant-s",
+   "base": "pork-ribs",
+   "angle": "bryant-s",
    "interest": null,
    "notes": ""
   },
@@ -3736,7 +3760,7 @@
     "burnt-ends",
     "pulled-pork",
     "brisket",
-    "burnt-ends--brown-sugar-cinnamon",
+    "burnt-ends--sweet-bbq",
     "burnt-ends--indian",
     "sausage--jalapeno-cheddar"
    ],
@@ -3765,7 +3789,7 @@
      "grade": "A",
      "notes": "Pretty straight down the middle but no complaints. Maybe a little more casing trouble than I could’ve had, a looser link or two, different sizes, casings not quite perfect bite through, but strong. Stale panko binder"
     },
-    "burnt-ends--brown-sugar-cinnamon": {
+    "burnt-ends--sweet-bbq": {
      "grade": "A-",
      "notes": "Burnt ends I did a couple experiments...one with tandoori masala spice, one I tried pairing with Alabama white sauce, one non-experimental brown sugar & butter. White sauce just doesn't quite pair right, just sort of overpowers the brisket. I still have high hopes for Indian burnt ends but this wasn't quite the right one...I keep finding that burnt ends just don't respond that much to seasoning after they're cooked."
     }
@@ -3778,13 +3802,13 @@
    "photoTags": {
     "IMG_6096.jpg": [
      "pulled-pork",
-     "burnt-ends--brown-sugar-cinnamon",
+     "burnt-ends--sweet-bbq",
      "burnt-ends--indian",
      "burnt-ends"
     ],
     "IMG_6097.jpg": [
      "burnt-ends",
-     "burnt-ends--brown-sugar-cinnamon",
+     "burnt-ends--sweet-bbq",
      "burnt-ends--indian",
      "pulled-pork"
     ],
