@@ -581,7 +581,9 @@
       <div class="card"><h3>Backup</h3><div class="toolbar tight">
         <button class="btn" data-act="download">Download data.json</button>
         <label class="btn">Upload data.json<input type="file" id="upload" accept=".json" hidden></label>
-        ${st.dirty ? `<button class="btn" data-act="discard">Discard unsaved changes</button>` : ""}</div></div>`;
+        ${st.dirty ? `<button class="btn" data-act="discard">Discard unsaved changes</button>` : ""}</div>
+        <p class="help" style="margin-top:10px">Changes made on this phone that never reached GitHub (unsaved edits, ones set aside as made on an older copy, ratings): copy them all and paste them to Claude. Your token is never included.</p>
+        <div class="toolbar tight"><button class="btn" data-act="phoneCopy">Copy everything not saved yet</button></div><div id="phoneOut"></div></div>`;
     main(`${pagehead("Settings", "", `<nav class="jump"><a href="#/settings" data-jump="saving">Saving</a><a href="#/settings" data-jump="dishes">Dishes</a><a href="#/settings" data-jump="scoring">Scoring</a></nav>`)}
       <h3 class="sechead" id="saving">Saving</h3>
       ${ghCard}
@@ -659,6 +661,42 @@
     }
     ls.set("sq.ratings.applied", R.updated); markDirty(); renderSettings();
     toast(`${n.made} new dishes, ${n.set} interests set, ${n.zeroed} set to 0, ${n.dropped} removed`);
+  }
+
+  // Everything this browser holds that isn't on GitHub (ratings rounds, the unsaved draft, a draft set aside
+  // as stale), as changes against the copy on GitHub, to paste to Claude. Never sq.cfg (the token).
+  function diffData(a, b) {
+    const ch = [], js = JSON.stringify;
+    for (const kind of ["bases", "dishes", "angles"]) {
+      const A = Object.fromEntries((a[kind] || []).map((x) => [x.id, x])), B = new Set((b[kind] || []).map((x) => x.id));
+      for (const x of b[kind] || []) {
+        const y = A[x.id];
+        if (!y) { ch.push({ [kind]: x.id, added: x }); continue; }
+        for (const f of new Set([...Object.keys(x), ...Object.keys(y)])) if (js(x[f]) !== js(y[f])) ch.push({ [kind]: x.id, [f]: x[f] ?? null, was: y[f] ?? null });
+      }
+      for (const id of Object.keys(A)) if (!B.has(id)) ch.push({ [kind]: id, removed: true });
+    }
+    const L = Object.fromEntries((a.log || []).map((s) => [s.id, js(s)]));
+    for (const s of b.log || []) if (L[s.id] !== js(s)) ch.push({ day: s.date, session: s });
+    if (js(a.ideas) !== js(b.ideas)) ch.push({ ideas: b.ideas ?? null });
+    return ch;
+  }
+  function phoneCopy() {
+    const out = { kind: "bbq-phone", at: new Date().toISOString(), ratings: {}, drafts: {} };
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i), r = k && k.startsWith("sq.ratings") && k !== "sq.ratings.applied" ? ls.get(k) : null;
+      if (r && (Object.keys(r.v || {}).length || Object.keys(r.added || {}).length)) out.ratings[k] = { built: r.built, updated: r.updated, v: r.v, added: r.added };
+    }
+    const ref = st.remote || st.data;
+    for (const [name, k] of [["unsaved", "sq.draft"], ["setAside", "sq.draft.stale"]]) {
+      const dr = ls.get(k)?.data; if (dr) out.drafts[name] = diffData(ref, dr);
+    }
+    const nR = Object.values(out.ratings).reduce((t, r) => t + Object.keys(r.v || {}).length, 0);
+    const nD = Object.values(out.drafts).reduce((t, x) => t + x.length, 0);
+    if (!nR && !nD) { toast("Nothing unsaved in this browser"); return; }
+    const text = JSON.stringify(out, null, 1), msg = `Copied ${nR} ratings and ${nD} edits. Paste them to Claude.`;
+    const show = () => { $("#phoneOut").innerHTML = `<p class="help">Select all of this and copy it:</p><textarea class="full" rows="8" readonly>${esc(text)}</textarea>`; };
+    if (navigator.clipboard?.writeText) navigator.clipboard.writeText(text).then(() => toast(msg), show); else show();
   }
 
   // Open a cook day as a form in the Journal (switching to it, with filters cleared so it shows).
@@ -776,6 +814,7 @@
         l.href = u; l.download = "data.json"; l.click(); URL.revokeObjectURL(u); break;
       }
       case "discard": ls.del("sq.draft"); st.dirty = false; init(); break;
+      case "phoneCopy": phoneCopy(); break;
     }
   });
 
@@ -848,7 +887,7 @@
       if (!draft?.data) { $("#main").innerHTML = `<div class="empty">${esc(e.message)}</div>`; renderStatus(); return; }
     }
     st.dirty = false;
-    if (remote) { st.data = remote; st.base = fingerprint(remote); }
+    if (remote) { st.data = remote; st.base = fingerprint(remote); st.remote = remote; }
     if (draft) {
       if (draft.data && (!remote || draft.base === st.base)) { st.data = draft.data; st.base = draft.base; st.dirty = true; }
       else {
