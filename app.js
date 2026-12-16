@@ -113,7 +113,40 @@
   // A draft remembers which copy of data.json it was made from, so a draft made on an older copy
   // can never hide days added to the repo since.
   const fingerprint = (d) => { const x = JSON.stringify(d); let h = 5381; for (let i = 0; i < x.length; i++) h = (h * 33 + x.charCodeAt(i)) | 0; return x.length + ":" + h; };
-  function markDirty() { st.dirty = true; reindex(); ls.set("sq.draft", { base: st.base, data: st.data }); renderStatus(); }
+  // It also keeps that copy (orig), so if data.json changes on GitHub meanwhile, the edits can be carried over.
+  function markDirty() { st.dirty = true; reindex(); ls.set("sq.draft", { base: st.base, orig: st.remote, data: st.data }); renderStatus(); }
+  const clone = (x) => (x === undefined ? x : JSON.parse(JSON.stringify(x)));
+  // Three-way merge: what `mine` changed since `orig`, carried onto `theirs` (a newer copy of data.json).
+  // Dishes, bases and angles merge field by field, cook days whole. Where both changed the same thing,
+  // or the edit was to something since removed, the newer copy wins and it counts as a clash.
+  function rebase(orig, mine, theirs) {
+    const out = clone(theirs), js = JSON.stringify, n = { moved: 0, clash: 0 }, LISTS = ["bases", "dishes", "angles", "log"];
+    const take = (o, m, t, set) => {
+      if (js(m) === js(o) || js(t) === js(m)) return;
+      if (js(t) === js(o)) { set(clone(m)); n.moved++; } else n.clash++;
+    };
+    for (const kind of LISTS) {
+      const byId = (a) => new Map((a || []).map((x) => [x.id, x]));
+      const O = byId(orig[kind]), M = byId(mine[kind]), T = byId(out[kind]);
+      for (const [id, m] of M) {
+        const o = O.get(id), t = T.get(id);
+        if (!o) { if (!t) { (out[kind] ||= []).push(clone(m)); n.moved++; } else if (js(t) !== js(m)) n.clash++; continue; }
+        if (js(m) === js(o)) continue;
+        if (!t) { n.clash++; continue; }
+        if (kind === "log") take(o, m, t, (v) => { out.log[out.log.indexOf(t)] = v; });
+        else for (const f of new Set([...Object.keys(o), ...Object.keys(m)])) take(o[f], m[f], t[f], (v) => { if (v === undefined) delete t[f]; else t[f] = v; });
+      }
+      for (const [id, o] of O) if (!M.has(id) && T.has(id)) {   // deleted here
+        const t = T.get(id);
+        if (js(t) === js(o)) { out[kind] = out[kind].filter((x) => x !== t); n.moved++; } else n.clash++;
+      }
+    }
+    for (const k of new Set([...Object.keys(orig), ...Object.keys(mine)])) if (!LISTS.includes(k))
+      take(orig[k], mine[k], out[k], (v) => { if (v === undefined) delete out[k]; else out[k] = v; });
+    out.log.sort((a, b) => a.date.localeCompare(b.date));
+    return { data: out, ...n };
+  }
+  const carriedMsg = (r) => `Carried ${plural(r.moved, "unsaved edit")} over to the newer copy of the log` + (r.clash ? `; ${r.clash} clashed and kept the newer value` : "");
 
   // ---------- GitHub I/O ----------
   const b64enc = (str) => { const bytes = new TextEncoder().encode(str); let bin = ""; bytes.forEach((b) => (bin += String.fromCharCode(b))); return btoa(bin); };
@@ -146,11 +179,15 @@
     try {
       $("#status").innerHTML = `<span class="pill">Saving…</span>`;
       const cur = await gh("GET");               // always use the latest sha
+      const now = JSON.parse(b64dec(cur.content));
+      if (st.remote && fingerprint(now) !== fingerprint(st.remote)) {   // data.json changed on GitHub since this copy loaded
+        const r = rebase(st.remote, st.data, now); st.data = r.data; reindex(); render(); toast(carriedMsg(r));
+      }
       const j = await gh("PUT", {
         message: `Update data (${todayISO()})`, branch: c.branch, sha: cur.sha,
         content: b64enc(JSON.stringify(st.data, null, 1) + "\n"),
       });
-      st.sha = j.content.sha; st.base = fingerprint(st.data); st.dirty = false; ls.del("sq.draft");
+      st.sha = j.content.sha; st.base = fingerprint(st.data); st.remote = clone(st.data); st.dirty = false; ls.del("sq.draft");
       toast("Saved to GitHub");
     } catch (e) { toast(e.message); }
     renderStatus();
@@ -689,7 +726,7 @@
     }
     const ref = st.remote || st.data;
     for (const [name, k] of [["unsaved", "sq.draft"], ["setAside", "sq.draft.stale"]]) {
-      const dr = ls.get(k)?.data; if (dr) out.drafts[name] = diffData(ref, dr);
+      const dr = ls.get(k); if (dr?.data) out.drafts[name] = diffData(dr.orig || ref, dr.data);
     }
     const nR = Object.values(out.ratings).reduce((t, r) => t + Object.keys(r.v || {}).length, 0);
     const nD = Object.values(out.drafts).reduce((t, x) => t + x.length, 0);
@@ -887,10 +924,17 @@
       if (!draft?.data) { $("#main").innerHTML = `<div class="empty">${esc(e.message)}</div>`; renderStatus(); return; }
     }
     st.dirty = false;
-    if (remote) { st.data = remote; st.base = fingerprint(remote); st.remote = remote; }
+    if (remote) { st.data = remote; st.base = fingerprint(remote); st.remote = clone(remote); }
     if (draft) {
-      if (draft.data && (!remote || draft.base === st.base)) { st.data = draft.data; st.base = draft.base; st.dirty = true; }
-      else {
+      if (draft.data && (!remote || draft.base === st.base)) { st.data = draft.data; st.base = draft.base; st.dirty = true; if (draft.orig) st.remote = clone(draft.orig); }
+      else if (draft.data && draft.orig) {
+        // Made on an older copy: carry the edits onto this one (a backup of the draft is kept too).
+        ls.set("sq.draft.stale", draft);
+        const r = rebase(draft.orig, draft.data, remote);
+        st.data = r.data; st.dirty = r.moved > 0;
+        if (st.dirty) ls.set("sq.draft", { base: st.base, orig: st.remote, data: st.data }); else ls.del("sq.draft");
+        setTimeout(() => toast(carriedMsg(r)), 300);
+      } else {
         // Made on an older copy (or by an older version of the app): keep a backup, don't let it win.
         ls.set("sq.draft.stale", draft); ls.del("sq.draft");
         toast("Unsaved edits were from an older copy of the log; dropped them");
