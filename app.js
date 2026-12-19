@@ -504,7 +504,8 @@
           <label class="field nexttime">Next time <textarea data-k="next" rows="1" placeholder="Ideas to try: wood, brine, technique…">${esc(queueDish.next || "")}</textarea></label>
           ${ofBase.length > 1 && subject.next ? `<p class="muted nexttime">Any ${esc(subject.name.toLowerCase())}: ${esc(subject.next)}</p>` : ""}</div>`
       : `<div class="tune" data-base="${esc(id)}"><label class="field">Interest <input class="num" type="number" step="0.5" data-k="interest" value="${subject.interest ?? ""}"></label>
-          <small class="muted">Default for every style; pick one above to set it on its own.</small>
+          <small class="muted">Default for any style below left blank. 0 keeps one off Up next.</small>
+          <div class="styles">${ofBase.map((d) => `<label class="field" data-dish="${esc(d.id)}">${esc(d.angle ? angleName(d.angle) : "Plain")} <input class="num" type="number" step="0.5" data-k="interest" value="${d.interest ?? ""}" placeholder="${subject.interest ?? ""}"></label>`).join("")}</div>
           <label class="field nexttime">Next time, any style <textarea data-k="next" rows="1" placeholder="Ideas to try: wood, brine, technique…">${esc(subject.next || "")}</textarea></label></div>`;
     const qs = queueDish ? S.scoreDish(queueDish, st.data, todayISO(), st.idx) : null;
     const stat = (k, v) => `<div><dt>${k}</dt><dd>${v}</dd></div>`;

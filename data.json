@@ -1905,7 +1905,14 @@
    "angle": null,
    "interest": 3,
    "notes": "",
-   "next": "Viet Cajun · New Orleans BBQ"
+   "next": "New Orleans BBQ"
+  },
+  {
+   "id": "shrimp--viet-cajun",
+   "base": "shrimp",
+   "angle": "viet-cajun",
+   "interest": null,
+   "notes": ""
   },
   {
    "id": "brunswick-stew",
@@ -2093,7 +2100,8 @@
    "base": "sliced-pork-belly",
    "angle": null,
    "interest": null,
-   "notes": ""
+   "notes": "",
+   "next": "with Soy mustard / Fruit jam / New Orleans BBQ"
   },
   {
    "id": "crispy-pork-belly",
@@ -2326,7 +2334,7 @@
    "id": "lamb-shoulder--shawarma",
    "base": "lamb-shoulder",
    "angle": "shawarma",
-   "interest": 4,
+   "interest": 3.5,
    "notes": ""
   },
   {
