@@ -2428,7 +2428,7 @@
    "id": "pork-steak--cochinita",
    "base": "pork-steak",
    "angle": "cochinita",
-   "interest": 7,
+   "interest": 7.5,
    "notes": ""
   },
   {
