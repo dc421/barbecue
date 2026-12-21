@@ -2555,7 +2555,7 @@
    "id": "burnt-ends--shawarma",
    "base": "burnt-ends",
    "angle": "shawarma",
-   "interest": 5,
+   "interest": 3.5,
    "notes": ""
   },
   {
