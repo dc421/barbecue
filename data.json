@@ -1662,7 +1662,7 @@
    "id": "hush-puppies",
    "base": "hush-puppies",
    "angle": null,
-   "interest": null,
+   "interest": 3.5,
    "notes": ""
   },
   {
