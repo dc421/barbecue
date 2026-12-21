@@ -2015,7 +2015,7 @@
    "id": "brisket",
    "base": "brisket",
    "angle": null,
-   "interest": null,
+   "interest": 14,
    "notes": "",
    "next": "with Deep smoky BBQ"
   },
