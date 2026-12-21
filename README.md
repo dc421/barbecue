@@ -29,7 +29,7 @@ Each cook day applies **one** hit: the strongest match among what you made that 
    - Permissions: **Contents: Read and write**
 4. Open `https://<you>.github.io/smoke-queue/`, go to **Settings**, paste the token, and click **Save settings & reload**. Owner and repo fill in automatically from the URL.
 
-Edits are kept as a local draft (in that browser) until you press **Save to GitHub**, which commits `data.json`. When a token is set, the site reads `data.json` straight from the GitHub API, so you see changes immediately without waiting for Pages to rebuild. Do the token setup once on each device (phone and laptop).
+Edits save themselves: a couple of seconds after a change (or right away when you leave the page), the site commits `data.json`. Until that goes through (offline, say) they're kept in that browser and saved the next time the site is open there. If another device saved in the meantime, both sets of changes are kept. An open tab picks up what other devices saved when you come back to it, and every minute. When a token is set, the site reads `data.json` straight from the GitHub API, so you see changes immediately without waiting for Pages to rebuild. Do the token setup once on each device (phone and laptop); without it, edits stay on that device, and the top bar says **Only on this device**.
 
 The token stays in that browser's local storage. Since it's scoped to this single repo's contents, the worst anyone could do with it is edit this repo.
 

@@ -114,7 +114,11 @@
   // can never hide days added to the repo since.
   const fingerprint = (d) => { const x = JSON.stringify(d); let h = 5381; for (let i = 0; i < x.length; i++) h = (h * 33 + x.charCodeAt(i)) | 0; return x.length + ":" + h; };
   // It also keeps that copy (orig), so if data.json changes on GitHub meanwhile, the edits can be carried over.
-  function markDirty() { st.dirty = true; reindex(); ls.set("sq.draft", { base: st.base, orig: st.remote, data: st.data }); renderStatus(); }
+  const keepDraft = () => ls.set("sq.draft", { base: st.base, orig: st.remote, data: st.data });
+  function markDirty() { st.dirty = true; reindex(); keepDraft(); autoSave(); renderStatus(); }
+  // Edits save to GitHub on their own a moment after you make them (on a device with a token), so a
+  // change made on the phone is on the laptop the next time it looks. Until then they're kept here.
+  function autoSave(ms = 2000) { if (!cfg().token) return; clearTimeout(autoSave.h); autoSave.h = setTimeout(saveRemote, ms); }
   // A draft set aside (or merged) is kept as a backup; earlier backups are kept too, the last few of them.
   function stash(draft) {
     const prev = ls.get("sq.draft.stale"); if (prev) ls.set("sq.draft.stale." + Date.now(), prev);
@@ -172,9 +176,11 @@
   async function loadRemote() {
     const c = cfg();
     if (c.token && c.owner && c.repo) {
-      const j = await gh("GET");
-      st.sha = j.sha;
-      return JSON.parse(b64dec(j.content));
+      try {
+        const j = await gh("GET");
+        st.sha = j.sha; if (badToken()) st.failed = false;
+        return JSON.parse(b64dec(j.content));
+      } catch (e) { if (!/GitHub 40[134]/.test(e.message)) throw e; st.failed = e.message; }   // e.g. an expired token: read the public copy
     }
     const r = await fetch("data.json?t=" + Date.now(), { cache: "no-store" });
     if (!r.ok) throw new Error("Couldn't load data.json");
@@ -183,22 +189,54 @@
   async function saveRemote() {
     const c = cfg();
     if (!c.token) { location.hash = "#/settings"; toast("Add your GitHub token first"); return; }
+    clearTimeout(autoSave.h);
+    if (st.saving) { st.again = true; return; }
+    if (!st.dirty) return;
+    st.saving = true; st.failed = false; renderStatus();
     try {
-      $("#status").innerHTML = `<span class="pill">Saving…</span>`;
-      const cur = await gh("GET");               // always use the latest sha
-      const now = JSON.parse(b64dec(cur.content));
-      if (st.remote && fingerprint(now) !== fingerprint(st.remote)) {   // data.json changed on GitHub since this copy loaded
-        const r = rebase(st.remote, st.data, now); st.data = r.data; reindex(); render(); toast(carriedMsg(r));
+      for (let tries = 0; ; tries++) {
+        const cur = await gh("GET");               // always use the latest sha
+        const now = JSON.parse(b64dec(cur.content));
+        if (st.remote && fingerprint(now) !== fingerprint(st.remote)) {   // saved from another device since this copy loaded
+          const r = rebase(st.remote, st.data, now);
+          st.data = r.data; st.remote = clone(now); st.base = fingerprint(now); reindex(); keepDraft();
+          if (!document.activeElement?.matches("input, textarea, select")) render();   // don't wipe what's being typed
+          if (r.clash) toast(carriedMsg(r));
+        }
+        const sent = JSON.stringify(st.data, null, 1) + "\n";
+        if (sent !== b64dec(cur.content)) try {
+          const j = await gh("PUT", { message: `Update data (${todayISO()})`, branch: c.branch, sha: cur.sha, content: b64enc(sent) });
+          st.sha = j.content.sha;
+        } catch (e) { if (/GitHub (409|422)/.test(e.message) && tries < 3) continue; throw e; }   // saved elsewhere in between
+        st.remote = JSON.parse(sent); st.base = fingerprint(st.remote);
+        if (JSON.stringify(st.data, null, 1) + "\n" === sent) { st.dirty = false; ls.del("sq.draft"); }
+        else { keepDraft(); st.again = true; }    // edited while this was saving
+        break;
       }
-      const j = await gh("PUT", {
-        message: `Update data (${todayISO()})`, branch: c.branch, sha: cur.sha,
-        content: b64enc(JSON.stringify(st.data, null, 1) + "\n"),
-      });
-      st.sha = j.content.sha; st.base = fingerprint(st.data); st.remote = clone(st.data); st.dirty = false; ls.del("sq.draft");
-      toast("Saved to GitHub");
-    } catch (e) { toast(e.message); }
-    renderStatus();
+    } catch (e) { st.failed = e.message; toast("Couldn't save: " + e.message); }
+    st.saving = false; renderStatus();
+    if (st.again) { st.again = false; if (st.dirty) autoSave(500); }
   }
+  // Pick up what other devices saved: when this tab comes back into view, and every minute while it's open.
+  async function refresh(quiet) {
+    if (!st.data || st.saving || st.refreshing) return;
+    if (st.dirty) { if (!(quiet && st.failed)) autoSave(0); return; }   // the timer doesn't keep retrying a failed save
+    const at = st.base; st.refreshing = true;
+    let remote; try { remote = await loadRemote(); } catch { remote = null; }
+    st.refreshing = false;
+    if (!remote || st.dirty || st.saving || st.base !== at || fingerprint(remote) === st.base) return;
+    st.data = remote; st.base = fingerprint(remote); st.remote = clone(remote); reindex();
+    if (!document.activeElement?.matches("input, textarea, select")) render();
+  }
+  const visible = () => document.visibilityState === "visible";
+  const badToken = () => /GitHub 40[134]/.test(st.failed || "");
+  document.addEventListener("visibilitychange", () => {
+    if (visible()) refresh();
+    else if (st.dirty && cfg().token && !st.saving) saveRemote();   // leaving the page: save now, not in 2s
+  });
+  window.addEventListener("focus", () => refresh());
+  window.addEventListener("online", () => { st.failed = false; refresh(); });
+  setInterval(() => { if (visible()) refresh(true); }, 60000);
 
   // ---------- data mutations ----------
   function ensureAngle(name) {
@@ -274,7 +312,10 @@
   // ---------- render ----------
   function renderStatus() {
     const c = cfg(), el = $("#status");
-    if (st.dirty) el.innerHTML = `<span class="dirty">Unsaved</span><button class="btn primary sm" data-act="save">Save to GitHub</button>`;
+    if (st.dirty && !c.token) el.innerHTML = `<a class="dirty" href="#/settings">Only on this device · set up saving</a>`;
+    else if (c.token && badToken()) el.innerHTML = `<a class="dirty" href="#/settings">${st.dirty ? "Not saved · " : ""}GitHub didn't take the token</a>`;
+    else if (st.dirty && st.failed) el.innerHTML = `<span class="dirty">Not saved</span><button class="btn primary sm" data-act="save">Try again</button>`;
+    else if (st.dirty || st.saving) el.innerHTML = `<span class="pill">Saving…</span>`;
     else el.innerHTML = c.token ? `<span class="pill ok">Synced</span>` : `<a class="pill" href="#/settings">Read-only</a>`;
   }
   function render() {
@@ -875,7 +916,7 @@
     const t = e.target, k = t.dataset.k, fk = t.dataset.f;
     if (fk && fk !== "q") { st.f[fk] = t.type === "checkbox" ? t.checked : t.value; if (fk === "asOf" && t.value) st.logDate = t.value; renderPick(); return; }
     if (t.id === "upload" && t.files[0]) {
-      try { st.data = JSON.parse(await t.files[0].text()); markDirty(); toast("Loaded — press Save to push it"); render(); }
+      try { st.data = JSON.parse(await t.files[0].text()); markDirty(); toast("Loaded"); render(); }
       catch { toast("That file isn't valid JSON"); }
       return;
     }
@@ -927,7 +968,7 @@
   async function init() {
     $("#main").innerHTML = `<div class="empty">Loading…</div>`;
     const draft = ls.get("sq.draft");
-    let remote;
+    let remote; st.failed = false;
     try { remote = await loadRemote(); }
     catch (e) {
       // Offline: fall back to the draft if there is one.
@@ -951,6 +992,7 @@
       }
     }
     reindex(); render();
+    if (st.dirty) autoSave(500);   // edits left from last time (say, the app closed before they saved)
   }
   init();
 })();
