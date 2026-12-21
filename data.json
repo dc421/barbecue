@@ -2295,7 +2295,7 @@
    "id": "sausage--indian",
    "base": "sausage",
    "angle": "indian",
-   "interest": null,
+   "interest": 6,
    "notes": ""
   },
   {
