@@ -2475,7 +2475,7 @@
    "id": "steak--porterhouse",
    "base": "steak",
    "angle": "porterhouse",
-   "interest": 5,
+   "interest": 5.5,
    "notes": ""
   },
   {
