@@ -2168,7 +2168,7 @@
    "id": "chicken--alabama-white",
    "base": "chicken",
    "angle": "alabama-white",
-   "interest": null,
+   "interest": 6,
    "notes": ""
   },
   {
