@@ -2253,7 +2253,7 @@
    "id": "pork-belly",
    "base": "pork-belly",
    "angle": null,
-   "interest": null,
+   "interest": 6.5,
    "notes": ""
   },
   {
