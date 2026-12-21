@@ -1388,12 +1388,8 @@
    "name": "Szechuan"
   },
   {
-   "id": "extra-spicy",
-   "name": "Extra spicy"
-  },
-  {
-   "id": "hoochie-coochie",
-   "name": "Hoochie Coochie"
+   "id": "hot-bbq",
+   "name": "Hot BBQ"
   },
   {
    "id": "tangy-bbq",
@@ -2005,7 +2001,7 @@
    "angle": null,
    "interest": null,
    "notes": "",
-   "next": "Scott's · with Hoochie Coochie"
+   "next": "Scott's · with Hot BBQ"
   },
   {
    "id": "oysters",
@@ -2049,7 +2045,7 @@
    "angle": "memphis",
    "interest": null,
    "notes": "",
-   "next": "Memphis rub · with Hoochie Coochie / Tangy BBQ"
+   "next": "Memphis rub · with Hot BBQ / Tangy BBQ"
   },
   {
    "id": "sausage",
@@ -2366,9 +2362,9 @@
    "notes": ""
   },
   {
-   "id": "pork-belly--hoochie-coochie",
+   "id": "pork-belly--hot-bbq",
    "base": "pork-belly",
-   "angle": "hoochie-coochie",
+   "angle": "hot-bbq",
    "interest": 5,
    "notes": ""
   },
@@ -2486,9 +2482,9 @@
    "notes": ""
   },
   {
-   "id": "pork-ribs--extra-spicy",
+   "id": "pork-ribs--hot-bbq",
    "base": "pork-ribs",
-   "angle": "extra-spicy",
+   "angle": "hot-bbq",
    "interest": 5,
    "notes": ""
   },
