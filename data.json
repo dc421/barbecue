@@ -2217,7 +2217,7 @@
    "id": "burnt-ends--deep-smoky-bbq",
    "base": "burnt-ends",
    "angle": "deep-smoky-bbq",
-   "interest": null,
+   "interest": 6,
    "notes": ""
   },
   {
