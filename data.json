@@ -2463,7 +2463,7 @@
    "id": "steak--picanha",
    "base": "steak",
    "angle": "picanha",
-   "interest": 7,
+   "interest": 6.5,
    "notes": "",
    "next": "with Chimichurri"
   },
