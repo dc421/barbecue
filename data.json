@@ -2576,7 +2576,7 @@
    "id": "pork-ribs--indian",
    "base": "pork-ribs",
    "angle": "indian",
-   "interest": null,
+   "interest": 5.5,
    "notes": ""
   },
   {
