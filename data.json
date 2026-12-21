@@ -2189,7 +2189,7 @@
    "id": "chicken--nando-s",
    "base": "chicken",
    "angle": "nando-s",
-   "interest": null,
+   "interest": 5.5,
    "notes": ""
   },
   {
