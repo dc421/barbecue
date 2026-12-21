@@ -2569,7 +2569,7 @@
    "id": "burnt-ends--everything-bagel",
    "base": "burnt-ends",
    "angle": "everything-bagel",
-   "interest": null,
+   "interest": 5,
    "notes": ""
   },
   {
