@@ -1601,7 +1601,7 @@
    "id": "cevapi",
    "base": "cevapi",
    "angle": null,
-   "interest": null,
+   "interest": 4.5,
    "notes": ""
   },
   {
