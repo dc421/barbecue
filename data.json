@@ -1587,7 +1587,7 @@
    "id": "burnt-ends",
    "base": "burnt-ends",
    "angle": null,
-   "interest": null,
+   "interest": 4.5,
    "notes": ""
   },
   {
