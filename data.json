@@ -1565,7 +1565,7 @@
    "id": "beef-ribs",
    "base": "beef-ribs",
    "angle": null,
-   "interest": null,
+   "interest": 8.5,
    "notes": "",
    "next": "with Chimichurri / Au poivre / Hibachi white"
   },
