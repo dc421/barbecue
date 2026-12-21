@@ -1436,6 +1436,10 @@
    "name": "Indian"
   },
   {
+   "id": "tandoori",
+   "name": "Tandoori"
+  },
+  {
    "id": "jeow-som",
    "name": "Jeow som"
   },
@@ -2168,9 +2172,9 @@
    "notes": ""
   },
   {
-   "id": "chicken--indian",
+   "id": "chicken--tandoori",
    "base": "chicken",
-   "angle": "indian",
+   "angle": "tandoori",
    "interest": null,
    "notes": ""
   },
@@ -3284,12 +3288,12 @@
    "id": "s-2025-03-01",
    "date": "2025-03-01",
    "dishes": [
-    "chicken--indian",
+    "chicken--tandoori",
     "pineapple--brown-sugar-cinnamon"
    ],
    "note": "Tandoori chickens with friends.",
    "items": {
-    "chicken--indian": {
+    "chicken--tandoori": {
      "grade": "A",
      "notes": "Did tandoori chicken. Was worried the yogurt would just erase the smoke so I did three styles\n\n1. Skinless dark pieces, marinade, all on smoker\n2. Skin-on dark pieces, marinade, finish in 400 oven\n3. Whole chicken, just use the Shan spice mix as a dry rub (+ lemon pepper, garam masala, MSG), finish in 400 oven\n\n1&2 were essentially indistinguishable. Screwed up some of the pieces by putting them into the oven in a pan, corroded the bark.\n\nStarted out 50 but partway through got super windy and hailed, played havoc with getting temps up. Meant things were going too slow and didn’t finish every piece perfect\n\nI think the best yogurt pieces were better than the dry rub but it was all really good, A / A / A."
     },
@@ -3306,16 +3310,16 @@
    ],
    "photoTags": {
     "IMG_5003.jpg": [
-     "chicken--indian"
+     "chicken--tandoori"
     ],
     "IMG_5004.jpg": [
-     "chicken--indian"
+     "chicken--tandoori"
     ],
     "IMG_5005.jpg": [
-     "chicken--indian"
+     "chicken--tandoori"
     ],
     "IMG_5008.jpg": [
-     "chicken--indian"
+     "chicken--tandoori"
     ]
    }
   },
@@ -3509,7 +3513,7 @@
    "date": "2025-05-26",
    "dishes": [
     "pulled-pork",
-    "chicken--indian",
+    "chicken--tandoori",
     "beef-ribs",
     "loaded-baked-potato-salad",
     "sausage"
@@ -3520,7 +3524,7 @@
      "grade": "A-",
      "notes": "I think I finally nailed the sauce, boosted Lawry’s/coriander/cayenne, but I didn’t make enough (one mason jar for 10 lbs) and it didn’t kick hard enough. I probably should have done a better job picking out fat globs before chopping it up. Had two 5lb shoulders, foil & lard. Shouldn’t chop it up in the foil pan, leaks juices out. Still kind of got cold, not sure what to do about that"
     },
-    "chicken--indian": {
+    "chicken--tandoori": {
      "grade": "A-",
      "notes": "Seemed like some very good tandoori chicken but just got cold. Might be worth doing the marinade-into-sauce thing with this next time"
     },
@@ -3540,7 +3544,7 @@
    ],
    "photoTags": {
     "IMG_5502.jpg": [
-     "chicken--indian",
+     "chicken--tandoori",
      "beef-ribs",
      "sausage"
     ],
@@ -3957,7 +3961,7 @@
    "date": "2025-12-31",
    "dishes": [
     "chicken--nashville-hot",
-    "chicken--indian",
+    "chicken--tandoori",
     "sausage",
     "sausage--jalapeno-cheddar"
    ],
@@ -3967,7 +3971,7 @@
      "grade": "B+",
      "notes": "Nashville hot I pulled early and then tried to do like 30 seconds frying in the cayenne butter, but it was so quick I wound up undercooking."
     },
-    "chicken--indian": {
+    "chicken--tandoori": {
      "grade": "B+",
      "notes": "Tandoori took like 3 hours, spent too much time in the cold zone of the smoker, a hair underdone also but I just gave up. First time I’ve felt oversmoking something, wound up with more smoke than tandoori flavor."
     },
@@ -4006,7 +4010,7 @@
      "chicken--nashville-hot"
     ],
     "IMG_6373.jpg": [
-     "chicken--indian"
+     "chicken--tandoori"
     ]
    }
   },
