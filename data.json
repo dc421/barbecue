@@ -1573,7 +1573,7 @@
    "id": "flat-iron",
    "base": "flat-iron",
    "angle": null,
-   "interest": null,
+   "interest": 8,
    "notes": ""
   },
   {
