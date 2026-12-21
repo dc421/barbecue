@@ -2562,7 +2562,7 @@
    "id": "burgers--cajun-lemon-ranch",
    "base": "burgers",
    "angle": "cajun-lemon-ranch",
-   "interest": null,
+   "interest": 5.5,
    "notes": ""
   },
   {
