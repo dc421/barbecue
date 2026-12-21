@@ -2597,7 +2597,7 @@
    "id": "chicken--peruvian",
    "base": "chicken",
    "angle": "peruvian",
-   "interest": null,
+   "interest": 5.5,
    "notes": "",
    "next": "with Aji verde"
   },
