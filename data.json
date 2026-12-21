@@ -193,7 +193,7 @@
    "proteins": [
     "lamb"
    ],
-   "interest": 4.5,
+   "interest": 5,
    "smokeHrs": 8,
    "hours": 8,
    "overnight": false,
@@ -391,7 +391,7 @@
    "proteins": [
     "fish"
    ],
-   "interest": 4,
+   "interest": 2,
    "smokeHrs": 1,
    "hours": 1,
    "overnight": false,
@@ -1669,14 +1669,14 @@
    "id": "chicken-sausage",
    "base": "chicken-sausage",
    "angle": null,
-   "interest": null,
+   "interest": 3,
    "notes": ""
   },
   {
    "id": "porchetta",
    "base": "porchetta",
    "angle": null,
-   "interest": null,
+   "interest": 3.5,
    "notes": ""
   },
   {
@@ -1690,7 +1690,7 @@
    "id": "duck-breast",
    "base": "duck-breast",
    "angle": null,
-   "interest": null,
+   "interest": 3.5,
    "notes": ""
   },
   {
@@ -1705,7 +1705,7 @@
    "id": "mac-and-cheese",
    "base": "mac-and-cheese",
    "angle": null,
-   "interest": null,
+   "interest": 4.5,
    "notes": ""
   },
   {
@@ -1726,28 +1726,28 @@
    "id": "pork-and-grits",
    "base": "pork-and-grits",
    "angle": null,
-   "interest": null,
+   "interest": 3.5,
    "notes": ""
   },
   {
    "id": "cheese-grits",
    "base": "cheese-grits",
    "angle": null,
-   "interest": null,
+   "interest": 2.5,
    "notes": ""
   },
   {
    "id": "croissant",
    "base": "croissant",
    "angle": null,
-   "interest": null,
+   "interest": 4.5,
    "notes": ""
   },
   {
    "id": "pastrami",
    "base": "pastrami",
    "angle": null,
-   "interest": null,
+   "interest": 6.5,
    "notes": ""
   },
   {
@@ -1776,14 +1776,14 @@
    "id": "banana-pudding",
    "base": "banana-pudding",
    "angle": null,
-   "interest": null,
+   "interest": 4,
    "notes": ""
   },
   {
    "id": "breakfast-sausage",
    "base": "breakfast-sausage",
    "angle": null,
-   "interest": null,
+   "interest": 2.5,
    "notes": ""
   },
   {
@@ -1811,7 +1811,7 @@
    "id": "bologna",
    "base": "bologna",
    "angle": null,
-   "interest": null,
+   "interest": 4,
    "notes": ""
   },
   {
@@ -1846,7 +1846,7 @@
    "id": "chile-rellenos",
    "base": "chile-rellenos",
    "angle": null,
-   "interest": 4,
+   "interest": 3.5,
    "notes": ""
   },
   {
@@ -1874,7 +1874,7 @@
    "id": "cole-slaw",
    "base": "cole-slaw",
    "angle": null,
-   "interest": null,
+   "interest": 4.5,
    "notes": "",
    "next": "La Barbecue · Distant Relatives"
   },
@@ -1889,7 +1889,7 @@
    "id": "bratwurst",
    "base": "bratwurst",
    "angle": null,
-   "interest": 3.5,
+   "interest": 3,
    "notes": ""
   },
   {
@@ -1932,7 +1932,7 @@
    "id": "shrimp--viet-cajun",
    "base": "shrimp",
    "angle": "viet-cajun",
-   "interest": null,
+   "interest": 3.5,
    "notes": ""
   },
   {
@@ -1981,7 +1981,7 @@
    "id": "tri-tip",
    "base": "tri-tip",
    "angle": null,
-   "interest": null,
+   "interest": 4,
    "notes": "",
    "next": "with Bordelaise / Alabama white"
   },
@@ -2120,7 +2120,7 @@
    "id": "sliced-pork-belly",
    "base": "sliced-pork-belly",
    "angle": null,
-   "interest": null,
+   "interest": 7,
    "notes": "",
    "next": "with Soy mustard / Fruit jam / New Orleans BBQ"
   },
@@ -2128,7 +2128,7 @@
    "id": "crispy-pork-belly",
    "base": "crispy-pork-belly",
    "angle": null,
-   "interest": null,
+   "interest": 8,
    "notes": "",
    "next": "with Soy mustard"
   },
@@ -2143,7 +2143,7 @@
    "id": "queso",
    "base": "queso",
    "angle": null,
-   "interest": null,
+   "interest": 2.5,
    "notes": ""
   },
   {
@@ -2157,7 +2157,7 @@
    "id": "tuna",
    "base": "tuna",
    "angle": null,
-   "interest": null,
+   "interest": 2.5,
    "notes": ""
   },
   {
@@ -2271,7 +2271,7 @@
    "id": "pineapple--brown-sugar-cinnamon",
    "base": "pineapple",
    "angle": "brown-sugar-cinnamon",
-   "interest": null,
+   "interest": 3.5,
    "notes": ""
   },
   {
@@ -2306,7 +2306,7 @@
    "id": "sandwich--steak-and-cheese",
    "base": "sandwich",
    "angle": "steak-and-cheese",
-   "interest": null,
+   "interest": 3.5,
    "notes": ""
   },
   {
@@ -2327,7 +2327,7 @@
    "id": "chicken--buffalo",
    "base": "chicken",
    "angle": "buffalo",
-   "interest": 4,
+   "interest": 3,
    "notes": ""
   },
   {
@@ -2362,7 +2362,7 @@
    "id": "lamb-shoulder--indian",
    "base": "lamb-shoulder",
    "angle": "indian",
-   "interest": 4,
+   "interest": 3.5,
    "notes": ""
   },
   {
@@ -2482,7 +2482,7 @@
    "id": "trout--cold-smoked",
    "base": "trout",
    "angle": "cold-smoked",
-   "interest": 4.5,
+   "interest": 2.5,
    "notes": ""
   },
   {
@@ -2510,7 +2510,7 @@
    "id": "burnt-ends--bordelaise",
    "base": "burnt-ends",
    "angle": "bordelaise",
-   "interest": 4,
+   "interest": 5.5,
    "notes": ""
   },
   {
@@ -2531,7 +2531,7 @@
    "id": "burnt-ends--hibachi-brown",
    "base": "burnt-ends",
    "angle": "hibachi-brown",
-   "interest": 4,
+   "interest": 4.5,
    "notes": ""
   },
   {
@@ -2545,14 +2545,14 @@
    "id": "cheesecake--cheddar",
    "base": "cheesecake",
    "angle": "cheddar",
-   "interest": 4,
+   "interest": 4.5,
    "notes": ""
   },
   {
    "id": "cheesecake--raspberry",
    "base": "cheesecake",
    "angle": "raspberry",
-   "interest": 4,
+   "interest": 3,
    "notes": ""
   },
   {
@@ -2616,7 +2616,7 @@
    "id": "tacos--street",
    "base": "tacos",
    "angle": "street",
-   "interest": null,
+   "interest": 3,
    "notes": "",
    "next": "with Salsa macha / Red chimichurri"
   },
