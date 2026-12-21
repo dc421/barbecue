@@ -1594,7 +1594,7 @@
    "id": "pork-steak",
    "base": "pork-steak",
    "angle": null,
-   "interest": 0.5,
+   "interest": 6,
    "notes": ""
   },
   {
