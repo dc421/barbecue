@@ -1979,7 +1979,7 @@
    "id": "pulled-pork",
    "base": "pulled-pork",
    "angle": null,
-   "interest": null,
+   "interest": 12,
    "notes": "",
    "next": "Crispy skin · Scott's · with Hot BBQ"
   },
