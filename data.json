@@ -2182,7 +2182,7 @@
    "id": "chicken--szechuan",
    "base": "chicken",
    "angle": "szechuan",
-   "interest": null,
+   "interest": 5.5,
    "notes": ""
   },
   {
