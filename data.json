@@ -1580,7 +1580,7 @@
    "id": "bacon-ribs",
    "base": "bacon-ribs",
    "angle": null,
-   "interest": null,
+   "interest": 7,
    "notes": ""
   },
   {
