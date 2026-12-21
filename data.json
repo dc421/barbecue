@@ -2074,7 +2074,7 @@
    "id": "enchiladas",
    "base": "enchiladas",
    "angle": null,
-   "interest": null,
+   "interest": 5,
    "notes": ""
   },
   {
