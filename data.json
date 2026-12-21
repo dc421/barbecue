@@ -2109,7 +2109,7 @@
    "id": "sausage--jalapeno-cheddar",
    "base": "sausage",
    "angle": "jalapeno-cheddar",
-   "interest": null,
+   "interest": 7,
    "notes": ""
   },
   {
