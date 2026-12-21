@@ -1260,22 +1260,6 @@
    "notes": ""
   },
   {
-   "id": "whole-hog",
-   "name": "Whole hog",
-   "type": "Meat",
-   "proteins": [
-    "pork"
-   ],
-   "interest": 12,
-   "smokeHrs": 18,
-   "hours": 18,
-   "overnight": false,
-   "prepDays": 30,
-   "smoker": true,
-   "leftoversOf": "",
-   "notes": ""
-  },
-  {
    "id": "sliced-pork-belly",
    "name": "Sliced pork belly",
    "type": "Meat",
@@ -1498,10 +1482,6 @@
   {
    "id": "sweet-bbq",
    "name": "Sweet BBQ"
-  },
-  {
-   "id": "whole-hog",
-   "name": "Whole hog"
   },
   {
    "id": "filet",
@@ -2001,7 +1981,7 @@
    "angle": null,
    "interest": null,
    "notes": "",
-   "next": "Scott's · with Hot BBQ"
+   "next": "Crispy skin · Scott's · with Hot BBQ"
   },
   {
    "id": "oysters",
@@ -2096,13 +2076,6 @@
    "base": "brisket-cornbread",
    "angle": null,
    "interest": null,
-   "notes": ""
-  },
-  {
-   "id": "whole-hog",
-   "base": "whole-hog",
-   "angle": null,
-   "interest": 12,
    "notes": ""
   },
   {
@@ -2268,13 +2241,6 @@
    "base": "pineapple",
    "angle": "brown-sugar-cinnamon",
    "interest": 3.5,
-   "notes": ""
-  },
-  {
-   "id": "pulled-pork--whole-hog",
-   "base": "pulled-pork",
-   "angle": "whole-hog",
-   "interest": null,
    "notes": ""
   },
   {
@@ -4029,13 +3995,13 @@
    "id": "s-2026-03-09",
    "date": "2026-03-09",
    "dishes": [
-    "pulled-pork--whole-hog",
+    "pulled-pork",
     "pork-ribs--memphis",
     "cole-slaw"
    ],
    "note": "",
    "items": {
-    "pulled-pork--whole-hog": {
+    "pulled-pork": {
      "grade": "A",
      "notes": "\"Whole hog\" here meaning pulled pork made out of a pork belly, then chop up the crispy skin and mix it in, Skylight Inn style. That tweak is pretty awesome. Pork belly vs shoulder doesn't really matter much to me; maybe if I chopped it I'd be more partial to the pork belly side.\n\nUsed Scott's BBQ sauce, which is pretty awesome, but I'll probably wind up making my own again; a little light on vinegar today.\n\nThis version works best on sandwiches, which with some cole slaw were pretty outstanding.\n\nNext time: cook the skin separately in the oven from the jump, and keep it separate until serving so it doesn't get soggy."
     },
@@ -4051,7 +4017,7 @@
    ],
    "photoTags": {
     "IMG_0081.jpg": [
-     "pulled-pork--whole-hog"
+     "pulled-pork"
     ],
     "IMG_0082.jpg": [
      "pork-ribs--memphis"
