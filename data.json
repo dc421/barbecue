@@ -2088,7 +2088,7 @@
    "id": "turkey-breast",
    "base": "turkey-breast",
    "angle": null,
-   "interest": null,
+   "interest": 5.5,
    "notes": ""
   },
   {
