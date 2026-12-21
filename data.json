@@ -2051,7 +2051,7 @@
    "id": "sausage",
    "base": "sausage",
    "angle": null,
-   "interest": null,
+   "interest": 7.5,
    "notes": "",
    "next": "Beef & turkey"
   },
