@@ -2224,7 +2224,7 @@
    "id": "burnt-ends--bryant-s",
    "base": "burnt-ends",
    "angle": "bryant-s",
-   "interest": null,
+   "interest": 4.5,
    "notes": ""
   },
   {
