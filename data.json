@@ -2203,7 +2203,7 @@
    "id": "chicken--nashville-hot",
    "base": "chicken",
    "angle": "nashville-hot",
-   "interest": null,
+   "interest": 5.5,
    "notes": ""
   },
   {
