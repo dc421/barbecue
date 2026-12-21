@@ -1648,7 +1648,7 @@
    "id": "brisket-milanesa",
    "base": "brisket-milanesa",
    "angle": null,
-   "interest": null,
+   "interest": 4,
    "notes": ""
   },
   {
