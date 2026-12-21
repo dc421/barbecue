@@ -2583,7 +2583,7 @@
    "id": "pork-ribs--bryant-s",
    "base": "pork-ribs",
    "angle": "bryant-s",
-   "interest": null,
+   "interest": 3.5,
    "notes": ""
   },
   {
