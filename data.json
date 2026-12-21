@@ -2059,7 +2059,7 @@
    "id": "burgers",
    "base": "burgers",
    "angle": null,
-   "interest": null,
+   "interest": 6,
    "notes": ""
   },
   {
