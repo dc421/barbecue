@@ -2246,7 +2246,7 @@
    "id": "pork-belly--szechuan",
    "base": "pork-belly",
    "angle": "szechuan",
-   "interest": null,
+   "interest": 5.5,
    "notes": ""
   },
   {
