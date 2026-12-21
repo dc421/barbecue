@@ -1540,10 +1540,6 @@
    "name": "Raspberry"
   },
   {
-   "id": "mala-hot",
-   "name": "Mala hot"
-  },
-  {
    "id": "peruvian",
    "name": "Peruvian"
   },
@@ -2583,13 +2579,6 @@
    "id": "pork-ribs--bryant-s",
    "base": "pork-ribs",
    "angle": "bryant-s",
-   "interest": null,
-   "notes": ""
-  },
-  {
-   "id": "chicken--mala-hot",
-   "base": "chicken",
-   "angle": "mala-hot",
    "interest": null,
    "notes": ""
   },
