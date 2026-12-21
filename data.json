@@ -2231,7 +2231,7 @@
    "id": "burnt-ends--indian",
    "base": "burnt-ends",
    "angle": "indian",
-   "interest": null,
+   "interest": 7,
    "notes": ""
   },
   {
