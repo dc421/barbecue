@@ -2238,7 +2238,7 @@
    "id": "pork-belly--sweet-bbq",
    "base": "pork-belly",
    "angle": "sweet-bbq",
-   "interest": null,
+   "interest": 8,
    "notes": "",
    "next": "Brown sugar cinnamon · Fruit jam"
   },
