@@ -2281,7 +2281,7 @@
    "id": "steak--filet",
    "base": "steak",
    "angle": "filet",
-   "interest": null,
+   "interest": 7.5,
    "notes": ""
   },
   {
