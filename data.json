@@ -2449,7 +2449,7 @@
    "id": "sausage--boudin",
    "base": "sausage",
    "angle": "boudin",
-   "interest": 7,
+   "interest": 5,
    "notes": ""
   },
   {
