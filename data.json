@@ -2386,7 +2386,7 @@
    "id": "pork-belly--cochinita",
    "base": "pork-belly",
    "angle": "cochinita",
-   "interest": 7,
+   "interest": 3.5,
    "notes": ""
   },
   {
