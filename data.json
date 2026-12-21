@@ -1655,7 +1655,7 @@
    "id": "pork-chili-verde",
    "base": "pork-chili-verde",
    "angle": null,
-   "interest": null,
+   "interest": 4,
    "notes": ""
   },
   {
