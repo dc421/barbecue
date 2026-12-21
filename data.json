@@ -2175,7 +2175,7 @@
    "id": "chicken--tandoori",
    "base": "chicken",
    "angle": "tandoori",
-   "interest": null,
+   "interest": 6.5,
    "notes": ""
   },
   {
