@@ -4,12 +4,16 @@
   const toDay = (iso) => Math.round(Date.parse(iso + "T12:00:00Z") / DAY);
   const slug = (s) => String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
+  const madeFrom = (b, baseId) => !!b.leftoversOf && b.leftoversOf.split(",").some((x) => slug(x) === baseId);
+
   // Which ways is past dish `o` similar to candidate dish `d`?
   function matches(d, o, baseOf, leftoversCount) {
     const out = [];
     if (o.id === d.id) { out.push("dish"); return out; }
     // Different sauces share the "Sauce" base but aren't the same idea, so only the angle links them.
     if (o.base === d.base && baseOf(d).type !== "Sauce") out.push("base");
+    // Leftovers made from a base (burnt ends ← brisket) count as that base, in both directions.
+    else if (madeFrom(baseOf(d), o.base) || madeFrom(baseOf(o), d.base)) out.push("base");
     if (d.angle && o.angle === d.angle) out.push("angle");
     // Leftovers are the same meat cooked once, so by default they neither give nor take protein hits.
     const leftovers = baseOf(d).type === "Leftovers" || baseOf(o).type === "Leftovers";
