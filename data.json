@@ -136,7 +136,8 @@
    "prepDays": null,
    "smoker": true,
    "leftoversOf": "",
-   "notes": "crispy skin"
+   "notes": "crispy skin",
+   "family": "belly"
   },
   {
    "id": "cevapi",
@@ -1273,7 +1274,8 @@
    "prepDays": null,
    "smoker": true,
    "leftoversOf": "",
-   "notes": ""
+   "notes": "",
+   "family": "belly"
   },
   {
    "id": "crispy-pork-belly",
@@ -1289,7 +1291,8 @@
    "prepDays": null,
    "smoker": true,
    "leftoversOf": "",
-   "notes": ""
+   "notes": "",
+   "family": "belly"
   },
   {
    "id": "tuna",

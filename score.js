@@ -12,8 +12,8 @@
     if (o.id === d.id) { out.push("dish"); return out; }
     // Different sauces share the "Sauce" base but aren't the same idea, so only the angle links them.
     if (o.base === d.base && baseOf(d).type !== "Sauce") out.push("base");
-    // Leftovers made from a base (burnt ends ← brisket) count as that base, in both directions.
-    else if (madeFrom(baseOf(d), o.base) || madeFrom(baseOf(o), d.base)) out.push("base");
+    // Bases in one family (sliced/crispy/burnt-ends belly) and leftovers made from a base (burnt ends ← brisket) count as that base, in both directions.
+    else if ((baseOf(d).family && baseOf(d).family === baseOf(o).family) || madeFrom(baseOf(d), o.base) || madeFrom(baseOf(o), d.base)) out.push("base");
     if (d.angle && o.angle === d.angle) out.push("angle");
     // Leftovers are the same meat cooked once, so by default they neither give nor take protein hits.
     const leftovers = baseOf(d).type === "Leftovers" || baseOf(o).type === "Leftovers";
