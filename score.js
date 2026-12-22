@@ -50,7 +50,12 @@
           const hit = w * Math.exp(-ago / tau);
           if (hit > best) { best = hit; why = { dim, dish: o.id, ago, hit }; }
         }
-        const sauces = ((s.items || {})[oid] || {}).with || [], ad = dims.angle;
+        const it = (s.items || {})[oid] || {}, sauces = it.with || [], ad = dims.angle;
+        // A cook can also be tagged with extra angles it resembled (apricot jam belly ~ Sweet BBQ).
+        if (d.angle && ad && ad.weight && ad.tau && o.id !== d.id && (it.angles || []).includes(d.angle)) {
+          const hit = ad.weight * Math.exp(-ago / ad.tau);
+          if (hit > best) { best = hit; why = { dim: "angle", dish: o.id, ago, hit }; }
+        }
         if (angleSlug && ad && ad.weight && ad.tau && o.id !== d.id && sauces.some((w) => slug(w) === angleSlug)) {
           const hit = ad.weight * Math.exp(-ago / ad.tau);
           if (hit > best) { best = hit; why = { dim: "angle", dish: o.id, ago, hit, with: sauces.find((w) => slug(w) === angleSlug) }; }
