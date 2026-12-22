@@ -6,7 +6,7 @@
    "dish": {
     "label": "Exact same dish",
     "weight": 1,
-    "tau": 65
+    "tau": 400
    },
    "base": {
     "label": "Same base, different angle",
