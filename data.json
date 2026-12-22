@@ -47,7 +47,7 @@
    "name": "Flat iron",
    "type": "Meat",
    "proteins": [
-    "beef"
+    "grilled beef"
    ],
    "interest": 6.5,
    "smokeHrs": 9,
@@ -143,7 +143,7 @@
    "name": "Ćevapi",
    "type": "Meat",
    "proteins": [
-    "beef"
+    "sausage"
    ],
    "interest": 5,
    "smokeHrs": 1,
@@ -159,7 +159,7 @@
    "name": "Texas red chili",
    "type": "Meat",
    "proteins": [
-    "beef"
+    "chili"
    ],
    "interest": 5,
    "smokeHrs": null,
@@ -607,7 +607,7 @@
    "name": "Bologna",
    "type": "Meat",
    "proteins": [
-    "beef"
+    "sausage"
    ],
    "interest": 3.5,
    "smokeHrs": 6,
@@ -771,7 +771,7 @@
    "name": "Meatloaf",
    "type": "Meat",
    "proteins": [
-    "beef"
+    "grilled beef"
    ],
    "interest": 3,
    "smokeHrs": 3,
@@ -969,7 +969,7 @@
    "name": "Tri tip",
    "type": "Meat",
    "proteins": [
-    "beef"
+    "grilled beef"
    ],
    "interest": 4.5,
    "smokeHrs": 1.5,
@@ -999,7 +999,7 @@
    "name": "Steak",
    "type": "Meat",
    "proteins": [
-    "beef"
+    "grilled beef"
    ],
    "interest": 6.5,
    "smokeHrs": 0.5,
@@ -1016,7 +1016,7 @@
    "name": "Corned beef hash",
    "type": "Leftovers",
    "proteins": [
-    "beef"
+    "corned beef"
    ],
    "interest": 3,
    "smokeHrs": null,
@@ -1140,7 +1140,7 @@
    "name": "Sausage",
    "type": "Meat",
    "proteins": [
-    "beef"
+    "sausage"
    ],
    "interest": 9,
    "smokeHrs": 3,
@@ -1156,7 +1156,7 @@
    "name": "Burgers",
    "type": "Meat",
    "proteins": [
-    "beef"
+    "grilled beef"
    ],
    "interest": 6.5,
    "smokeHrs": 1,
@@ -1354,7 +1354,7 @@
    "name": "Salami",
    "type": "Meat",
    "proteins": [
-    "beef"
+    "sausage"
    ],
    "interest": 4,
    "smokeHrs": null,
