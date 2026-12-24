@@ -4660,7 +4660,8 @@
     "texas-twinkies",
     "brunswick-stew",
     "burgoo"
-   ]
+   ],
+   "reheat": "pulled-pork"
   },
   {
    "id": "f-texas-links",
@@ -4668,7 +4669,8 @@
    "amount": "3.5",
    "state": "cooked",
    "date": "2026-10-18",
-   "for": []
+   "for": [],
+   "reheat": "sausage"
   },
   {
    "id": "f-garam-masala-links",
@@ -4676,7 +4678,8 @@
    "amount": "3",
    "state": "cooked",
    "date": "2026-10-18",
-   "for": []
+   "for": [],
+   "reheat": "sausage--indian"
   },
   {
    "id": "f-beef-rib",
@@ -4693,7 +4696,7 @@
    "name": "picanha",
    "amount": "",
    "state": "raw",
-   "date": "",
+   "date": "2026-12-02",
    "for": [
     "steak--picanha"
    ]
@@ -4703,7 +4706,7 @@
    "name": "flat iron",
    "amount": "",
    "state": "raw",
-   "date": "",
+   "date": "2026-12-02",
    "for": [
     "flat-iron"
    ]

@@ -68,7 +68,7 @@
     return { base, angle, dish };
   }
   function summarize(es = []) {
-    const days = [...new Set(es.map((e) => e.s.date))];
+    const days = [...new Set(es.filter((e) => !e.it.reheated).map((e) => e.s.date))];   // reheating isn't a cook
     const gs = es.map((e) => e.it.grade).filter((g) => g in GP);
     const mean = gs.length ? gs.reduce((t, g) => t + GP[g], 0) / gs.length : null;
     const avg = mean == null ? null : Object.keys(GP).reduce((b, g) => (Math.abs(GP[g] - mean) < Math.abs(GP[b] - mean) ? g : b));
@@ -90,7 +90,7 @@
     if (!link) return `<span class="name">${esc(baseName(d.base))}</span>${a ? `<span class="angle">${esc(a.name)}</span>` : ""}`;
     return `<a class="name" href="${href.dish(d.base)}">${esc(baseName(d.base))}</a>${a ? `<a class="angle" href="${href.dish(d.base, d.angle)}">${esc(a.name)}</a>` : ""}`;
   };
-  const withHTML = (it) => (it.with || []).length ? `<span class="with">with ${esc(it.with.join(" & "))}</span>` : "";
+  const withHTML = (it) => (it.reheated ? `<span class="with">reheated</span>` : "") + ((it.with || []).length ? `<span class="with">with ${esc(it.with.join(" & "))}</span>` : "");
   const nextOf = (d) => [st.idx.bases[d.base]?.next, d.next].filter(Boolean).join(" · ");
   // Side-sauce suggestions: every "with" so far, sauces named in Next time ("with A / B") and Other ideas, and the angles.
   const sauceNames = () => {
@@ -350,17 +350,18 @@
   function freezerHTML() {
     const items = [...(st.data.freezer || [])].sort((a, b) => (fzAge(b) ?? -1) - (fzAge(a) ?? -1));
     const row = (it) => {
-      const id = esc(it.id), heat = it.state === "cooked" && !(it.for || []).length;
+      const id = esc(it.id), heat = it.state === "cooked" && st.idx.dishes[it.reheat], goodFor = (it.for || []).map(fzTarget).join(", ");
       if (st.fz.editing === it.id) return `<li class="fzform" data-fz="${id}">
           <label class="field">What <input data-fk="name" value="${esc(it.name)}" placeholder="Pork ribs"></label>
           <label class="field">Amount <input data-fk="amount" value="${esc(it.amount)}" placeholder="2 racks"></label>
           <label class="field">State <select data-fk="state">${["raw", "cooked"].map((x) => `<option ${it.state === x ? "selected" : ""}>${x}</option>`).join("")}</select></label>
           <label class="field">Since <input type="date" data-fk="date" value="${esc(it.date)}"></label>
+          ${it.state === "cooked" ? `<label class="field wide">Reheat and eat as <input data-fk="reheat" value="${esc(it.reheat ? fzTarget(it.reheat) : "")}" placeholder="The dish it is: Sausage · Indian. Blank if it isn't good on its own"></label>` : ""}
           <label class="field wide">Good for <input data-fk="for" value="${esc((it.for || []).map(fzTarget).join(", "))}" placeholder="Dishes, comma separated: Sausage, Steak · Picanha"></label>
           <div class="fzbtns"><button class="btn ghost sm" data-act="fzUsed">Remove</button><button class="btn primary sm" data-act="fzDone">Done</button></div></li>`;
       return `<li data-fz="${id}"><div><b>${esc(fzLabel(it))}</b>
-          <div class="meta"><span class="${fzAge(it) >= 180 ? "old" : ""}">${fzWhen(fzAge(it))}</span><span>${esc(it.state)}</span>${heat ? `<span class="old">heat &amp; eat</span>` : `<span>${(it.for || []).length ? "for " + esc(it.for.map(fzTarget).join(", ")) : "no dishes set"}</span>`}</div></div>
-          <button class="btn ghost sm" data-act="fzEdit">Edit</button><button class="btn sm" data-act="fzUsed">Used up</button></li>`;
+          <div class="meta"><span class="${fzAge(it) >= 180 ? "old" : ""}">${fzWhen(fzAge(it))}</span><span>${esc(it.state)}</span>${heat ? `<span class="old">reheat &amp; eat</span>` : ""}${goodFor || !heat ? `<span>${goodFor ? "for " + esc(goodFor) : "no dishes set"}</span>` : ""}</div></div>
+          ${heat ? `<button class="btn sm ${st.selected.has("reheat:" + it.id) ? "primary" : ""}" data-act="fzReheat">Reheat</button>` : ""}<button class="btn ghost sm" data-act="fzEdit">Edit</button><button class="btn sm" data-act="fzUsed">Used up</button></li>`;
     };
     const oldest = items.find((it) => it.date);
     return `<details class="filters freezer" data-freezer ${st.fz.open ? "open" : ""}><summary>Freezer <b>${items.length}</b>${oldest ? `<span class="fzhint">oldest: ${esc(oldest.name)}, ${fzWhen(fzAge(oldest))}</span>` : ""}</summary>
@@ -370,15 +371,21 @@
   // On a recent cook day's form: freezer items that could have gone into what was cooked.
   function fzCheckHTML(s) {
     if (S.toDay(todayISO()) - S.toDay(s.date) > 14) return "";
-    const hits = (st.data.freezer || []).filter((it) => (!it.date || it.date <= s.date) && s.dishes.some((id) => st.idx.dishes[id] && S.uses(it, st.idx.dishes[id])));
+    const hits = (st.data.freezer || []).filter((it) => (!it.date || it.date <= s.date) && s.dishes.some((id) => st.idx.dishes[id] && ((s.items || {})[id]?.reheated ? it.state === "cooked" && it.reheat === id : S.uses(it, st.idx.dishes[id]))));
     return hits.length ? `<div class="fzcheck"><span class="caps">Used any of this from the freezer?</span><ul class="fzlist">${hits.map((it) => `<li data-fz="${esc(it.id)}"><div><b>${esc(it.name)}</b><div class="meta">${fzWhen(fzAge(it))}</div></div>
         <label class="field">Left <input data-fk="amount" value="${esc(it.amount)}" aria-label="Amount left"></label><button class="btn sm" data-act="fzUsed">Used up</button></li>`).join("")}</ul></div>` : "";
   }
 
   // Up next
+  // Cooked freezer items you can just reheat are rows of their own, picked as "reheat:<freezer id>".
+  const pickKey = (r) => r.reheat ? "reheat:" + r.reheat.id : r.d.id;
+  const pickName = (r) => dishHTML(r.d) + (r.reheat ? `<span class="reheat">Reheat</span>` : "");
   // Interest 0 takes a dish off the board; `all` keeps it (the By interest list).
   function scored({ all = false } = {}) {
     const f = st.f, q = f.q.trim().toLowerCase();
+    const reheats = all ? [] : (st.data.freezer || []).map((it) => S.scoreReheat(it, st.data, f.asOf, st.idx))
+      .filter((r) => r && (f.type === "All" || f.type === "Leftovers" || st.idx.bases[r.d.base]?.type === f.type)
+        && (!q || `${dishName(r.d)} ${r.reheat.name} reheat`.toLowerCase().includes(q)));
     return st.data.dishes
       .filter((d) => {
         const b = st.idx.bases[d.base] || {};
@@ -390,6 +397,7 @@
         return true;
       })
       .map((d) => ({ d, ...S.scoreDish(d, st.data, f.asOf, st.idx) }))
+      .concat(reheats)
       .filter((r) => all || r.interest > 0)
       .sort((a, b) => b.score - a.score || b.interest - a.interest);
   }
@@ -402,9 +410,9 @@
       const b = st.idx.bases[r.d.base] || {}, mine = st.cooks.dish[r.d.id] || [];
       const sm = summarize(mine), cover = sm.cover ? sm : summarize(st.cooks.base[r.d.base]);   // this angle's own photo first
       const last = r.lastAgo == null ? "Never made" : r.lastAgo === 0 ? "Made today" : `${ago(r.lastAgo)}`;
-      const facts = [b.hours != null ? `${b.hours}h` : null, b.overnight ? "overnight" : null, b.smoker ? null : "no smoker"].filter(Boolean);
+      const facts = r.reheat ? [] : [b.hours != null ? `${b.hours}h` : null, b.overnight ? "overnight" : null, b.smoker ? null : "no smoker"].filter(Boolean);
       const meta = `<span>${last}</span>${mine.length ? `<a href="${href.dish(r.d.base, r.d.angle || "_")}">${plural(mine.length, "cook")}</a>` : ""}${facts.map((x) => `<span>${esc(x)}</span>`).join("")}`;
-      return { b, cover, meta, sel: st.selected.has(r.d.id) };
+      return { b, cover, meta, sel: st.selected.has(pickKey(r)) };
     };
     const nextHTML = (d) => nextOf(d) ? `<div class="next">Next time: ${esc(nextOf(d))}</div>` : "";
     const fmtI = (v) => String(v ?? "–");
@@ -416,13 +424,13 @@
       const why = !showWhy ? "" : r.reasons.slice(0, 3).map((y) => `<span>−${Math.round(y.hit * 100)}% ${dimWord[y.dim]}: ${esc(dishName(st.idx.dishes[y.dish]))}${y.with ? ` with ${esc(y.with)}` : ""}, ${y.ago}d</span>`).join("");
       const num = byInterest ? `<span class="lead"></span><span class="qnum ${own ? "" : "inh"}" title="${own ? "Interest" : `Interest (${esc(x.b.name)}'s default)`}">${fmtI(r.interestRaw)}</span>`
         : `<span class="lead"></span>${scoreHTML(r, x)}`;
-      return `<li class="qrow ${x.sel ? "sel" : ""} ${r.interest === 0 ? "zero" : ""}" data-pick="${esc(r.d.id)}">
+      return `<li class="qrow ${x.sel ? "sel" : ""} ${r.interest === 0 ? "zero" : ""}" data-pick="${esc(pickKey(r))}">
           <button class="qsel" aria-label="${x.sel ? "Unselect" : "Add to a cook"}">${x.sel ? "✓" : n}</button>
           <a class="qthumb" href="${href.dish(r.d.base, r.d.angle)}" tabindex="-1" aria-hidden="true">${coverHTML(x.cover, x.b.name || r.d.base)}</a>
           <div class="qmain">
-            <div class="qline"><div class="dname">${dishHTML(r.d)}</div>${num}</div>
+            <div class="qline"><div class="dname">${pickName(r)}</div>${num}</div>
             <div class="meta">${x.meta}</div>
-            ${frozenHTML(r)}${nextHTML(r.d)}
+            ${frozenHTML(r)}${r.reheat ? "" : nextHTML(r.d)}
             ${why ? `<div class="why">${why}</div>` : ""}
           </div>
         </li>`;
@@ -452,10 +460,10 @@
     let hero = "";
     if (top) {
       const x = info(top);
-      hero = `<div class="qhero ${x.sel ? "sel" : ""}" data-pick="${esc(top.d.id)}">
+      hero = `<div class="qhero ${x.sel ? "sel" : ""}" data-pick="${esc(pickKey(top))}">
         <a class="img" href="${href.dish(top.d.base, top.d.angle)}" tabindex="-1" aria-hidden="true">${x.cover.cover ? `<img src="photos/${enc(x.cover.cover)}" alt="">` : `<span class="ph">${esc((x.b.name || "?")[0])}</span>`}</a>
         <button class="qsel" aria-label="${x.sel ? "Unselect" : "Add to a cook"}">${x.sel ? "✓" : "+"}</button>
-        <div class="over"><div><div class="kicker">Top of the board</div><div class="dname">${dishHTML(top.d)}</div><div class="meta">${x.meta}</div>${frozenHTML(top)}${nextHTML(top.d)}</div>${scoreHTML(top, x)}</div></div>`;
+        <div class="over"><div><div class="kicker">Top of the board</div><div class="dname">${pickName(top)}</div><div class="meta">${x.meta}</div>${frozenHTML(top)}${top.reheat ? "" : nextHTML(top.d)}</div>${scoreHTML(top, x)}</div></div>`;
     }
     main(`${tools}${hero}
       ${rest.length ? `<h3 class="qhead caps"><span>Also on the board</span><span>Score / interest</span></h3>` : ""}
@@ -531,7 +539,8 @@
       <textarea data-k="note" rows="2" class="full" placeholder="Day note: occasion, weather, fire…">${esc(s.note)}</textarea>
       <div class="items">${s.dishes.map((id) => { const it = (s.items || {})[id] || {}; return `<div class="item" data-item="${esc(id)}">
         <div class="iname"><div class="dname">${st.idx.dishes[id] ? dishHTML(st.idx.dishes[id], false) : esc(id)}</div>
-          <input data-ik="with" list="saucenames" value="${esc((it.with || []).join(", "))}" placeholder="With (side sauce)" aria-label="Served with"></div>
+          <input data-ik="with" list="saucenames" value="${esc((it.with || []).join(", "))}" placeholder="With (side sauce)" aria-label="Served with">
+          <label class="check"><input type="checkbox" data-ik="reheated" ${it.reheated ? "checked" : ""}> Reheated</label></div>
         <select data-ik="grade" aria-label="Grade"><option value="">Grade</option>${GRADES.map((g) => `<option ${it.grade === g ? "selected" : ""}>${g}</option>`).join("")}</select>
         <textarea data-ik="notes" rows="1" placeholder="Notes">${esc(it.notes || "")}</textarea>
         <button class="btn ghost sm" data-act="rmFromSess" data-id="${esc(id)}" title="Remove from this day" aria-label="Remove">✕</button></div>`; }).join("")}
@@ -870,7 +879,14 @@
       case "clearSel": st.selected.clear(); renderPick(); renderTray(); break;
       case "logSel": {
         st.logDate = $("#logDate").value || todayISO();
-        logDishes(st.logDate, [...st.selected]);
+        const picks = [...st.selected], isRe = (x) => x.startsWith("reheat:");
+        logDishes(st.logDate, picks.filter((x) => !isRe(x)));
+        const s = st.data.log.find((x) => x.date === st.logDate);
+        for (const x of picks.filter(isRe)) {
+          const id = (st.data.freezer || []).find((it) => "reheat:" + it.id === x)?.reheat;
+          if (!id || s.dishes.includes(id)) continue;   // cooked fresh the same day: that entry stands
+          s.dishes.push(id); (s.items[id] ||= {}).reheated = true;
+        }
         st.selected.clear(); markDirty();
         openEditor(st.data.log.find((x) => x.date === st.logDate)); break;
       }
@@ -955,6 +971,11 @@
         (st.data.freezer ||= []).push({ id, name: "", amount: "", state: "raw", date: todayISO(), for: [] });
         st.fz.editing = id; markDirty(); renderPick(); $(`[data-fz="${id}"] [data-fk="name"]`)?.focus(); break;
       }
+      case "fzReheat": {   // pick it for a cook, same as its row on the board
+        const key = "reheat:" + fzFind(a).id;
+        st.selected.has(key) ? st.selected.delete(key) : st.selected.add(key);
+        renderPick(); renderTray(); break;
+      }
       case "fzEdit": st.fz.editing = fzFind(a).id; renderPick(); break;
       case "fzDone": {
         const it = fzFind(a); st.fz.editing = null;
@@ -964,7 +985,7 @@
       case "fzUsed": {
         const it = fzFind(a);
         if ((it.name || it.amount) && !confirm(`Take ${fzLabel(it)} off the freezer list?`)) return;
-        st.data.freezer = st.data.freezer.filter((x) => x !== it); st.fz.editing = null; markDirty(); render(); break;
+        st.data.freezer = st.data.freezer.filter((x) => x !== it); st.fz.editing = null; st.selected.delete("reheat:" + it.id); markDirty(); render(); break;
       }
     }
   });
@@ -986,12 +1007,22 @@
     if (t.dataset.fk) {
       const it = fzFind(t), f = t.dataset.fk;
       if (f === "for") { const r = fzParse(t.value); it.for = r.ids; if (r.bad.length) toast("No dish called " + r.bad.join(", ")); }
+      else if (f === "reheat") {
+        const r = fzParse(t.value), id = r.ids[0];
+        if (id && st.idx.dishes[id]) it.reheat = id; else { delete it.reheat; if (t.value.trim()) toast("No dish called " + t.value.trim()); }
+      }
       else it[f] = t.value.trim();
+      if (f === "state") { markDirty(); renderPick(); return; }
       markDirty(); return;
     }
     if (t.dataset.ik) {
       const s = st.data.log.find((x) => x.id === t.closest("[data-sess]").dataset.sess), id = t.closest("[data-item]").dataset.item;
       s.items ||= {}; const it = (s.items[id] ||= {});
+      if (t.dataset.ik === "reheated") {
+        if (t.checked) it.reheated = true; else delete it.reheated;
+        if (!Object.keys(it).length) delete s.items[id];
+        markDirty(); renderJournal(); return;
+      }
       const v = t.dataset.ik === "with" ? [...new Set(t.value.split(",").map((x) => x.trim()).filter(Boolean))] : t.value;
       if (v.length) it[t.dataset.ik] = v; else delete it[t.dataset.ik];
       if (!Object.keys(it).length) delete s.items[id];
