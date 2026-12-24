@@ -226,6 +226,20 @@
   .next { font-size: 12.5px; color: var(--ink2); margin-top: 5px; }
   .next::before { content: "↻ "; color: var(--ember); }
   .qhero .next { color: #e6dfd3; }
+  .frozen { font-size: 12.5px; color: #9cc4dc; margin-top: 5px; }
+  .freezer .fzhint { font: 12.5px/1.2 var(--sans); text-transform: none; letter-spacing: 0; }
+  .fzlist { list-style: none; margin: 8px 0 12px; padding: 0; }
+  .fzlist li { display: flex; gap: 8px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .fzlist li > div:first-child { flex: 1; min-width: 0; }
+  .fzlist b { font-weight: 600; font-size: 14.5px; }
+  .fzlist .old { color: var(--ember); }
+  .fzlist li.fzform { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .fzform .field { flex-direction: column; align-items: stretch; gap: 4px; min-width: 0; }
+  .fzform input, .fzform select { width: 100%; min-width: 0; }
+  .fzform .wide, .fzform .fzbtns { grid-column: 1 / -1; }
+  .fzbtns { display: flex; justify-content: flex-end; gap: 8px; }
+  .fzcheck { margin-top: 16px; }
+  .fzcheck .field input { width: 90px; }
   .ideas { margin-top: 22px; color: var(--ink2); font-size: 13.5px; }
   .ideas .caps { color: var(--muted); margin-right: 8px; }
   .tune .nexttime { flex: 1 1 100%; margin: 0; flex-direction: column; align-items: stretch; gap: 0; }

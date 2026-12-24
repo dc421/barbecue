@@ -4643,5 +4643,103 @@
     ]
    }
   }
+ ],
+ "freezer": [
+  {
+   "id": "f-chopped-pork",
+   "name": "chopped pork",
+   "amount": "1 lb",
+   "state": "cooked",
+   "date": "2026-05-23",
+   "for": [
+    "pork-chili-verde",
+    "pork-hash-and-rice",
+    "pork-and-grits",
+    "tacos",
+    "enchiladas",
+    "texas-twinkies",
+    "brunswick-stew",
+    "burgoo"
+   ]
+  },
+  {
+   "id": "f-texas-links",
+   "name": "Texas links",
+   "amount": "3.5",
+   "state": "cooked",
+   "date": "2026-10-18",
+   "for": []
+  },
+  {
+   "id": "f-garam-masala-links",
+   "name": "garam masala links",
+   "amount": "3",
+   "state": "cooked",
+   "date": "2026-10-18",
+   "for": []
+  },
+  {
+   "id": "f-beef-rib",
+   "name": "beef rib",
+   "amount": "4.5 lb",
+   "state": "raw",
+   "date": "2026-09-16",
+   "for": [
+    "beef-ribs"
+   ]
+  },
+  {
+   "id": "f-picanha",
+   "name": "picanha",
+   "amount": "",
+   "state": "raw",
+   "date": "",
+   "for": [
+    "steak--picanha"
+   ]
+  },
+  {
+   "id": "f-flat-iron",
+   "name": "flat iron",
+   "amount": "",
+   "state": "raw",
+   "date": "",
+   "for": [
+    "flat-iron"
+   ]
+  },
+  {
+   "id": "f-brisket-trim-may",
+   "name": "brisket trim (75/25)",
+   "amount": "1.5 lb",
+   "state": "raw",
+   "date": "2026-05-23",
+   "for": [
+    "sausage",
+    "burgers"
+   ]
+  },
+  {
+   "id": "f-beef-rib-trim",
+   "name": "beef rib trim (10/90)",
+   "amount": "2 lb",
+   "state": "raw",
+   "date": "2026-07-04",
+   "for": [
+    "sausage",
+    "burgers"
+   ]
+  },
+  {
+   "id": "f-brisket-trim-nov",
+   "name": "brisket trim",
+   "amount": "? lb",
+   "state": "raw",
+   "date": "2026-11-19",
+   "for": [
+    "sausage",
+    "burgers"
+   ]
+  }
  ]
 }

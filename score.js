@@ -22,6 +22,20 @@
     return out;
   }
 
+  // Freezer: each item lists what it can become in `for`, as base ids (any style) or dish ids (that style).
+  // It multiplies those dishes' scores by 1.25 when it goes in, rising to 1.75 at 180 days. An undated
+  // item stays at 1.25. Several items don't stack: the strongest counts.
+  const FREEZER = { min: 0.25, max: 0.75, days: 180 };
+  const uses = (it, d) => (it.for || []).some((x) => x === d.id || x === d.base);
+  function freezerFor(d, data, asOf) {
+    const T = toDay(asOf);
+    const items = (data.freezer || []).filter((it) => uses(it, d)).map((it) => {
+      const age = it.date ? Math.max(0, T - toDay(it.date)) : null;
+      return { it, age, boost: 1 + FREEZER.min + (FREEZER.max - FREEZER.min) * Math.min((age || 0) / FREEZER.days, 1) };
+    }).sort((a, b) => b.boost - a.boost);
+    return { items, boost: items.length ? items[0].boost : 1 };
+  }
+
   // Score one dish as of date `asOf` (YYYY-MM-DD).
   // Each past cook session takes ONE hit: the strongest similarity among the dishes cooked that day,
   //   hit = weight[dim] * exp(-daysAgo / tau[dim]).
@@ -67,7 +81,8 @@
       }
     }
     reasons.sort((a, b) => b.hit - a.hit);
-    return { score: interest * mult, interest, mult, lastAgo: last, reasons };
+    const frozen = freezerFor(d, data, asOf);
+    return { score: interest * mult * frozen.boost, boost: frozen.boost, frozen: frozen.items, interest, mult, lastAgo: last, reasons };
   }
 
   function index(data) {
@@ -78,7 +93,7 @@
     return idx;
   }
 
-  const api = { scoreDish, index, matches, toDay };
+  const api = { scoreDish, freezerFor, uses, index, matches, toDay };
   if (typeof module !== "undefined") module.exports = api;
   else root.BBQScore = api;
 })(this);

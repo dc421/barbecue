@@ -13,6 +13,8 @@ A small static site that ranks what to cook next.
 
 Each cook day applies **one** hit: the strongest match among what you made that day, `weight × e^(−days/τ)`. Hits from different days multiply. With only the exact-dish row turned on, this is the same formula the old sheet used: `interest × (1 − e^(−days/65))`. By default, leftovers don't give or take "same protein" hits (there's a toggle in Settings).
 
+**Freezer.** Anything on the freezer list multiplies the score of the dishes it's good for: ×1.25 when it goes in, rising to ×1.75 at 180 days. Undated items stay at ×1.25, and several items don't stack (the strongest counts).
+
 ## Files
 
 - `index.html`: the page
@@ -39,12 +41,14 @@ The token stays in that browser's local storage. Since it's scoped to this singl
 - **angle**: a flavor direction (Memphis rub, Alabama white…).
 - **dish**: a base plus an optional angle. Its interest is blank by default, which means it uses the base's score.
 - **log**: cook days. Each has a date, a list of dish ids, a day `note`, `items` (per dish: `grade` such as "A-", and `notes`), `photos` (file names in `photos/`, with 480px copies in `photos/thumb/`), and `photoTags` (`{photo: [dish ids it shows]}`; an untagged photo counts for every dish that day).
+- **freezer**: what's on hand. Each item has `name`, `amount`, `state` (raw or cooked), `date` and `for`: base ids (every style) or dish ids (that style) it can become. Cooked with an empty `for` means heat and eat: listed, but it raises nothing.
 
 ## Pages
 
 Every page has its own link (`#/...`), so the browser back button and bookmarks work.
 
 - **Up next** (`#/`): the ranked queue. Tap a dish name or photo to open its page. Tap the number to select dishes, then **Log cook** opens that day in the Journal for grades and notes.
+- **Freezer** (on Up next): add, edit or use up items. Logging a cook that matches one asks how much is left.
 - **Journal** (`#/journal`): one card per cook day with photos, the day note, and each dish's grade and notes. Searchable and filterable by type. **+ Log a cook** starts today's card. **Edit** on any card turns it into a form: date, note, grades and notes, and an "Add a dish" box (pick an existing dish, or type a new one like "Pork ribs Memphis"). `#/journal?day=2025-03-07` shows a single day.
 - **By dish** (`#/journal?by=dish`): a photo grid of every base, most-cooked first.
 - **Dish page** (`#/dish/chicken`, `#/dish/chicken?angle=indian`): stats (cooks, average and best grade, last made, queue score), interest (0 keeps it off Up next), a chip per angle, and a timeline of every cook. `#/angle/indian` does the same for one angle across dishes.

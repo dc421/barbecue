@@ -43,6 +43,7 @@
     f: { asOf: todayISO(), type: "All", maxHours: "", hideOvernight: false, q: "" },
     logDate: todayISO(),
     j: { q: "", type: "All" },
+    fz: { open: false, editing: null },   // Freezer list on Up next
     editing: null,   // id of the cook day open for editing in the Journal
   };
   const cfg = () => {
@@ -131,7 +132,7 @@
   // Dishes, bases and angles merge field by field, cook days whole. Where both changed the same thing,
   // or the edit was to something since removed, the newer copy wins and it counts as a clash.
   function rebase(orig, mine, theirs) {
-    const out = clone(theirs), js = JSON.stringify, n = { moved: 0, clash: 0 }, LISTS = ["bases", "dishes", "angles", "log"];
+    const out = clone(theirs), js = JSON.stringify, n = { moved: 0, clash: 0 }, LISTS = ["bases", "dishes", "angles", "log", "freezer"];
     const take = (o, m, t, set) => {
       if (js(m) === js(o) || js(t) === js(m)) return;
       if (js(t) === js(o)) { set(clone(m)); n.moved++; } else n.clash++;
@@ -308,7 +309,7 @@
   }
   const NAV_OF = { dish: "journal", angle: "journal" };
 
-  document.addEventListener("toggle", (e) => { if (e.target.matches?.("[data-filters]")) st.filtersOpen = e.target.open; }, true);
+  document.addEventListener("toggle", (e) => { if (e.target.matches?.("[data-filters]")) st.filtersOpen = e.target.open; if (e.target.matches?.("[data-freezer]")) st.fz.open = e.target.open; }, true);
   // ---------- render ----------
   function renderStatus() {
     const c = cfg(), el = $("#status");
@@ -328,6 +329,51 @@
   const main = (html) => { $("#main").innerHTML = html; };
   const pagehead = (title, sub, extra = "") => `<header class="pagehead"><div><h2>${title}</h2>${sub ? `<p>${sub}</p>` : ""}</div>${extra}</header>`;
   const chips = (list, cur, attr) => `<div class="chips">${list.map((t) => `<button class="chip ${cur === t ? "on" : ""}" ${attr}="${t}">${t}</button>`).join("")}</div>`;
+
+  // ---------- freezer ----------
+  // data.freezer = [{id, name, amount, state: raw|cooked, date, for: [base or dish ids it can become]}]
+  const fzAge = (it) => it.date ? Math.max(0, S.toDay(todayISO()) - S.toDay(it.date)) : null;
+  const fzLabel = (it) => [it.amount, it.name].filter(Boolean).join(" ") || "Unnamed";
+  const fzWhen = (n) => n == null ? "no date" : ago(n).replace(" ago", "");
+  const frozenHTML = (r) => r.frozen.length ? `<div class="frozen">In freezer: ${r.frozen.map((x) => `${esc(fzLabel(x.it))} (${fzWhen(x.age)})`).join(", ")}</div>` : "";
+  const fzTarget = (id) => st.idx.bases[id] ? baseName(id) : st.idx.dishes[id] ? dishName(st.idx.dishes[id]) : id;
+  const fzFind = (el) => (st.data.freezer || []).find((x) => x.id === el.closest("[data-fz]").dataset.fz);
+  // Dish names, comma separated. A bare name ("Sausage") means every style of it.
+  function fzParse(text) {
+    const ids = [], bad = [];
+    for (const n of text.split(",").map((x) => x.trim()).filter(Boolean)) {
+      const b = st.data.bases.find((x) => slug(x.name) === slug(n)), d = !b && st.data.dishes.find((x) => slug(dishName(x)) === slug(n));
+      if (b || d) ids.push((b || d).id); else bad.push(n);
+    }
+    return { ids: [...new Set(ids)], bad };
+  }
+  function freezerHTML() {
+    const items = [...(st.data.freezer || [])].sort((a, b) => (fzAge(b) ?? -1) - (fzAge(a) ?? -1));
+    const row = (it) => {
+      const id = esc(it.id), heat = it.state === "cooked" && !(it.for || []).length;
+      if (st.fz.editing === it.id) return `<li class="fzform" data-fz="${id}">
+          <label class="field">What <input data-fk="name" value="${esc(it.name)}" placeholder="Pork ribs"></label>
+          <label class="field">Amount <input data-fk="amount" value="${esc(it.amount)}" placeholder="2 racks"></label>
+          <label class="field">State <select data-fk="state">${["raw", "cooked"].map((x) => `<option ${it.state === x ? "selected" : ""}>${x}</option>`).join("")}</select></label>
+          <label class="field">Since <input type="date" data-fk="date" value="${esc(it.date)}"></label>
+          <label class="field wide">Good for <input data-fk="for" value="${esc((it.for || []).map(fzTarget).join(", "))}" placeholder="Dishes, comma separated: Sausage, Steak · Picanha"></label>
+          <div class="fzbtns"><button class="btn ghost sm" data-act="fzUsed">Remove</button><button class="btn primary sm" data-act="fzDone">Done</button></div></li>`;
+      return `<li data-fz="${id}"><div><b>${esc(fzLabel(it))}</b>
+          <div class="meta"><span class="${fzAge(it) >= 180 ? "old" : ""}">${fzWhen(fzAge(it))}</span><span>${esc(it.state)}</span>${heat ? `<span class="old">heat &amp; eat</span>` : `<span>${(it.for || []).length ? "for " + esc(it.for.map(fzTarget).join(", ")) : "no dishes set"}</span>`}</div></div>
+          <button class="btn ghost sm" data-act="fzEdit">Edit</button><button class="btn sm" data-act="fzUsed">Used up</button></li>`;
+    };
+    const oldest = items.find((it) => it.date);
+    return `<details class="filters freezer" data-freezer ${st.fz.open ? "open" : ""}><summary>Freezer <b>${items.length}</b>${oldest ? `<span class="fzhint">oldest: ${esc(oldest.name)}, ${fzWhen(fzAge(oldest))}</span>` : ""}</summary>
+        <ul class="fzlist">${items.map(row).join("")}</ul>
+        <button class="btn sm" data-act="fzAdd">+ Add to freezer</button></details>`;
+  }
+  // On a recent cook day's form: freezer items that could have gone into what was cooked.
+  function fzCheckHTML(s) {
+    if (S.toDay(todayISO()) - S.toDay(s.date) > 14) return "";
+    const hits = (st.data.freezer || []).filter((it) => (!it.date || it.date <= s.date) && s.dishes.some((id) => st.idx.dishes[id] && S.uses(it, st.idx.dishes[id])));
+    return hits.length ? `<div class="fzcheck"><span class="caps">Used any of this from the freezer?</span><ul class="fzlist">${hits.map((it) => `<li data-fz="${esc(it.id)}"><div><b>${esc(it.name)}</b><div class="meta">${fzWhen(fzAge(it))}</div></div>
+        <label class="field">Left <input data-fk="amount" value="${esc(it.amount)}" aria-label="Amount left"></label><button class="btn sm" data-act="fzUsed">Used up</button></li>`).join("")}</ul></div>` : "";
+  }
 
   // Up next
   // Interest 0 takes a dish off the board; `all` keeps it (the By interest list).
@@ -363,7 +409,7 @@
     const nextHTML = (d) => nextOf(d) ? `<div class="next">Next time: ${esc(nextOf(d))}</div>` : "";
     const fmtI = (v) => String(v ?? "–");
     // Score (interest after recency) over interest; a dim interest is the base's default.
-    const scoreHTML = (r, x) => `<span class="qscore" title="Score ${r.score.toFixed(2)}: interest ${r.interest} × ${Math.round(r.mult * 100)}% fresh">
+    const scoreHTML = (r, x) => `<span class="qscore" title="Score ${r.score.toFixed(2)}: interest ${r.interest} × ${Math.round(r.mult * 100)}% fresh${r.boost > 1 ? ` × ${r.boost.toFixed(2)} freezer` : ""}">
       <span class="qnum">${r.score.toFixed(1)}</span><span class="qof ${r.d.interest != null ? "" : "inh"}" title="${r.d.interest != null ? "Interest" : `Interest (${esc(x.b.name)}'s default)`}">/ ${fmtI(r.interest)}</span></span>`;
     const row = (r, n, showWhy) => {
       const x = info(r), own = r.d.interest != null;
@@ -376,7 +422,7 @@
           <div class="qmain">
             <div class="qline"><div class="dname">${dishHTML(r.d)}</div>${num}</div>
             <div class="meta">${x.meta}</div>
-            ${nextHTML(r.d)}
+            ${frozenHTML(r)}${nextHTML(r.d)}
             ${why ? `<div class="why">${why}</div>` : ""}
           </div>
         </li>`;
@@ -390,7 +436,7 @@
           <label class="field">Cooking on <input type="date" data-f="asOf" value="${f.asOf}"></label>
           <label class="field">Max hrs <input type="number" min="0" step="0.5" data-f="maxHours" value="${f.maxHours}" class="num"></label>
           <label class="check"><input type="checkbox" data-f="hideOvernight" ${f.hideOvernight ? "checked" : ""}> No overnight</label>
-        </div></details>`;
+        </div></details>${freezerHTML()}`;
     const ideas = st.data.ideas ? `<p class="ideas"><span class="caps">Other ideas</span> ${esc(st.data.ideas)}</p>` : "";
 
     if (byInterest) {
@@ -409,7 +455,7 @@
       hero = `<div class="qhero ${x.sel ? "sel" : ""}" data-pick="${esc(top.d.id)}">
         <a class="img" href="${href.dish(top.d.base, top.d.angle)}" tabindex="-1" aria-hidden="true">${x.cover.cover ? `<img src="photos/${enc(x.cover.cover)}" alt="">` : `<span class="ph">${esc((x.b.name || "?")[0])}</span>`}</a>
         <button class="qsel" aria-label="${x.sel ? "Unselect" : "Add to a cook"}">${x.sel ? "✓" : "+"}</button>
-        <div class="over"><div><div class="kicker">Top of the board</div><div class="dname">${dishHTML(top.d)}</div><div class="meta">${x.meta}</div>${nextHTML(top.d)}</div>${scoreHTML(top, x)}</div></div>`;
+        <div class="over"><div><div class="kicker">Top of the board</div><div class="dname">${dishHTML(top.d)}</div><div class="meta">${x.meta}</div>${frozenHTML(top)}${nextHTML(top.d)}</div>${scoreHTML(top, x)}</div></div>`;
     }
     main(`${tools}${hero}
       ${rest.length ? `<h3 class="qhead caps"><span>Also on the board</span><span>Score / interest</span></h3>` : ""}
@@ -492,6 +538,7 @@
         <div class="adddish"><input list="dishnames" data-add-dish placeholder="+ Add a dish: pick one, or type a new one like “Pork ribs Memphis”" class="grow">
           <datalist id="dishnames">${names.map((n) => `<option value="${esc(n)}">`).join("")}</datalist>
           <datalist id="saucenames">${sauces.map((n) => `<option value="${esc(n)}">`).join("")}</datalist></div></div>
+      ${fzCheckHTML(s)}
     </article>`;
   }
 
@@ -562,7 +609,7 @@
             ${stat("Average", sm.avg ? gradeHTML(sm.avg) : "–")}
             ${stat("Best", sm.best ? gradeHTML(sm.best) : "–")}
             ${stat("Last made", sm.last ? fmt(sm.last, { month: "short", day: "numeric", year: "numeric" }) : "never")}
-            ${qs ? stat("Queue score", `${qs.score.toFixed(1)}<small> · ${Math.round(qs.mult * 100)}% fresh</small>`) : ""}
+            ${qs ? stat("Queue score", `${qs.score.toFixed(1)}<small> · ${Math.round(qs.mult * 100)}% fresh${qs.boost > 1 ? ` × ${qs.boost.toFixed(2)} freezer` : ""}</small>`) : ""}
           </dl>
           ${isDish && subject.notes ? `<p class="bnotes">${esc(subject.notes)}</p>` : ""}
           ${tune}
@@ -753,7 +800,7 @@
   // as stale), as changes against the copy on GitHub, to paste to Claude. Never sq.cfg (the token).
   function diffData(a, b) {
     const ch = [], js = JSON.stringify;
-    for (const kind of ["bases", "dishes", "angles"]) {
+    for (const kind of ["bases", "dishes", "angles", "freezer"]) {
       const A = Object.fromEntries((a[kind] || []).map((x) => [x.id, x])), B = new Set((b[kind] || []).map((x) => x.id));
       for (const x of b[kind] || []) {
         const y = A[x.id];
@@ -903,6 +950,22 @@
       }
       case "discard": ls.del("sq.draft"); st.dirty = false; init(); break;
       case "phoneCopy": phoneCopy(); break;
+      case "fzAdd": {
+        const id = "f-" + Date.now().toString(36);
+        (st.data.freezer ||= []).push({ id, name: "", amount: "", state: "raw", date: todayISO(), for: [] });
+        st.fz.editing = id; markDirty(); renderPick(); $(`[data-fz="${id}"] [data-fk="name"]`)?.focus(); break;
+      }
+      case "fzEdit": st.fz.editing = fzFind(a).id; renderPick(); break;
+      case "fzDone": {
+        const it = fzFind(a); st.fz.editing = null;
+        if (!it.name && !it.amount) { st.data.freezer = st.data.freezer.filter((x) => x !== it); markDirty(); }
+        renderPick(); break;
+      }
+      case "fzUsed": {
+        const it = fzFind(a);
+        if ((it.name || it.amount) && !confirm(`Take ${fzLabel(it)} off the freezer list?`)) return;
+        st.data.freezer = st.data.freezer.filter((x) => x !== it); st.fz.editing = null; markDirty(); render(); break;
+      }
     }
   });
 
@@ -919,6 +982,12 @@
       try { st.data = JSON.parse(await t.files[0].text()); markDirty(); toast("Loaded"); render(); }
       catch { toast("That file isn't valid JSON"); }
       return;
+    }
+    if (t.dataset.fk) {
+      const it = fzFind(t), f = t.dataset.fk;
+      if (f === "for") { const r = fzParse(t.value); it.for = r.ids; if (r.bad.length) toast("No dish called " + r.bad.join(", ")); }
+      else it[f] = t.value.trim();
+      markDirty(); return;
     }
     if (t.dataset.ik) {
       const s = st.data.log.find((x) => x.id === t.closest("[data-sess]").dataset.sess), id = t.closest("[data-item]").dataset.item;
