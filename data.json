@@ -2036,7 +2036,7 @@
    "angle": null,
    "interest": 7.5,
    "notes": "",
-   "next": "Beef & turkey"
+   "next": "Beef & turkey · with Meat sauce"
   },
   {
    "id": "burgers",
@@ -2412,7 +2412,8 @@
    "base": "sausage",
    "angle": "italian",
    "interest": 3,
-   "notes": ""
+   "notes": "",
+   "next": "with Meat sauce"
   },
   {
    "id": "sausage--boudin",
