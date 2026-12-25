@@ -26,7 +26,10 @@
   // It multiplies those dishes' scores by 1.25 when it goes in, rising to 1.75 at 180 days. An undated
   // item stays at 1.25. Several items don't stack: the strongest counts.
   const FREEZER = { min: 0.25, max: 0.75, days: 180 };
-  const uses = (it, d) => (it.for || []).some((x) => x === d.id || x === d.base);
+  // A cooked item can also be the finished dish itself (`reheat` = its dish id). Reheating is just another
+  // way to make that dish, so it raises the dish like any other item.
+  const reheats = (it, d) => it.state === "cooked" && it.reheat === d.id;
+  const uses = (it, d) => reheats(it, d) || (it.for || []).some((x) => x === d.id || x === d.base);
   function aged(it, T) {
     const age = it.date ? Math.max(0, T - toDay(it.date)) : null;
     return { it, age, boost: 1 + FREEZER.min + (FREEZER.max - FREEZER.min) * Math.min((age || 0) / FREEZER.days, 1) };
@@ -86,15 +89,6 @@
     return { score: interest * mult * frozen.boost, boost: frozen.boost, frozen: frozen.items, interest, mult, lastAgo: last, reasons };
   }
 
-  // Eating a cooked freezer item as it is (`reheat` = the dish it is): that dish's interest and freshness,
-  // with this item's own boost. Null if it isn't set to a known dish.
-  function scoreReheat(it, data, asOf, idx) {
-    const d = it.state === "cooked" && idx.dishes[it.reheat];
-    if (!d) return null;
-    const r = scoreDish(d, data, asOf, idx), f = aged(it, toDay(asOf));
-    return { ...r, d, reheat: it, score: r.interest * r.mult * f.boost, boost: f.boost, frozen: [f] };
-  }
-
   function index(data) {
     const idx = { bases: {}, dishes: {}, angles: {} };
     data.bases.forEach((b) => (idx.bases[b.id] = b));
@@ -103,7 +97,7 @@
     return idx;
   }
 
-  const api = { scoreDish, scoreReheat, freezerFor, uses, index, matches, toDay };
+  const api = { scoreDish, freezerFor, uses, reheats, index, matches, toDay };
   if (typeof module !== "undefined") module.exports = api;
   else root.BBQScore = api;
 })(this);
