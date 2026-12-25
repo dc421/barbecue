@@ -89,6 +89,22 @@
     return { score: interest * mult * frozen.boost, boost: frozen.boost, frozen: frozen.items, interest, mult, lastAgo: last, reasons };
   }
 
+  // Work level (for filtering, never part of the score): hands-on work, set per base 1-5 as `work`, plus
+  // running the smoker, which grows with the cook and is paid once however many things are on it.
+  // Something you can reheat is 1 and needs no smoker.
+  const smokerWork = (b) => !b.smoker ? 0 : b.overnight || b.hours > 8 ? 6 : b.hours == null ? 3 : b.hours > 4 ? 4 : b.hours > 1 ? 3 : 1;
+  function partsOf(d, data, idx) {
+    if ((data.freezer || []).some((it) => reheats(it, d))) return { hands: 1, smoker: 0 };
+    const b = idx.bases[d.base] || {};
+    return { hands: b.work ?? null, smoker: smokerWork(b) };
+  }
+  // `others`: dishes already picked for the same cook, whose fire this one shares. `going`: the smoker's on anyway.
+  function workOf(d, data, idx, others = [], going = false) {
+    const p = partsOf(d, data, idx), fire = Math.max(0, ...others.filter((o) => o.id !== d.id).map((o) => partsOf(o, data, idx).smoker));
+    const smoker = going ? 0 : Math.max(0, p.smoker - fire);
+    return { ...p, total: p.hands == null ? null : p.hands + smoker };
+  }
+
   function index(data) {
     const idx = { bases: {}, dishes: {}, angles: {} };
     data.bases.forEach((b) => (idx.bases[b.id] = b));
@@ -97,7 +113,7 @@
     return idx;
   }
 
-  const api = { scoreDish, freezerFor, uses, reheats, index, matches, toDay };
+  const api = { scoreDish, workOf, freezerFor, uses, reheats, index, matches, toDay };
   if (typeof module !== "undefined") module.exports = api;
   else root.BBQScore = api;
 })(this);

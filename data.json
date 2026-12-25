@@ -40,7 +40,8 @@
    "prepDays": null,
    "smoker": true,
    "leftoversOf": "",
-   "notes": ""
+   "notes": "",
+   "work": 1
   },
   {
    "id": "flat-iron",
@@ -56,7 +57,8 @@
    "prepDays": null,
    "smoker": true,
    "leftoversOf": "",
-   "notes": ""
+   "notes": "",
+   "work": 1
   },
   {
    "id": "bacon-ribs",
@@ -72,7 +74,8 @@
    "prepDays": 10,
    "smoker": true,
    "leftoversOf": "",
-   "notes": ""
+   "notes": "",
+   "work": 3
   },
   {
    "id": "burnt-ends",
@@ -88,7 +91,8 @@
    "prepDays": null,
    "smoker": true,
    "leftoversOf": "brisket",
-   "notes": ""
+   "notes": "",
+   "work": 3
   },
   {
    "id": "chicken",
@@ -104,7 +108,8 @@
    "prepDays": null,
    "smoker": true,
    "leftoversOf": "",
-   "notes": ""
+   "notes": "",
+   "work": 2
   },
   {
    "id": "pork-steak",
@@ -120,7 +125,8 @@
    "prepDays": null,
    "smoker": true,
    "leftoversOf": "",
-   "notes": ""
+   "notes": "",
+   "work": 1
   },
   {
    "id": "pork-belly",
@@ -137,7 +143,8 @@
    "smoker": true,
    "leftoversOf": "",
    "notes": "crispy skin",
-   "family": "belly"
+   "family": "belly",
+   "work": 3
   },
   {
    "id": "cevapi",
@@ -153,7 +160,8 @@
    "prepDays": null,
    "smoker": true,
    "leftoversOf": "",
-   "notes": ""
+   "notes": "",
+   "work": 3
   },
   {
    "id": "texas-red-chili",
@@ -169,7 +177,8 @@
    "prepDays": null,
    "smoker": false,
    "leftoversOf": "",
-   "notes": ""
+   "notes": "",
+   "work": 3
   },
   {
    "id": "rack-of-lamb",
@@ -185,7 +194,8 @@
    "prepDays": null,
    "smoker": true,
    "leftoversOf": "",
-   "notes": ""
+   "notes": "",
+   "work": 2
   },
   {
    "id": "lamb-shoulder",
@@ -201,7 +211,8 @@
    "prepDays": null,
    "smoker": true,
    "leftoversOf": "",
-   "notes": ""
+   "notes": "",
+   "work": 2
   },
   {
    "id": "chorizo",
@@ -217,7 +228,8 @@
    "prepDays": null,
    "smoker": false,
    "leftoversOf": "",
-   "notes": ""
+   "notes": "",
+   "work": 3
   },
   {
    "id": "ranch-baked-beans",
@@ -231,7 +243,8 @@
    "prepDays": null,
    "smoker": true,
    "leftoversOf": "",
-   "notes": ""
+   "notes": "",
+   "work": 2
   },
   {
    "id": "brisket-milanesa",
@@ -247,7 +260,8 @@
    "prepDays": null,
    "smoker": false,
    "leftoversOf": "brisket",
-   "notes": ""
+   "notes": "",
+   "work": 3
   },
   {
    "id": "pork-chili-verde",
@@ -263,7 +277,8 @@
    "prepDays": null,
    "smoker": false,
    "leftoversOf": "pork",
-   "notes": ""
+   "notes": "",
+   "work": 3
   },
   {
    "id": "hush-puppies",
@@ -277,7 +292,8 @@
    "prepDays": null,
    "smoker": false,
    "leftoversOf": "",
-   "notes": ""
+   "notes": "",
+   "work": 3
   },
   {
    "id": "sandwich",
@@ -293,7 +309,8 @@
    "prepDays": null,
    "smoker": false,
    "leftoversOf": "beef",
-   "notes": ""
+   "notes": "",
+   "work": 1
   },
   {
    "id": "chicken-sausage",
@@ -309,7 +326,8 @@
    "prepDays": null,
    "smoker": true,
    "leftoversOf": "",
-   "notes": ""
+   "notes": "",
+   "work": 5
   },
   {
    "id": "porchetta",
@@ -325,7 +343,8 @@
    "prepDays": null,
    "smoker": true,
    "leftoversOf": "",
-   "notes": ""
+   "notes": "",
+   "work": 4
   },
   {
    "id": "peanut-butter-pie",
@@ -339,7 +358,8 @@
    "prepDays": null,
    "smoker": false,
    "leftoversOf": "",
-   "notes": ""
+   "notes": "",
+   "work": 2
   },
   {
    "id": "duck-breast",
@@ -355,7 +375,8 @@
    "prepDays": null,
    "smoker": true,
    "leftoversOf": "",
-   "notes": ""
+   "notes": "",
+   "work": 2
   },
   {
    "id": "collard-greens",
@@ -369,7 +390,8 @@
    "prepDays": null,
    "smoker": false,
    "leftoversOf": "",
-   "notes": ""
+   "notes": "",
+   "work": 2
   },
   {
    "id": "mac-and-cheese",
@@ -383,7 +405,8 @@
    "prepDays": null,
    "smoker": false,
    "leftoversOf": "",
-   "notes": ""
+   "notes": "",
+   "work": 2
   },
   {
    "id": "salmon",
@@ -399,7 +422,8 @@
    "prepDays": null,
    "smoker": true,
    "leftoversOf": "",
-   "notes": "cold smoked"
+   "notes": "cold smoked",
+   "work": 2
   },
   {
    "id": "pork-hash-and-rice",
@@ -415,7 +439,8 @@
    "prepDays": null,
    "smoker": false,
    "leftoversOf": "pork",
-   "notes": ""
+   "notes": "",
+   "work": 2
   },
   {
    "id": "pork-and-grits",
@@ -431,7 +456,8 @@
    "prepDays": null,
    "smoker": false,
    "leftoversOf": "pork, sausage",
-   "notes": ""
+   "notes": "",
+   "work": 2
   },
   {
    "id": "croissant",
@@ -447,7 +473,8 @@
    "prepDays": null,
    "smoker": false,
    "leftoversOf": "brisket",
-   "notes": ""
+   "notes": "",
+   "work": 2
   },
   {
    "id": "pastrami",
@@ -463,7 +490,8 @@
    "prepDays": 14,
    "smoker": true,
    "leftoversOf": "",
-   "notes": ""
+   "notes": "",
+   "work": 4
   },
   {
    "id": "pulled-venison",
@@ -479,7 +507,8 @@
    "prepDays": null,
    "smoker": true,
    "leftoversOf": "",
-   "notes": ""
+   "notes": "",
+   "work": 2
   },
   {
    "id": "pork-loin",
@@ -495,7 +524,8 @@
    "prepDays": null,
    "smoker": true,
    "leftoversOf": "",
-   "notes": ""
+   "notes": "",
+   "work": 1
   },
   {
    "id": "lobster",
@@ -511,7 +541,8 @@
    "prepDays": null,
    "smoker": true,
    "leftoversOf": "",
-   "notes": ""
+   "notes": "",
+   "work": 2
   },
   {
    "id": "banana-pudding",
@@ -525,7 +556,8 @@
    "prepDays": null,
    "smoker": false,
    "leftoversOf": "",
-   "notes": ""
+   "notes": "",
+   "work": 2
   },
   {
    "id": "breakfast-sausage",
@@ -541,7 +573,8 @@
    "prepDays": null,
    "smoker": true,
    "leftoversOf": "",
-   "notes": ""
+   "notes": "",
+   "work": 3
   },
   {
    "id": "swordfish",
@@ -557,7 +590,8 @@
    "prepDays": null,
    "smoker": true,
    "leftoversOf": "",
-   "notes": ""
+   "notes": "",
+   "work": 1
   },
   {
    "id": "loukaniko",
@@ -573,7 +607,8 @@
    "prepDays": 1,
    "smoker": true,
    "leftoversOf": "",
-   "notes": ""
+   "notes": "",
+   "work": 5
   },
   {
    "id": "smoked-cobbler",
@@ -587,7 +622,8 @@
    "prepDays": null,
    "smoker": true,
    "leftoversOf": "",
-   "notes": ""
+   "notes": "",
+   "work": 2
   },
   {
    "id": "cheesecake",
@@ -601,7 +637,8 @@
    "prepDays": null,
    "smoker": false,
    "leftoversOf": "",
-   "notes": "raspberry, cheddar"
+   "notes": "raspberry, cheddar",
+   "work": 4
   },
   {
    "id": "bologna",
@@ -617,7 +654,8 @@
    "prepDays": null,
    "smoker": true,
    "leftoversOf": "",
-   "notes": ""
+   "notes": "",
+   "work": 5
   },
   {
    "id": "fried-pickles",
@@ -631,7 +669,8 @@
    "prepDays": null,
    "smoker": false,
    "leftoversOf": "",
-   "notes": ""
+   "notes": "",
+   "work": 3
   },
   {
    "id": "fried-green-tomatoes",
@@ -645,7 +684,8 @@
    "prepDays": null,
    "smoker": false,
    "leftoversOf": "",
-   "notes": ""
+   "notes": "",
+   "work": 3
   },
   {
    "id": "corn-ribs",
@@ -659,7 +699,8 @@
    "prepDays": null,
    "smoker": true,
    "leftoversOf": "",
-   "notes": ""
+   "notes": "",
+   "work": 2
   },
   {
    "id": "runzas",
@@ -675,7 +716,8 @@
    "prepDays": null,
    "smoker": false,
    "leftoversOf": "beef",
-   "notes": ""
+   "notes": "",
+   "work": 4
   },
   {
    "id": "chile-rellenos",
@@ -689,7 +731,8 @@
    "prepDays": null,
    "smoker": false,
    "leftoversOf": "",
-   "notes": ""
+   "notes": "",
+   "work": 4
   },
   {
    "id": "green-spaghetti",
@@ -703,7 +746,8 @@
    "prepDays": null,
    "smoker": false,
    "leftoversOf": "",
-   "notes": ""
+   "notes": "",
+   "work": 2
   },
   {
    "id": "texas-twinkies",
@@ -720,7 +764,8 @@
    "prepDays": null,
    "smoker": true,
    "leftoversOf": "beef, pork",
-   "notes": ""
+   "notes": "",
+   "work": 4
   },
   {
    "id": "key-lime-pie",
@@ -734,7 +779,8 @@
    "prepDays": null,
    "smoker": false,
    "leftoversOf": "",
-   "notes": ""
+   "notes": "",
+   "work": 2
   },
   {
    "id": "cole-slaw",
@@ -748,7 +794,8 @@
    "prepDays": null,
    "smoker": false,
    "leftoversOf": "",
-   "notes": "La Barbecue, Distant Relatives"
+   "notes": "La Barbecue, Distant Relatives",
+   "work": 1
   },
   {
    "id": "tacos",
@@ -765,7 +812,8 @@
    "prepDays": null,
    "smoker": false,
    "leftoversOf": "brisket, pork",
-   "notes": "onion & cilantro, cheese and lettuce, salsa macha?"
+   "notes": "onion & cilantro, cheese and lettuce, salsa macha?",
+   "work": 2
   },
   {
    "id": "meatloaf",
@@ -781,7 +829,8 @@
    "prepDays": null,
    "smoker": true,
    "leftoversOf": "",
-   "notes": ""
+   "notes": "",
+   "work": 2
   },
   {
    "id": "bratwurst",
@@ -797,7 +846,8 @@
    "prepDays": 1,
    "smoker": true,
    "leftoversOf": "",
-   "notes": ""
+   "notes": "",
+   "work": 5
   },
   {
    "id": "fries",
@@ -811,7 +861,8 @@
    "prepDays": null,
    "smoker": false,
    "leftoversOf": "",
-   "notes": ""
+   "notes": "",
+   "work": 3
   },
   {
    "id": "biscuits",
@@ -825,7 +876,8 @@
    "prepDays": null,
    "smoker": false,
    "leftoversOf": "",
-   "notes": ""
+   "notes": "",
+   "work": 2
   },
   {
    "id": "dirty-rice",
@@ -839,7 +891,8 @@
    "prepDays": null,
    "smoker": false,
    "leftoversOf": "",
-   "notes": ""
+   "notes": "",
+   "work": 2
   },
   {
    "id": "fried-okra",
@@ -853,7 +906,8 @@
    "prepDays": null,
    "smoker": false,
    "leftoversOf": "",
-   "notes": ""
+   "notes": "",
+   "work": 3
   },
   {
    "id": "shrimp",
@@ -869,7 +923,8 @@
    "prepDays": null,
    "smoker": true,
    "leftoversOf": "",
-   "notes": ""
+   "notes": "",
+   "work": 2
   },
   {
    "id": "brunswick-stew",
@@ -887,7 +942,8 @@
    "prepDays": null,
    "smoker": false,
    "leftoversOf": "beef, pork, chicken",
-   "notes": ""
+   "notes": "",
+   "work": 3
   },
   {
    "id": "burgoo",
@@ -905,7 +961,8 @@
    "prepDays": null,
    "smoker": false,
    "leftoversOf": "beef, pork, chicken",
-   "notes": ""
+   "notes": "",
+   "work": 3
   },
   {
    "id": "mustard-pickle-potato-salad",
@@ -919,7 +976,8 @@
    "prepDays": null,
    "smoker": false,
    "leftoversOf": "",
-   "notes": ""
+   "notes": "",
+   "work": 2
   },
   {
    "id": "trout",
@@ -935,7 +993,8 @@
    "prepDays": null,
    "smoker": true,
    "leftoversOf": "",
-   "notes": "Cold smoked"
+   "notes": "Cold smoked",
+   "work": 2
   },
   {
    "id": "black-eyed-peas",
@@ -949,7 +1008,8 @@
    "prepDays": null,
    "smoker": false,
    "leftoversOf": "",
-   "notes": ""
+   "notes": "",
+   "work": 1
   },
   {
    "id": "peaches",
@@ -963,7 +1023,8 @@
    "prepDays": null,
    "smoker": true,
    "leftoversOf": "",
-   "notes": ""
+   "notes": "",
+   "work": 1
   },
   {
    "id": "tri-tip",
@@ -979,7 +1040,8 @@
    "prepDays": null,
    "smoker": true,
    "leftoversOf": "",
-   "notes": "Bordelaise, Alabama white"
+   "notes": "Bordelaise, Alabama white",
+   "work": 1
   },
   {
    "id": "loaded-baked-potato-salad",
@@ -993,7 +1055,8 @@
    "prepDays": null,
    "smoker": true,
    "leftoversOf": "",
-   "notes": ""
+   "notes": "",
+   "work": 3
   },
   {
    "id": "steak",
@@ -1010,7 +1073,8 @@
    "smoker": true,
    "leftoversOf": "",
    "notes": "Picanha, porterhouse, ribeye",
-   "next": "New Orleans BBQ · Cajun lemon ranch"
+   "next": "New Orleans BBQ · Cajun lemon ranch",
+   "work": 1
   },
   {
    "id": "corned-beef-hash",
@@ -1026,7 +1090,8 @@
    "prepDays": null,
    "smoker": false,
    "leftoversOf": "beef",
-   "notes": ""
+   "notes": "",
+   "work": 2
   },
   {
    "id": "pulled-pork",
@@ -1042,7 +1107,8 @@
    "prepDays": null,
    "smoker": true,
    "leftoversOf": "",
-   "notes": ""
+   "notes": "",
+   "work": 2
   },
   {
    "id": "oysters",
@@ -1058,7 +1124,8 @@
    "prepDays": null,
    "smoker": true,
    "leftoversOf": "",
-   "notes": ""
+   "notes": "",
+   "work": 3
   },
   {
    "id": "mushrooms",
@@ -1072,7 +1139,8 @@
    "prepDays": null,
    "smoker": true,
    "leftoversOf": "",
-   "notes": ""
+   "notes": "",
+   "work": 1
   },
   {
    "id": "halloumi",
@@ -1088,7 +1156,8 @@
    "prepDays": null,
    "smoker": true,
    "leftoversOf": "",
-   "notes": "Cold smoked"
+   "notes": "Cold smoked",
+   "work": 1
   },
   {
    "id": "hoppin-john",
@@ -1102,7 +1171,8 @@
    "prepDays": null,
    "smoker": false,
    "leftoversOf": "",
-   "notes": ""
+   "notes": "",
+   "work": 2
   },
   {
    "id": "brisket",
@@ -1118,7 +1188,8 @@
    "prepDays": null,
    "smoker": true,
    "leftoversOf": "",
-   "notes": ""
+   "notes": "",
+   "work": 3
   },
   {
    "id": "pork-ribs",
@@ -1134,7 +1205,8 @@
    "prepDays": null,
    "smoker": true,
    "leftoversOf": "",
-   "notes": ""
+   "notes": "",
+   "work": 2
   },
   {
    "id": "sausage",
@@ -1150,7 +1222,8 @@
    "prepDays": 1,
    "smoker": true,
    "leftoversOf": "",
-   "notes": "Texas, beef & turkey, Indian, Italian, boudin, jalapeno cheddar, Dan Dan"
+   "notes": "Texas, beef & turkey, Indian, Italian, boudin, jalapeno cheddar, Dan Dan",
+   "work": 5
   },
   {
    "id": "burgers",
@@ -1166,7 +1239,8 @@
    "prepDays": null,
    "smoker": true,
    "leftoversOf": "",
-   "notes": ""
+   "notes": "",
+   "work": 2
   },
   {
    "id": "scalloped-potatoes",
@@ -1180,7 +1254,8 @@
    "prepDays": null,
    "smoker": true,
    "leftoversOf": "",
-   "notes": ""
+   "notes": "",
+   "work": 3
   },
   {
    "id": "pineapple",
@@ -1194,7 +1269,8 @@
    "prepDays": null,
    "smoker": true,
    "leftoversOf": "",
-   "notes": ""
+   "notes": "",
+   "work": 1
   },
   {
    "id": "enchiladas",
@@ -1211,7 +1287,8 @@
    "prepDays": null,
    "smoker": false,
    "leftoversOf": "beef, pork",
-   "notes": ""
+   "notes": "",
+   "work": 2
   },
   {
    "id": "cauliflower",
@@ -1225,7 +1302,8 @@
    "prepDays": null,
    "smoker": true,
    "leftoversOf": "",
-   "notes": ""
+   "notes": "",
+   "work": 2
   },
   {
    "id": "turkey-breast",
@@ -1242,7 +1320,8 @@
    "smoker": true,
    "leftoversOf": "white chili?",
    "notes": "Brined",
-   "next": "Brined"
+   "next": "Brined",
+   "work": 1
   },
   {
    "id": "brisket-cornbread",
@@ -1258,7 +1337,8 @@
    "prepDays": null,
    "smoker": false,
    "leftoversOf": "beef",
-   "notes": ""
+   "notes": "",
+   "work": 2
   },
   {
    "id": "sliced-pork-belly",
@@ -1275,7 +1355,8 @@
    "smoker": true,
    "leftoversOf": "",
    "notes": "",
-   "family": "belly"
+   "family": "belly",
+   "work": 2
   },
   {
    "id": "crispy-pork-belly",
@@ -1292,7 +1373,8 @@
    "smoker": true,
    "leftoversOf": "",
    "notes": "",
-   "family": "belly"
+   "family": "belly",
+   "work": 2
   },
   {
    "id": "tuna",
@@ -1308,7 +1390,8 @@
    "prepDays": null,
    "smoker": true,
    "leftoversOf": "",
-   "notes": ""
+   "notes": "",
+   "work": 1
   },
   {
    "id": "smoked-onion",
@@ -1322,7 +1405,8 @@
    "prepDays": null,
    "smoker": true,
    "leftoversOf": "",
-   "notes": ""
+   "notes": "",
+   "work": 1
   },
   {
    "id": "queso",
@@ -1336,7 +1420,8 @@
    "prepDays": null,
    "smoker": true,
    "leftoversOf": "",
-   "notes": ""
+   "notes": "",
+   "work": 1
   },
   {
    "id": "cheese-grits",
@@ -1350,7 +1435,8 @@
    "prepDays": null,
    "smoker": false,
    "leftoversOf": "",
-   "notes": ""
+   "notes": "",
+   "work": 1
   },
   {
    "id": "salami",
@@ -1366,7 +1452,8 @@
    "prepDays": null,
    "smoker": true,
    "leftoversOf": "",
-   "notes": ""
+   "notes": "",
+   "work": 5
   }
  ],
  "angles": [

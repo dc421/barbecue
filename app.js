@@ -41,7 +41,7 @@
     data: null, idx: null, cooks: null, dirty: false, sha: null, selected: new Set(), reheating: new Set(),   // reheating: selected dishes to log as reheated
    
     route: { view: "pick", id: "", q: {} },
-    f: { asOf: todayISO(), type: "All", maxHours: "", hideOvernight: false, q: "" },
+    f: { asOf: todayISO(), type: "All", maxHours: "", maxWork: "", going: false, hideOvernight: false, q: "" },
     logDate: todayISO(),
     j: { q: "", type: "All" },
     fz: { open: false, editing: null },   // Freezer list on Up next
@@ -380,6 +380,9 @@
   // Up next
   // Something cooked in the freezer already is this dish, so it's assumed to be a reheat, never a fresh cook, while it lasts.
   const canReheat = (d) => (st.data.freezer || []).some((it) => S.reheats(it, d));
+  // Work to make a dish, given what's already picked for the cook and whether the smoker's going anyway.
+  const picked = () => [...st.selected].map((id) => st.idx.dishes[id]).filter(Boolean);
+  const workFor = (d) => S.workOf(d, st.data, st.idx, picked(), st.f.going);
   // Interest 0 takes a dish off the board; `all` keeps it (the By interest list).
   function scored({ all = false } = {}) {
     const f = st.f, q = f.q.trim().toLowerCase();
@@ -389,6 +392,7 @@
         if (b.type === "Sauce") return false;
         if (f.type !== "All" && b.type !== f.type) return false;
         if (f.maxHours !== "" && !canReheat(d) && b.hours != null && b.hours > +f.maxHours) return false;
+        if (f.maxWork !== "" && !st.selected.has(d.id)) { const w = workFor(d).total; if (w != null && w > +f.maxWork) return false; }
         if (f.hideOvernight && !canReheat(d) && b.overnight) return false;
         if (q && !dishName(d).toLowerCase().includes(q)) return false;
         return true;
@@ -401,12 +405,14 @@
   function renderPick() {
     const f = st.f, byInterest = st.route.q.by === "interest";
     const dimWord = { dish: "made it", base: "same base", angle: "same angle", protein: "same protein" };
-    const nFilters = [f.type !== "All", f.maxHours !== "", f.hideOvernight, f.asOf !== todayISO()].filter(Boolean).length;
+    const nFilters = [f.type !== "All", f.maxHours !== "", f.maxWork !== "", f.going, f.hideOvernight, f.asOf !== todayISO()].filter(Boolean).length;
     const info = (r) => {
       const b = st.idx.bases[r.d.base] || {}, mine = st.cooks.dish[r.d.id] || [];
       const sm = summarize(mine), cover = sm.cover ? sm : summarize(st.cooks.base[r.d.base]);   // this angle's own photo first
       const last = r.lastAgo == null ? "Never made" : r.lastAgo === 0 ? "Made today" : `${ago(r.lastAgo)}`;
       const facts = canReheat(r.d) ? ["reheat"] : [b.hours != null ? `${b.hours}h` : null, b.overnight ? "overnight" : null, b.smoker ? null : "no smoker"].filter(Boolean);
+      const w = workFor(r.d), adding = !st.selected.has(r.d.id) && (st.selected.size || f.going);
+      if (w.total != null) facts.push(`${adding ? "+" : ""}${w.total} work`);
       const meta = `<span>${last}</span>${mine.length ? `<a href="${href.dish(r.d.base, r.d.angle || "_")}">${plural(mine.length, "cook")}</a>` : ""}${facts.map((x) => `<span>${esc(x)}</span>`).join("")}`;
       return { b, cover, meta, sel: st.selected.has(r.d.id) };
     };
@@ -439,6 +445,8 @@
         <div class="toolbar">
           <label class="field">Cooking on <input type="date" data-f="asOf" value="${f.asOf}"></label>
           <label class="field">Max hrs <input type="number" min="0" step="0.5" data-f="maxHours" value="${f.maxHours}" class="num"></label>
+          <label class="field">Max work <input type="number" min="1" step="1" data-f="maxWork" value="${f.maxWork}" class="num"></label>
+          <label class="check"><input type="checkbox" data-f="going" ${f.going ? "checked" : ""}> Smoker's already going</label>
           <label class="check"><input type="checkbox" data-f="hideOvernight" ${f.hideOvernight ? "checked" : ""}> No overnight</label>
         </div></details>${freezerHTML()}`;
     const ideas = st.data.ideas ? `<p class="ideas"><span class="caps">Other ideas</span> ${esc(st.data.ideas)}</p>` : "";
@@ -470,7 +478,10 @@
     const t = $("#tray");
     if (st.route.view !== "pick" || !st.selected.size) { t.hidden = true; return; }
     t.hidden = false;
-    t.innerHTML = `<div class="wrap"><b>${st.selected.size} selected</b>
+    t.innerHTML = `<div class="wrap"><b>${st.selected.size} selected${(() => {
+        const ds = picked(), n = ds.reduce((t, d, i) => t + (S.workOf(d, st.data, st.idx, ds.slice(0, i), st.f.going).total || 0), 0);
+        return n ? ` · ${n} work` : "";
+      })()}</b>
       <label class="field">Cooked on <input type="date" id="logDate" value="${st.logDate}"></label>
       <span class="spacer"></span>
       <button class="btn ghost" data-act="clearSel">Clear</button>
@@ -618,6 +629,8 @@
           </dl>
           ${isDish && subject.notes ? `<p class="bnotes">${esc(subject.notes)}</p>` : ""}
           ${tune}
+          ${isDish ? `<div class="tune" data-base="${esc(id)}"><label class="field">Hands-on work <input class="num" type="number" min="1" max="5" step="1" data-k="work" value="${subject.work ?? ""}"></label>
+            <small class="muted">1 easy, 5 a project${S.workOf({ id: "", base: id }, st.data, st.idx).smoker ? `. Running the smoker adds ${S.workOf({ id: "", base: id }, st.data, st.idx).smoker}` : ""}</small></div>` : ""}
         </div>
       </header>
       ${keys.length > 1 || sub ? `<div class="toolbar"><div class="chips">
@@ -687,13 +700,14 @@
 
       <div class="card"><h3>Bases <small class="muted">${bases.length}</small></h3>
         <p class="help">The main thing being cooked. Proteins drive the "same protein" decay; comma-separate for mixed dishes.</p>
-        <div class="scroll"><table><tr><th>Name</th><th>Type</th><th>Proteins</th><th>Interest</th><th>Hrs</th><th>Smoker</th><th>Overnight</th><th>Notes</th></tr>
+        <div class="scroll"><table><tr><th>Name</th><th>Type</th><th>Proteins</th><th>Interest</th><th>Hrs</th><th>Work</th><th>Smoker</th><th>Overnight</th><th>Notes</th></tr>
         ${bases.map((b) => `<tr data-base="${esc(b.id)}">
           <td><input data-k="name" value="${esc(b.name)}" style="min-width:130px"></td>
           <td><select data-k="type">${TYPES.map((t) => `<option ${b.type === t ? "selected" : ""}>${t}</option>`).join("")}</select></td>
           <td><input data-k="proteins" value="${esc(b.proteins.join(", "))}" style="min-width:90px"></td>
           <td><input class="num" type="number" step="0.5" data-k="interest" value="${b.interest ?? ""}"></td>
           <td><input class="num" type="number" step="0.5" data-k="hours" value="${b.hours ?? ""}"></td>
+          <td><input class="num" type="number" min="1" max="5" step="1" data-k="work" value="${b.work ?? ""}"></td>
           <td><input type="checkbox" data-k="smoker" ${b.smoker ? "checked" : ""}></td>
           <td><input type="checkbox" data-k="overnight" ${b.overnight ? "checked" : ""}></td>
           <td><input data-k="notes" value="${esc(b.notes)}" style="min-width:140px"></td></tr>`).join("")}
@@ -1042,7 +1056,7 @@
     } else if (baseRow) {
       const b = st.data.bases.find((x) => x.id === baseRow.dataset.base);
       if (k === "proteins") b.proteins = t.value.split(",").map((x) => x.trim().toLowerCase()).filter(Boolean);
-      else if (["interest", "hours"].includes(k)) b[k] = numv(t.value);
+      else if (["interest", "hours", "work"].includes(k)) b[k] = numv(t.value);
       else if (["smoker", "overnight"].includes(k)) b[k] = t.checked;
       else b[k] = t.value;
       if (k === "next" && !b.next) delete b.next;

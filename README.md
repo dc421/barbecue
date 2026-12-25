@@ -15,6 +15,8 @@ Each cook day applies **one** hit: the strongest match among what you made that 
 
 **Freezer.** Anything on the freezer list multiplies the score of the dishes it's good for: ×1.25 when it goes in, rising to ×1.75 at 180 days. Undated items stay at ×1.25, and several items don't stack (the strongest counts).
 
+**Work level** is a filter, not part of the score. It's hands-on work (1 to 5, set per base) plus running the smoker: 1 up to an hour, 3 up to 4 hours (or if hours are blank), 4 up to 8, 6 beyond that or overnight. The smoker is paid for once per cook, so once a brisket is picked (or **Smoker's already going** is checked) other dishes only show what they'd add. Reheating is 1.
+
 ## Files
 
 - `index.html`: the page
