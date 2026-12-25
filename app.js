@@ -378,7 +378,7 @@
   }
 
   // Up next
-  // Something cooked in the freezer already is this dish, so it can be made by reheating (no smoker time, no overnight).
+  // Something cooked in the freezer already is this dish, so it's assumed to be a reheat, never a fresh cook, while it lasts.
   const canReheat = (d) => (st.data.freezer || []).some((it) => S.reheats(it, d));
   // Interest 0 takes a dish off the board; `all` keeps it (the By interest list).
   function scored({ all = false } = {}) {
@@ -406,7 +406,7 @@
       const b = st.idx.bases[r.d.base] || {}, mine = st.cooks.dish[r.d.id] || [];
       const sm = summarize(mine), cover = sm.cover ? sm : summarize(st.cooks.base[r.d.base]);   // this angle's own photo first
       const last = r.lastAgo == null ? "Never made" : r.lastAgo === 0 ? "Made today" : `${ago(r.lastAgo)}`;
-      const facts = [b.hours != null ? `${b.hours}h` : null, b.overnight ? "overnight" : null, b.smoker ? null : "no smoker", canReheat(r.d) ? "or reheat" : null].filter(Boolean);
+      const facts = canReheat(r.d) ? ["reheat"] : [b.hours != null ? `${b.hours}h` : null, b.overnight ? "overnight" : null, b.smoker ? null : "no smoker"].filter(Boolean);
       const meta = `<span>${last}</span>${mine.length ? `<a href="${href.dish(r.d.base, r.d.angle || "_")}">${plural(mine.length, "cook")}</a>` : ""}${facts.map((x) => `<span>${esc(x)}</span>`).join("")}`;
       return { b, cover, meta, sel: st.selected.has(r.d.id) };
     };
@@ -863,7 +863,8 @@
     const pick = e.target.closest("[data-pick]");
     if (pick && st.route.view === "pick") {
       const id = pick.dataset.pick;
-      st.reheating.delete(id); st.selected.has(id) ? st.selected.delete(id) : st.selected.add(id);
+      if (st.selected.delete(id)) st.reheating.delete(id);
+      else { st.selected.add(id); if (canReheat(st.idx.dishes[id])) st.reheating.add(id); }
       renderPick(); renderTray(); return;
     }
     const a = e.target.closest("[data-act]"); if (!a) return;

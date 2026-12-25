@@ -41,7 +41,7 @@ The token stays in that browser's local storage. Since it's scoped to this singl
 - **angle**: a flavor direction (Memphis rub, Alabama white…).
 - **dish**: a base plus an optional angle. Its interest is blank by default, which means it uses the base's score.
 - **log**: cook days. Each has a date, a list of dish ids, a day `note`, `items` (per dish: `grade` such as "A-", and `notes`), `photos` (file names in `photos/`, with 480px copies in `photos/thumb/`), and `photoTags` (`{photo: [dish ids it shows]}`; an untagged photo counts for every dish that day).
-- **freezer**: what's on hand. Each item has `name`, `amount`, `state` (raw or cooked), `date` and `for`: base ids (every style) or dish ids (that style) it can become. A cooked item can also have `reheat`: the dish id it is. Reheating is one more way to make that dish, so it raises the dish like any other freezer item, and the dish passes the hours and overnight filters. A reheated meal is logged as the dish with `reheated: true` and counts like any other cook.
+- **freezer**: what's on hand. Each item has `name`, `amount`, `state` (raw or cooked), `date` and `for`: base ids (every style) or dish ids (that style) it can become. A cooked item can also have `reheat`: the dish id it is. While it lasts, the dish is assumed to be a reheat rather than a fresh cook: it's raised like any other freezer item, passes the hours and overnight filters, and is logged as reheated when picked (uncheck **Reheated** on the day if not). A reheated meal is logged as the dish with `reheated: true` and counts like any other cook.
 
 ## Pages
 
