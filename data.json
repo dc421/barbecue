@@ -1454,6 +1454,23 @@
    "leftoversOf": "",
    "notes": "",
    "work": 5
+  },
+  {
+   "id": "pork-and-broccoli-rabe-pasta",
+   "name": "Pork & broccoli rabe pasta",
+   "type": "Leftovers",
+   "proteins": [
+    "pork"
+   ],
+   "interest": 3.5,
+   "smokeHrs": null,
+   "hours": 0.5,
+   "overnight": false,
+   "prepDays": null,
+   "smoker": false,
+   "leftoversOf": "pork",
+   "notes": "",
+   "work": 2
   }
  ],
  "angles": [
@@ -2666,6 +2683,13 @@
    "interest": null,
    "notes": "",
    "next": "with El Dorado salsa"
+  },
+  {
+   "id": "pork-and-broccoli-rabe-pasta",
+   "base": "pork-and-broccoli-rabe-pasta",
+   "angle": null,
+   "interest": null,
+   "notes": ""
   }
  ],
  "log": [
@@ -4746,7 +4770,8 @@
     "enchiladas",
     "texas-twinkies",
     "brunswick-stew",
-    "burgoo"
+    "burgoo",
+    "pork-and-broccoli-rabe-pasta"
    ],
    "reheat": "pulled-pork"
   },
